@@ -1,5 +1,10 @@
 # 玄机子平 · 八字命盘
 
+## 在线地址
+
+- GitHub Pages：https://xvsong117.github.io/xuanji-bazi/
+- 备用镜像（jsDelivr）：https://gcore.jsdelivr.net/gh/xvsong117/xuanji-bazi@main/index.html
+
 一个纯前端、无后端的传统四柱八字排盘站：起盘 / 命盘 / 断语三页。
 
 ## 打开方式
