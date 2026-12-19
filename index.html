@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="玄机子平 · 传统四柱八字排盘、命盘、流年大运与命书断语">
+  <title>玄机子平 · 八字命盘</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%239c3b2e'/%3E%3Ctext x='32' y='44' font-size='38' text-anchor='middle' fill='%23ffeeda' font-family='serif'%3E命%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" data-nav="input" aria-label="玄机子平 首页">
+        <span class="seal">玄</span>
+        <span class="brand-text"><strong>玄机子平</strong><small>四柱排盘 · 命书断语</small></span>
+      </a>
+      <nav class="steps-nav" aria-label="页面切换">
+        <button type="button" class="step-btn is-active" data-nav="input"><span class="step-no">壹</span><span class="step-name">起盘</span></button>
+        <button type="button" class="step-btn" data-nav="chart"><span class="step-no">贰</span><span class="step-name">命盘</span></button>
+        <button type="button" class="step-btn" data-nav="reading"><span class="step-no">叁</span><span class="step-name">断语</span></button>
+      </nav>
+      <div class="header-side">
+        <span id="todayPill" class="today-pill"></span>
+        <button type="button" class="header-restart" id="restartBtn" title="回到起盘">重新起盘</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <!-- ================= 起盘 ================= -->
+    <section id="view-input" class="view is-active" aria-label="起盘">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span>子平命理 · 四柱推演</div>
+          <h1>一纸生辰，<br><em>排尽一生</em>。</h1>
+          <p class="hero-lead">公历、农历、四柱皆可起盘；以经纬校正真太阳时，排出四柱、藏干、十神、神煞，再推大运、流年、流月、流日。命盘与断语，一层一层，看个明白。</p>
+          <div class="hero-badges">
+            <span>公历 · 农历 · 四柱</span>
+            <span>真太阳时校准</span>
+            <span>大运 · 流年 · 流月 · 流日</span>
+            <span>十二篇命书断语</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="bagua">
+            <span class="trigram t1">☰</span><span class="trigram t2">☱</span><span class="trigram t3">☲</span><span class="trigram t4">☳</span>
+            <span class="trigram t5">☴</span><span class="trigram t6">☵</span><span class="trigram t7">☶</span><span class="trigram t8">☷</span>
+            <div class="bagua-ring ring-a"></div>
+            <div class="bagua-ring ring-b"></div>
+            <div class="bagua-core">命</div>
+            <span class="bagua-mark mk1">甲</span><span class="bagua-mark mk2">子</span><span class="bagua-mark mk3">乙</span><span class="bagua-mark mk4">丑</span>
+            <span class="bagua-mark mk5">丙</span><span class="bagua-mark mk6">寅</span><span class="bagua-mark mk7">丁</span><span class="bagua-mark mk8">卯</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="input-layout">
+        <form id="chartForm" class="paper form-card" novalidate autocomplete="off">
+          <div class="form-head">
+            <div>
+              <div class="eyebrow small">起盘 · 输入生辰</div>
+              <h2 class="form-title">起一局</h2>
+            </div>
+            <div class="form-ornament" aria-hidden="true"><span></span><i>天干地支</i><span></span></div>
+          </div>
+
+          <div class="field-grid two">
+            <label class="field">
+              <span class="field-label">姓名 <small>选填</small></span>
+              <input type="text" id="nameInput" name="name" maxlength="20" placeholder="如何称呼" autocomplete="off">
+            </label>
+            <div class="field">
+              <span class="field-label">性别</span>
+              <div class="segmented" id="genderSeg" role="group" aria-label="性别">
+                <button type="button" class="seg-btn is-active" data-gender="male">乾造 · 男</button>
+                <button type="button" class="seg-btn" data-gender="female">坤造 · 女</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label">排盘方式</span>
+            <div class="mode-tabs" id="modeTabs" role="tablist" aria-label="排盘方式">
+              <button type="button" class="mode-tab is-active" data-mode="solar" role="tab">公历 <small>阳历</small></button>
+              <button type="button" class="mode-tab" data-mode="lunar" role="tab">农历 <small>阴历</small></button>
+              <button type="button" class="mode-tab" data-mode="pillars" role="tab">四柱 <small>直接输入</small></button>
+            </div>
+          </div>
+
+          <!-- 公历 -->
+          <div class="mode-panel is-active" id="modeSolar">
+            <div class="date-row">
+              <label class="field col-year"><span class="field-label">年</span><select id="solarYear" aria-label="公历年"></select></label>
+              <label class="field col-md"><span class="field-label">月</span><select id="solarMonth" aria-label="公历月"></select></label>
+              <label class="field col-md"><span class="field-label">日</span><select id="solarDay" aria-label="公历日"></select></label>
+              <label class="field col-time"><span class="field-label">时</span><select id="solarHour" aria-label="时"></select></label>
+              <label class="field col-time"><span class="field-label">分</span><select id="solarMinute" aria-label="分"></select></label>
+            </div>
+            <p class="field-note">年柱以立春为界、月柱以节气为界；不确定出生时刻，可选时辰中段。</p>
+          </div>
+
+          <!-- 农历 -->
+          <div class="mode-panel" id="modeLunar">
+            <div class="date-row">
+              <label class="field col-year"><span class="field-label">农历年</span><select id="lunarYear" aria-label="农历年"></select></label>
+              <label class="field col-md"><span class="field-label">月</span><select id="lunarMonth" aria-label="农历月"></select></label>
+              <label class="field col-md"><span class="field-label">日</span><select id="lunarDay" aria-label="农历日"></select></label>
+              <label class="field col-time"><span class="field-label">时</span><select id="lunarHour" aria-label="时"></select></label>
+              <label class="field col-time"><span class="field-label">分</span><select id="lunarMinute" aria-label="分"></select></label>
+            </div>
+            <div class="leap-line">
+              <label class="check-label"><input type="checkbox" id="lunarLeap"> 闰月</label>
+              <span id="lunarHint" class="field-note"></span>
+            </div>
+            <p class="field-note">农历日期将先换算为公历，再按节气排四柱。</p>
+          </div>
+
+          <!-- 四柱 -->
+          <div class="mode-panel" id="modePillars">
+            <div class="pillar-input-row">
+              <label class="field"><span class="field-label">年柱</span><select id="pillarYear" aria-label="年柱"></select></label>
+              <label class="field"><span class="field-label">月柱</span><select id="pillarMonth" aria-label="月柱"></select></label>
+              <label class="field"><span class="field-label">日柱</span><select id="pillarDay" aria-label="日柱"></select></label>
+              <label class="field"><span class="field-label">时柱</span><select id="pillarTime" aria-label="时柱"></select></label>
+            </div>
+            <div class="field-grid two direct-extra">
+              <label class="field"><span class="field-label">起运虚岁 <small>选填</small></span><input type="number" id="startAge" min="1" max="20" value="5" inputmode="numeric"></label>
+              <label class="field"><span class="field-label">出生公历年 <small>用于对齐大运，留空按年柱推</small></span><input type="number" id="directBirthYear" min="1900" max="2100" placeholder="如 1990" inputmode="numeric"></label>
+            </div>
+            <p class="field-note">四柱直排不校验出生日期；大运顺逆依年干阴阳与性别推定，起运岁数按所填。须知准确起运，请用公历/农历起盘。</p>
+          </div>
+
+          <div class="location-box">
+            <div class="location-head">
+              <span class="field-label">出生地 · 真太阳时</span>
+              <label class="switch"><input type="checkbox" id="useTrueSw" checked><span class="switch-track"></span><span class="switch-text">按经纬度校正</span></label>
+            </div>
+            <div class="location-row">
+              <label class="field city-field"><span class="field-label">城市</span><select id="citySelect" aria-label="出生城市"></select></label>
+              <label class="field lng-field"><span class="field-label">经度 °E</span><input type="number" id="lngInput" step="0.01" min="-180" max="180" inputmode="decimal" placeholder="116.41"></label>
+              <label class="field lat-field"><span class="field-label">纬度 °N</span><input type="number" id="latInput" step="0.01" min="-90" max="90" inputmode="decimal" placeholder="39.90"></label>
+              <label class="field tz-field"><span class="field-label">标准时区</span><select id="tzSelect" aria-label="时区">
+                <option value="8">东八区 UTC+8</option><option value="9">东九区 UTC+9</option><option value="7">东七区 UTC+7</option><option value="0">UTC+0</option><option value="-5">UTC−5</option><option value="-8">UTC−8</option>
+              </select></label>
+            </div>
+            <div id="calPreview" class="cal-preview" aria-live="polite"></div>
+          </div>
+
+          <div id="formError" class="form-error" role="alert" hidden></div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-big"><span>开始排盘</span><span class="btn-arrow">→</span></button>
+            <button type="button" id="sampleBtn" class="btn btn-quiet">载入示例</button>
+          </div>
+        </form>
+
+        <aside class="input-side">
+          <section class="paper side-card">
+            <div class="eyebrow small">怎么读盘</div>
+            <h3>看盘三步</h3>
+            <ol class="side-steps">
+              <li><span>壹</span><div><b>起盘</b><p>公历 / 农历 / 四柱，先排准四柱与大运。</p></div></li>
+              <li><span>贰</span><div><b>命盘</b><p>四柱藏干、十神星运、五行气象、刑冲合会、大运流年流月流日。</p></div></li>
+              <li><span>叁</span><div><b>断语</b><p>十二篇命书：格局、性情、学业、事业、财富、婚姻、六亲、健康、大运、流年。</p></div></li>
+            </ol>
+          </section>
+
+          <section class="paper side-card compact">
+            <div class="eyebrow small">起盘须知</div>
+            <ul class="side-notes">
+              <li>年柱以<b>立春</b>换年，月柱以<b>节气</b>换月，不按农历初一。</li>
+              <li>真太阳时＝标准时＋经度差（每度 4 分钟）＋均时差。纬度用于记录出生方位，不改变时刻。</li>
+              <li>23:00–24:00 为晚子时，本站日柱仍按当日干支；如按“子时换日”的流派，请知悉口径不同。</li>
+              <li>四柱直排不知道真实起运岁数；要精确大运，请尽量填写公历或农历生日。</li>
+              <li>神煞只作参考，断语以格局、喜用、刑冲、岁运为纲。</li>
+            </ul>
+          </section>
+
+          <section class="paper side-card compact" id="recentCard">
+            <div class="eyebrow small">最近排盘</div>
+            <div id="recentList" class="recent-list"><p class="empty-note">还没有排过盘。</p></div>
+          </section>
+        </aside>
+      </div>
+
+      <div class="input-footnote">
+        <span>玄机子平 · 传统命理文化研究与娱乐参考</span>
+        <span>勿以命书代替医疗、法律、投资等专业意见</span>
+      </div>
+    </section>
+
+    <!-- ================= 命盘 ================= -->
+    <section id="view-chart" class="view" aria-label="命盘">
+      <div id="chartTop"></div>
+      <div id="chartContent"></div>
+    </section>
+
+    <!-- ================= 断语 ================= -->
+    <section id="view-reading" class="view" aria-label="断语">
+      <div id="readingHeader"></div>
+      <div class="reading-layout">
+        <aside id="readingNav" class="reading-nav paper" aria-label="断语目录"></aside>
+        <div id="readingBody" class="reading-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand"><span class="seal small">玄</span><span>玄机子平</span></div>
+      <p>依传统子平命理文献与六十种命理典籍整理 · 仅供传统文化研究与娱乐参考 · 不构成医疗、法律、投资或婚恋决策建议</p>
+      <p class="footer-small">公历/农历转换 · 节气排四柱 · 真太阳时 · 大运流年流月流日</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/lunar.js"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/core.js"></script>
+  <script src="assets/reading.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
