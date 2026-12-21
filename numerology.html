@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="玄机子平 · 数字别参：生命数字密码与三角神数，独立于八字的数字文化页">
   <title>数字别参 · 玄机子平</title>
-  <link rel="stylesheet" href="assets/styles.css?v=7">
+  <link rel="stylesheet" href="assets/styles.css?v=8">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%239c3b2e'/%3E%3Ctext x='32' y='44' font-size='38' text-anchor='middle' fill='%23ffeeda' font-family='serif'%3E数%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -31,74 +31,63 @@
   </header>
 
   <main class="site-main num-main">
-    <section class="num-hero">
-      <div class="eyebrow"><span class="eyebrow-line"></span>玄机子平 · 数字别参</div>
-      <h1>数字，<em>另有一副脾气</em>。</h1>
-      <p class="num-lead">这一页把新学到的两套数字法放在一起：<b>生命数字</b>只用公历生日；<b>三角神数</b>用农历年、月、日、时。你刚在八字起盘里填过生日的话，这里会自动带入；不用重填。它们不是八字，也不和八字的十神、格局、大运互相换算；只当文化旁参。</p>
-      <div class="num-badges"><span>生命数字 · 生日数根</span><span>三角神数 · 十二数</span><span>独立别参 · 不混八字</span></div>
-      <p id="autoNote" class="num-auto" role="status" hidden></p>
+    <section class="paper reading-hero num-reading-hero">
+      <div class="reading-hero-main">
+        <div class="rh-topline"><span class="eyebrow small">玄机子平 · 白话数字</span><span class="rh-series">别参 · 数字</span></div>
+        <div class="rh-name-line"><h1>数字别参</h1><span class="sex-badge">另参</span></div>
+        <div class="rh-lead-wrap"><span class="rh-lead-tag">小引</span><p class="rh-lead"><span class="lead-line">数字，另有一副脾气。</span><span class="lead-line">生命数字看公历生日；三角神数看农历四数。与八字互为独立，不混算。</span></p></div>
+      </div>
+      <div class="rh-bigseal" aria-hidden="true">数</div>
+      <div class="reading-hero-side">
+        <div class="rh-sel">生命数字 · 三角神数<br>两套数字，各自成篇</div>
+        <div class="rh-actions"><a class="btn btn-outline" href="index.html">← 回八字</a><button type="button" class="btn btn-outline" onclick="window.print()">打印数字页</button></div>
+      </div>
     </section>
 
-    <div class="num-grid">
-      <section class="paper num-card" id="lifeCard">
-        <div class="num-card-top">
-          <div>
-            <div class="eyebrow small"><span class="eyebrow-line"></span>其一 · 生命数字</div>
-            <h2>把生日，读成一个数</h2>
-          </div>
-          <span class="num-glyph" aria-hidden="true">1–9</span>
-        </div>
-        <p class="num-blurb">只看公历生日的八个数字：逐位相加，再拆再相加，直到剩下 1–9。两份新 DOC 同稿异编；这是原文唯一能直接复算的部分。</p>
-        <form class="num-form" id="lifeForm" novalidate>
-          <label class="field num-field"><span class="field-label">公历生日</span><input type="date" id="lifeDate" value="1964-10-15" min="1900-01-01" max="2100-12-31" required></label>
-          <button type="submit" class="btn btn-primary num-btn">排生命数字</button>
-        </form>
-        <div id="lifeOut" class="num-out" aria-live="polite"></div>
-        <details class="num-fold"><summary>1–9 号速查</summary><div id="lifeRef" class="life-ref"></div></details>
-        <p class="num-footnote">两份原文把中间两位叫“生命灵数”，把最终位叫“生命密码／主性格号码”。原文没有给 81 组的取码算法；本页不硬算 81 码。</p>
-      </section>
+    <p id="autoNote" class="num-auto" role="status" hidden></p>
 
-      <section class="paper num-card" id="triCard">
-        <div class="num-card-top">
-          <div>
-            <div class="eyebrow small"><span class="eyebrow-line"></span>其二 · 三角神数</div>
-            <h2>四个数，先看生克</h2>
-          </div>
-          <span class="num-glyph" aria-hidden="true">12</span>
-        </div>
-        <p class="num-blurb">把公历生日时辰换算成农历：年取地支序数，月取农历月，日取农历日，时取地支序数，得到“年－月－日－时”四个数。</p>
-        <form class="num-form" id="triForm" novalidate>
-          <label class="field num-field"><span class="field-label">公历生日时辰</span><input type="datetime-local" id="triDate" value="1990-06-15T14:30" min="1900-01-01T00:00" max="2100-12-31T23:59" required></label>
-          <label class="num-check"><input type="checkbox" id="triFold" checked><span>日数大于 12 时按数根折（折法演示，非原书定法）</span></label>
-          <button type="submit" class="btn btn-primary num-btn">排三角四数</button>
-        </form>
-        <div id="triOut" class="num-out" aria-live="polite"></div>
-        <p class="num-footnote">原书对 13–30 日的折法没有统一规定。本页保留“原数”，可另开“数根折日”演示；不冒充原书规则。169 卦、四邻、交通、阳宅等断语不在本页自动生成。</p>
-      </section>
+    <div class="reading-layout num-layout">
+      <aside class="reading-nav paper num-reading-nav" aria-label="数字目录">
+        <div class="rn-title">数字目录</div>
+        <a class="rn-link is-active" href="#num-life" data-target="num-life"><span class="rn-no">一</span><span>生命数字</span></a>
+        <a class="rn-link" href="#num-tri" data-target="num-tri"><span class="rn-no">二</span><span>三角神数</span></a>
+      </aside>
+      <div class="reading-body">
+        <article class="reading-book">
+          <section class="reading-sec" id="num-life">
+            <div class="sec-head"><span class="sec-no">一</span><h2>生命数字</h2></div>
+            <div class="sec-body">
+              <div class="sec-verdict"><span class="vmark">断</span><p id="lifeVerdict">先算生日，再看数根。</p></div>
+              <p>只看公历生日的八个数字：逐位相加，再拆再相加，直到剩下 1–9。两份新 DOC 同稿异编；这是原文唯一能直接复算的部分。</p>
+              <form class="num-form" id="lifeForm" novalidate>
+                <label class="field num-field"><span class="field-label">公历生日</span><input type="date" id="lifeDate" value="1964-10-15" min="1900-01-01" max="2100-12-31" required></label>
+                <button type="submit" class="btn btn-primary num-btn">排生命数字</button>
+              </form>
+              <div id="lifeOut" class="num-out" aria-live="polite"></div>
+              <details class="num-fold"><summary>1–9 号速查</summary><div id="lifeRef" class="life-ref"></div></details>
+              <p class="num-footnote">两份原文把中间两位叫“生命灵数”，把最终位叫“生命密码／主性格号码”。原文没有给 81 组的取码算法；本页不硬算 81 码。</p>
+            </div>
+          </section>
+
+          <section class="reading-sec" id="num-tri">
+            <div class="sec-head"><span class="sec-no">二</span><h2>三角神数</h2></div>
+            <div class="sec-body">
+              <div class="sec-verdict"><span class="vmark">断</span><p id="triVerdict">先换算农历，再看四数生克。</p></div>
+              <p>把公历生日时辰换算成农历：年取地支序数，月取农历月，日取农历日，时取地支序数，得到“年－月－日－时”四个数。</p>
+              <form class="num-form" id="triForm" novalidate>
+                <label class="field num-field"><span class="field-label">公历生日时辰</span><input type="datetime-local" id="triDate" value="1990-06-15T14:30" min="1900-01-01T00:00" max="2100-12-31T23:59" required></label>
+                <label class="num-check"><input type="checkbox" id="triFold" checked><span>日数大于 12 时按数根折（折法演示，非原书定法）</span></label>
+                <button type="submit" class="btn btn-primary num-btn">排三角神数</button>
+              </form>
+              <div id="triOut" class="num-out" aria-live="polite"></div>
+              <p class="num-footnote">原书对 13–30 日的折法没有统一规定。本页保留“原数”，可另开“数根折日”演示；不冒充原书规则。169 卦、四邻、交通、阳宅等断语不在本页自动生成。</p>
+            </div>
+          </section>
+
+          <div class="book-end"><span></span><b>玄机子平 · 数字别参</b><span></span></div>
+        </article>
+      </div>
     </div>
-
-    <section class="paper num-reference">
-      <div class="num-ref-head">
-        <div>
-          <div class="eyebrow small"><span class="eyebrow-line"></span>底稿 · 十二数速查</div>
-          <h2>三角神数的十二个数</h2>
-        </div>
-        <div class="num-chong"><span>六冲</span>1↔7 · 2↔8 · 3↔9 · 4↔10 · 5↔11 · 6↔12</div>
-      </div>
-      <div class="num-table-scroll" id="numRef"></div>
-      <p class="num-footnote">五行按苏方行系数字表：1、2、12 水｜4、5 木｜6、7 火｜3、8、9 土｜10、11 金；不是八字地支的本气五行。生克只论生克，不论刑合；3、8、9 同属土却互相克，9 见木时兼论土／金等特例，原书说法并不完全统一。</p>
-    </section>
-
-    <section class="paper num-source">
-      <div class="eyebrow small"><span class="eyebrow-line"></span>底稿 · 这次新学怎么用</div>
-      <h2>三块新学，各有各的位置</h2>
-      <div class="num-source-grid">
-        <div><b>生命数字</b><p>两份新 DOC《生命数字密码 1–9 解读》《数字心理学生命密码 1–9 和 81 组全解读》。两文同稿异编：只取可复算的生日数根、1–9、内心码；81 组没有取码法，未硬算。</p></div>
-        <div><b>三角神数</b><p>苏方行系 10 册 + 邓汉松一册：只取十二数五行、阴阳、方位、六冲、三组相邻数与生克。原书里分歧最大的应期／169 卦等，未接入。</p></div>
-        <div><b>八字补读</b><p>7 个旧子智能体 24 本 + 13／29／49／5／60／34 等缺口补读，已用于八字断语与 20 年逐年流年；本页不重复，也不混算。</p></div>
-      </div>
-      <p class="num-footnote">三套系统输入、符号、运算不同，不可互译、不可平均。本页仅供传统文化研究与娱乐参考，不构成医疗、法律、投资或婚恋决策建议。</p>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -110,6 +99,6 @@
   </footer>
 
   <script src="assets/lunar.js"></script>
-  <script src="assets/numerology.js?v=7"></script>
+  <script src="assets/numerology.js?v=8"></script>
 </body>
 </html>

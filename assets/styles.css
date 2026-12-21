@@ -817,3 +817,19 @@ a.num-back{text-decoration:none}
 
 /* v7: auto-inherit notice from八字 input */
 .num-auto{position:relative;z-index:1;margin:16px 0 0;padding:8px 11px;border-left:2px solid var(--gold);background:rgba(250,242,225,.82);font-family:var(--font-sans);font-size:11px;line-height:1.75;color:#6f583d;border-radius:2px}
+
+
+/* ============ v8: 数字页 reused 断语-style 命书 layout ============ */
+.num-reading-hero::before{content:'数'}
+.num-reading-hero .rh-lead{font-size:19px}
+.num-reading-hero .rh-lead .lead-line + .lead-line{margin-top:2px}
+.num-reading-hero .rh-actions a.btn{text-decoration:none}
+.num-auto{margin:16px 0 18px}
+.num-layout{max-width:1040px;margin:0 auto}
+.num-reading-nav .rn-link{cursor:pointer}
+@media (max-width:760px){
+  .num-auto{margin:12px 0 12px;font-size:10.5px}
+  .num-reading-hero .rh-lead{font-size:16.5px}
+  .num-reading-hero .rh-name-line h1{font-size:28px}
+  .num-layout{display:block}
+}

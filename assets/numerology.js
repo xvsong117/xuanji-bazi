@@ -44,6 +44,7 @@
   var SHENG={木:'火',火:'土',土:'金',金:'水',水:'木'};
   var KE={木:'土',土:'水',水:'火',火:'金',金:'木'};
   var TERMS=[3,8,9];
+  var numObserver=null;
 
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -68,7 +69,7 @@
 
   function renderLife(){
     var out=$('lifeOut'); var r=lifeCalc($('lifeDate').value);
-    if(r.error){ out.innerHTML='<p class="num-err">'+esc(r.error)+'</p>'; return; }
+    if(r.error){ out.innerHTML='<p class="num-err">'+esc(r.error)+'</p>'; $('lifeVerdict').textContent='日期没填对，先别急着断。'; return; }
     var info=LIFE[r.root], inner=INNER_MAP[r.root-1], innerD=INNER[inner];
     var f=r.arr.join(' + ')+' = '+r.first;
     if(r.steps.length) f+='　→　'+r.steps.join('　→　');
@@ -79,10 +80,10 @@
     h+='<div class="life-main">';
     h+='<div class="life-formula">'+esc(f)+'</div>';
     h+='<div class="life-tags"><span class="life-pos">正面 · '+esc(info.pos)+'</span><span class="life-neg">负面 · '+esc(info.neg)+'</span></div>';
-    h+='<p class="life-gist">'+esc(info.gist)+'</p>';
     h+='<p class="life-inner"><span>内心码 '+inner+'</span>'+esc(innerD)+'　<small>（原文称“生命灵数”：'+esc(spirit)+'）</small></p>';
     h+='</div></div>';
     out.innerHTML=h;
+    $('lifeVerdict').textContent=r.root+' 号人：'+info.gist;
   }
 
   function buildLifeRef(){
@@ -129,7 +130,7 @@
 
   function renderTri(){
     var out=$('triOut'); var r=triCalc();
-    if(r.error){ out.innerHTML='<p class="num-err">'+esc(r.error)+'</p>'; return; }
+    if(r.error){ out.innerHTML='<p class="num-err">'+esc(r.error)+'</p>'; $('triVerdict').textContent='先填对公历生日时辰。'; return; }
     var doFold=$('triFold').checked && r.dayNum>12;
     var dUsed=doFold?digitRoot(r.dayNum):r.dayNum;
     var used=[r.yearNum,r.monthNum,dUsed,r.hourNum];
@@ -162,6 +163,10 @@
     h+='<div class="tri-sum"><span>五行分布</span>'+esc(ec)+'</div>';
     h+='<p class="tri-bound">本页只到“四数—五行—相邻生克”，不自动生成断语。四数之上还有 169 卦、四邻、交通、阳宅等大量内容，原书口径互相打架；不在这里硬算。</p>';
     out.innerHTML=h;
+    var vbits=[];
+    for(var k2=0;k2<pairs.length;k2++){ var rel2=pairRel(used[pairs[k2][2]],used[pairs[k2][3]]); if(rel2) vbits.push(rel2.replace(/（.*?）/g,'').replace(/，/g,'')); }
+    if(vbits.length===3) $('triVerdict').textContent='四数 '+used.join('-')+(doFold?'（日数 '+r.dayNum+' 折 '+dUsed+'）':'')+'：'+vbits.join(' · ')+'。';
+    else $('triVerdict').textContent='四数 '+used.join('-')+'：日数 '+r.dayNum+' 超出 12，含日的两组不查表。';
   }
 
   function buildNumRef(){
@@ -210,11 +215,27 @@
     return true;
   }
 
+  function setupNumNav(){
+    var links=document.querySelectorAll('.num-reading-nav .rn-link');
+    for(var i=0;i<links.length;i++){
+      links[i].addEventListener('click',function(e){
+        e.preventDefault(); var t=document.getElementById(this.getAttribute('data-target')); if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    }
+    if(typeof IntersectionObserver==='undefined') return;
+    if(numObserver) numObserver.disconnect();
+    numObserver=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ var id=en.target.id; for(var j=0;j<links.length;j++) links[j].classList.toggle('is-active',links[j].getAttribute('data-target')===id); } });
+    },{rootMargin:'-12% 0px -80% 0px',threshold:0});
+    var secs=document.querySelectorAll('.reading-book .reading-sec'); for(var k=0;k<secs.length;k++) numObserver.observe(secs[k]);
+  }
+
   function init(){
-    buildLifeRef(); buildNumRef();
+    buildLifeRef();
     $('lifeForm').addEventListener('submit',function(e){e.preventDefault();renderLife();});
     $('triForm').addEventListener('submit',function(e){e.preventDefault();renderTri();});
     $('triFold').addEventListener('change',renderTri);
+    setupNumNav();
     if(!inheritLastInput()){ renderLife(); renderTri(); }
   }
 
