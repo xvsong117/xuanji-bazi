@@ -209,20 +209,21 @@
     var yg=c.P[0].ganGod, mg=c.P[1].ganGod;
     h+=para('<b>早年家庭环境（0–'+((early&&early.endAge)||18)+'岁）：</b>年柱'+c.P[0].gz+'透'+yg+'（'+D.tenGods[yg].short+'），月柱'+c.P[1].gz+'透'+mg+'。家里的气氛，一半看年上，一半看月上：'+D.tenGods[yg].trait+'；'+D.tenGods[mg].trait+'。你从小先学会的是看大人的脸色，再学会自己拿主意。');
     h+=para('<b>成长轨迹：</b>'+(early?early.ganzhi+'大运（'+early.startAge+'–'+early.endAge+'岁，'+early.startYear+'–'+early.endYear+'）· '+early.level:'')+'。'+(early&&early.level==='吉'?'少年这一段底子顺，读书、长身体都有人搭把手。':early&&early.level==='慎'?'少年这一段管得紧、压力偏早；先别急着证明自己。':'少年这一段平稳，按部就班。')+'年支与日支的刑冲合害，是家里最容易反复的地方；月日一害，成年后还会带进亲密关系。');
-    if(youth) h+=para('<b>青年学业与起步（'+youth.startAge+'–'+youth.endAge+'岁）：</b>'+youth.ganzhi+' 大运，'+youth.ganGod+'／'+youth.zhiGod+'，'+youth.level+'。'+(youth.level==='吉'?'这十年顺，学业、证书、第一份平台都有机会；但要防顺过头，心浮。':'这十年以试错为主，别怕换路；先拿到一个能拿得出手的资格。')+'学习看印星、官杀和食伤：'+(c.topGods.indexOf('偏印')>=0||c.topGods.indexOf('正印')>=0?'印星在盘，适合靠学历、证书、老师带；':'印星不靠前，靠兴趣和动手更出成绩；')+(c.topGods.indexOf('食神')>=0||c.topGods.indexOf('伤官')>=0?'食伤也强，脑子活、嘴快；偏科不怕，先有一门拿得出手。':'') );
+    if(youth) h+=para('<b>青年阶段学业与起步机遇（'+youth.startAge+'–'+youth.endAge+'岁）：</b>'+youth.ganzhi+' 大运，'+youth.ganGod+'／'+youth.zhiGod+'，'+youth.level+'。'+(youth.level==='吉'?'这十年顺，学业、证书、第一份平台都有机会；但要防顺过头，心浮。':'这十年以试错为主，别怕换路；先拿到一个能拿得出手的资格。')+'学习看印星、官杀和食伤：'+(c.topGods.indexOf('偏印')>=0||c.topGods.indexOf('正印')>=0?'印星在盘，适合靠学历、证书、老师带；':'印星不靠前，靠兴趣和动手更出成绩；')+(c.topGods.indexOf('食神')>=0||c.topGods.indexOf('伤官')>=0?'食伤也强，脑子活、嘴快；偏科不怕，先有一门拿得出手。':'') );
     var mids=ds.filter(function(d){return d.startAge>=34&&d.startAge<54;});
-    h+=para('<b>中年事业高度（34–53岁）：</b>'+ (mids.length?mids.map(function(d){return d.ganzhi+'（'+d.startAge+'–'+d.endAge+'岁）'+d.ganGod+'／'+d.zhiGod+'·'+d.level;}).join('；')+'. ':'') + '这盘的用神是 '+c.fav.join('、')+'；中年最怕的不是没机会，是拿忌神 '+c.unfav.join('、')+' 的脾气硬闯。上限看行运能不能把用神扶起来。');
-    if(late) h+=para('<b>晚年生活状态（'+late.startAge+'岁后）：</b>起始 '+late.ganzhi+' 大运，'+late.ganGod+'／'+late.zhiGod+'，'+late.level+'。时柱'+c.P[3].gz+'主晚景，透'+c.P[3].ganGod+'，藏'+c.P[3].hidden.map(function(x){return x.god;}).join('、')+'。'+(late.level==='吉'?'晚景有人靠、有闲心；':late.level==='慎'?'晚景要早安排，钱和住处先落定；':'晚景平淡，规律过日子最稳；')+'这一柱带 '+((c.P[3].shenSha||[]).join('、')||'无奇神煞')+'。');
+    h+=para('<b>中年事业高度与成就上限（34–53岁）：</b>'+ (mids.length?mids.map(function(d){return d.ganzhi+'（'+d.startAge+'–'+d.endAge+'岁）'+d.ganGod+'／'+d.zhiGod+'·'+d.level;}).join('；')+'. ':'') + '这盘的用神是 '+c.fav.join('、')+'；中年最怕的不是没机会，是拿忌神 '+c.unfav.join('、')+' 的脾气硬闯。上限看行运能不能把用神扶起来。');
+    if(late) h+=para('<b>晚年生活状态与归宿（'+late.startAge+'岁后）：</b>起始 '+late.ganzhi+' 大运，'+late.ganGod+'／'+late.zhiGod+'，'+late.level+'。时柱'+c.P[3].gz+'主晚景，透'+c.P[3].ganGod+'，藏'+c.P[3].hidden.map(function(x){return x.god;}).join('、')+'。'+(late.level==='吉'?'晚景有人靠、有闲心；':late.level==='慎'?'晚景要早安排，钱和住处先落定；':'晚景平淡，规律过日子最稳；')+'这一柱带 '+((c.P[3].shenSha||[]).join('、')||'无奇神煞')+'。');
     var favPct=sum(c.fav.map(function(e){return c.pct[e]||0;}));
     var caiE=roleElem(c,'财'), guanE=roleElem(c,'官杀'), yinE=roleElem(c,'印');
     h+=para('<b>一生财富总体量级与来源：</b>'+(c.fav.indexOf(caiE)>=0?'财星为用，能担财；主要来源是'+D.elements[caiE].industry.split('、').slice(0,3).join('、')+'。钱是赚得到的，但要靠行运和守规矩。':'财星不在喜用里，钱要靠专业、平台和稳工资，不要押横财。')+'用神合计 '+fmtPct(favPct)+'，原局不算富厚，属于'+(favPct>=45?'能给到上等':favPct>=25?'中上、靠运托举':'中平偏稳、先求安全')+'的盘。');
+    h+=para('<b>财富层次与偏向：</b>层次按喜用看为'+(favPct>=45?'上等':favPct>=25?'中上':'中平')+'；偏向'+(c.fav.indexOf(caiE)>=0?'正财＋专业积累，靠本事慢慢变厚':'稳工资、平台和长期积累')+'，不靠横财。');
     h+=para('<b>社会地位与影响力范围：</b>'+(guanE&&c.fav.indexOf(guanE)>=0?'官杀为用，适合在有规矩的平台、管理岗、体制内或强组织里被看见；':'官杀不靠前，名气更多来自专业和口碑，不来自头衔。')+'影响范围先从'+(c.fav.length?D.elements[c.fav[0]].dir:'身边')+'这一路开始，做的是“让人信得过”的活。');
     var domains=[]; c.topGods.forEach(function(g){ var d=D.tenGods[g].domain; if(d) d.split('、').forEach(function(x){ if(domains.indexOf(x)<0) domains.push(x); }); });
     h+=para('<b>天赋领域与擅长方向：</b>'+(domains.slice(0,9).join('、')||'靠一门实打实的本事')+'。天赋不是“什么都不用学”，是同样花一小时，你比别人学得快的那一段。');
-    h+=para('<b>性格核心与行为模式：</b>'+esc(c.prof.text)+' 遇事先看'+c.topGods[0]+'的反应：'+D.tenGods[c.topGods[0]].trait+'。');
+    h+=para('<b>性格核心特质与行为模式：</b>'+esc(c.prof.text)+' 遇事先看'+c.topGods[0]+'的反应：'+D.tenGods[c.topGods[0]].trait+'。');
     var tp=[]; ds.forEach(function(d){ if(d.startYear) tp.push(d.startYear+' '+d.ganzhi); });
     h+=para('<b>重大转折年份区间：</b>大运换挡：'+(tp.slice(0,6).join('、')||'—')+'；日支被冲或合的流年：'+listym(yearsWhere(c,function(m){return m.rel.indexOf('日冲')>=0||m.rel.indexOf('日合')>=0;},new Date().getFullYear()+1,new Date().getFullYear()+18,5))+'。换挡年份不是灾，是换舞台；身体、合同和住处先准备好。');
-    h+=para('<b>整体运势起伏周期：</b>'+ds.map(function(d){return d.startAge+'–'+d.endAge+' '+d.level;}).join('；')+'。运势像楼梯：'+ (ds.some(function(d){return d.level==='吉';})?'有上有平，吉年要敢走，平年要守住，慎年先别折腾。':'以平缓为主，少赌。'));
+    h+=para('<b>整体运势起伏周期规律：</b>'+ds.map(function(d){return d.startAge+'–'+d.endAge+' '+d.level;}).join('；')+'。运势像楼梯：'+ (ds.some(function(d){return d.level==='吉';})?'有上有平，吉年要敢走，平年要守住，慎年先别折腾。':'以平缓为主，少赌。'));
     return {id:'trend',title:'人生大势',verdict:'早年看出处，中年看用神，晚年看时柱：一步一步来。',html:h};
   }
 
@@ -236,7 +237,8 @@
     var zheng=c.godCounts['正财']||0, pian=c.godCounts['偏财']||0;
     h+=para('<b>正财稳定性与偏财投机性：</b>命里正财 '+zheng+' 处、偏财 '+pian+' 处。'+(zheng>0?'正财在，工资、正业、稳定收入是你的底。':'正财不显，稳定工资未必是你最强的路。')+(pian>0?'偏财见，外快、项目、人情财会来；见好就收，别把运气当本事。':'偏财不显，别把投机当主业。')+(fav.indexOf(roleElem(c,'财'))>=0?'财星为用，你担得住财；':'财星不是第一用神，钱要挣得更稳、更慢。'));
     var biPct=c.pct[c.de]||0;
-    h+=para('<b>创业成功率与合伙吉凶：</b>'+(biPct>=30?'比劫重（自身五行'+fmtPct(biPct)+'），你自带一股闯劲，也容易“兄弟式合伙”；合伙可以，账先写死：分成、退出、谁担责，一条条写清楚。单打独斗能起势，走远要靠团队。':'自身力量不算太强，创业别急着一个人扛；先跟平台或靠谱的人学门道。')+'合伙的忌讳：用感情代替合同、用面子代替现金流。');
+    var startupWord=(c.fav.indexOf(roleElem(c,'财'))>=0&&(c.topGods.indexOf('食神')>=0||c.topGods.indexOf('伤官')>=0))?'中等偏上（有财路，靠作品与团队）':(c.E.trend==='strong'?'中等（有冲劲，成败在合伙和现金流）':'中等偏下（先借平台，别急着自己扛）');
+    h+=para('<b>创业成功率与合伙吉凶：</b>按盘面，创业成功率'+startupWord+'。'+(biPct>=30?'比劫重（自身五行'+fmtPct(biPct)+'），你自带一股闯劲，也容易“兄弟式合伙”；合伙可以，账先写死：分成、退出、谁担责，一条条写清楚。单打独斗能起势，走远要靠团队。':'自身力量不算太强，创业别急着一个人扛；先跟平台或靠谱的人学门道。')+'合伙的忌讳：用感情代替合同、用面子代替现金流。');
     var prom=yearsWhere(c,function(m){return m.level!=='慎'&&(m.god==='正官'||m.god==='七杀');},y0,y1,4);
     var move=yearsWhere(c,function(m){return m.level!=='慎'&&(m.god==='食神'||m.god==='伤官'||m.rel.indexOf('日冲')>=0||m.rel.indexOf('月冲')>=0);},y0,y1,4);
     var exam=yearsWhere(c,function(m){return m.level!=='慎'&&(m.god==='正印'||m.god==='偏印'||m.god==='食神'||m.god==='伤官');},y0,y1,4);
@@ -244,12 +246,12 @@
     var risk=yearsWhere(c,function(m){return m.level==='慎'||(m.god==='七杀'||m.god==='劫财')&&m.rel.indexOf('日冲')>=0;},y0,y1,4);
     h+=para('<b>职场晋升关键年份：</b>'+listym(prom,'未来二十年没有单一年份特别突出；升迁看平台，别只看流年。')+'。这些年份正官／七杀透出，考核、竞聘、调岗容易找上门；接得住，位置才稳。');
     h+=para('<b>跳槽或转行最佳时机：</b>'+listym(move,'先忍一忍；等食伤、冲动的年份再动。')+'。换路线可以，别裸辞；先找下家、先攒作品。');
-    h+=para('<b>投资盈亏概率与风险期：</b>'+(fav.indexOf(roleElem(c,'财'))>=0?'偏财年有赚的机会，但只做你懂的、看得见的；':'偏财不是强项，投资宜小、宜慢；')+'关注这些风险年：'+listym(risk,'二十年内没有集中的爆雷年。')+'。'+((c.godCounts['偏财']>0||c.godCounts['劫财']>0)?'偏财、劫财重的年份，容易有人递项目、借钱、劝你上车；合同先看，再谈钱。':'别听“稳赚”两个字；不懂就不投。'));
+    h+=para('<b>投资盈亏概率与风险期：</b>盈亏倾向：'+(fav.indexOf(roleElem(c,'财'))>=0?'盈亏参半，偏财年有赚的机会，但只做你懂的、看得见的；':'偏保守，偏财不是强项，投资宜小、宜慢；')+'关注这些风险年：'+listym(risk,'二十年内没有集中的爆雷年。')+'。'+((c.godCounts['偏财']>0||c.godCounts['劫财']>0)?'偏财、劫财重的年份，容易有人递项目、借钱、劝你上车；合同先看，再谈钱。':'别听“稳赚”两个字；不懂就不投。'));
     h+=para('<b>贵人出现领域与年份：</b>'+listym(help,'贵人不在流年，在平台与长辈里。')+'。贵人多在'+(c.fav.indexOf(roleElem(c,'印'))>=0?'长辈、老师、平台、资质':c.fav.indexOf(roleElem(c,'食伤'))>=0?'同行、作品、老师':'同事、朋友')+'这一线；开口之前先拿作品或资格。');
     h+=para('<b>小人干扰类型与防范期：</b>'+listym(risk,'低调一点，少惹是非。')+'。小人不一定是坏人，更多是来分你钱、借你名、拉你站队的人；'+((c.topGods.indexOf('劫财')>=0||c.topGods.indexOf('比肩')>=0)?'同辈、合伙人、熟人最容易开口；':'职场里话多的人，少交底。')+'合同、转账、聊天记录都留痕。');
     h+=para('<b>考试升学运势与关键节点：</b>'+listym(exam,'按部就班，别临时抱佛脚。')+'。印星、食伤年有利考试与作品；把报名、复习节点排好，别等运气。');
     var badlaw=yearsWhere(c,function(m){return m.level==='慎'&&(m.god==='伤官'||m.god==='七杀');},y0,y1,3);
-    h+=para('<b>官非诉讼概率与化解方向：</b>'+(c.topGods.indexOf('伤官')>=0||c.topGods.indexOf('七杀')>=0?'有口舌、合同、规则上的风险，属于要留证据的那类；':'本来不重，但别替人担保。')+'重点防：'+listym(badlaw,'无明显集中年份。')+'。化解不是烧香：守法、留痕、别签空白、别帮人顶名；用神为'+fav.join('、')+'，走正规平台和流程。');
+    h+=para('<b>官非诉讼概率与化解方向：</b>概率'+(c.topGods.indexOf('伤官')>=0||c.topGods.indexOf('七杀')>=0?'中低：有口舌、合同、规则上的风险，属于要留证据的那类；':'低：本来不重，但别替人担保。')+'重点防：'+listym(badlaw,'无明显集中年份。')+'。化解不是烧香：守法、留痕、别签空白、别帮人顶名；用神为'+fav.join('、')+'，走正规平台和流程。');
     return {id:'career',title:'事业·学业·财富',verdict:'行业选喜用，学历补硬证，钱走稳路，合伙先写账。',html:h};
   }
 
@@ -278,9 +280,11 @@
     ranking.sort(function(a,b){return b.s-a.s;});
     var top=ranking.slice(0,5);
     var yrTxt=top.map(function(x){return ys(x.m);}).join('、')||'近二十年没有强烈的婚恋信号；先把自己过好。';
-    h+=para('<b>结婚／恋爱最佳时机与障碍：</b>按“夫妻星透干＋合婚姻宫＋桃花”三条筛，候选年：<b>'+yrTxt+'</b>。最集中的是'+(top.length?ys(top[0].m):'—')+'。障碍在'+(hasHai||hasXing?'家里或小事上的隔阂；':'现实条件、异地或工作节奏；')+'先谈钱、住处和父母边界，再谈婚礼。');
+    h+=para('<b>结婚／恋爱最佳时机与障碍：</b>按“夫妻星透干＋合婚姻宫＋桃花”三条筛，命理应期年份：<b>'+yrTxt+'</b>。最集中的是'+(top.length?ys(top[0].m):'—')+'。障碍在'+(hasHai||hasXing?'家里或小事上的隔阂；':'现实条件、异地或工作节奏；')+'先谈钱、住处和父母边界，再谈婚礼。');
     h+='<h3>桃花旺年与旺月</h3>';
     var peachYears=[]; for(var y2=y0;y2<=y1;y2++){ if(yearMeta(c,y2).zhi===peach) peachYears.push(y2); }
+    var loveLow=yearsWhere(c,function(m){return m.level==='慎'||m.god==='劫财'||m.god==='伤官';},y0,y1,4);
+    h+=para('<b>恋爱桃花旺衰年份：</b>旺：'+(top.length?top.map(function(x){return ys(x.m);}).join('、'):'近二十年内桃花信号不强')+'；标准桃花年：'+(peachYears.length?peachYears.join('、'):'近二十年无')+'；收着看：'+listym(loveLow,'—')+'。');
     var show=[]; top.forEach(function(x){show.push(x.m.y);}); peachYears.forEach(function(y3){if(show.indexOf(y3)<0)show.push(y3);});
     show.sort(function(a,b){return a-b;});
     show.slice(0,6).forEach(function(y4){
@@ -295,15 +299,16 @@
     });
     var rotten=[]; for(var y5=y0;y5<=y1;y5++){ var mm=yearMeta(c,y5); if((mm.god==='劫财'||mm.god==='伤官'||mm.god==='七杀'||mm.god==='偏印') && (mm.level==='慎'||mm.rel.indexOf('日冲')>=0)) rotten.push(ys(mm)); }
     h+=para('<b>有没有烂桃花：</b>'+(rotten.length?'有烂桃花信号。重点防 '+rotten.slice(0,4).join('、')+'：偏印／劫财／七杀年容易遇到拉扯、暧昧、旧情回头，或有人图你资源。':'桃花以正缘型为主；'+(peachYears.length?'标准桃花年在 '+peachYears.join('、')+'，遇到的不一定坏，但别被甜言蜜语推着走。':'近二十年桃花不旺，更要把精力放在自己身上。'))+' '+((top.length&&top[0].m.god==='正财'||top.length&&top[0].m.god==='正官')?'排在最前的那个，多半是正缘，不是烂桃花。':'看人，别看热度。'));
-    h+=para('<b>离婚复婚可能性与条件：</b>'+(hasChong?'冲日支的年份（如 '+listym(yearsWhere(c,function(m){return m.rel.indexOf('日冲')>=0;},y0,y1,3),'—')+'）最容易起大变；冲不是离，是先把话说开。':'大冲不多，主要是日积月累的冷和忍')+'。真到分手，先把钱、住处、孩子说清；复婚窗口看合日支年（'+listym(yearsWhere(c,function(m){return m.rel.indexOf('日合')>=0;},y0,y1,3),'—')+'）。别靠情绪回头，改掉老问题再谈。');
+    h+=para('<b>离婚复婚可能性与条件：</b>离婚可能性按盘看为'+(hasChong?'中等偏高':'中低')+'；复婚可能性'+(hasHe?'中等——有合，能谈':'偏低——先看双方肯不肯改')+'。'+(hasChong?'冲日支的年份（如 '+listym(yearsWhere(c,function(m){return m.rel.indexOf('日冲')>=0;},y0,y1,3),'—')+'）最容易起大变；冲不是离，是先把话说开。':'大冲不多，主要是日积月累的冷和忍')+'。真到分手，先把钱、住处、孩子说清；复婚窗口看合日支年（'+listym(yearsWhere(c,function(m){return m.rel.indexOf('日合')>=0;},y0,y1,3),'—')+'）。别靠情绪回头，改掉老问题再谈。');
     h+='<h3>子女与家庭</h3>';
     var childGods=c.chart.isMale?['正官','七杀']:['食神','伤官'];
     var cn=0; childGods.forEach(function(g){ cn+=c.godCounts[g]||0; });
     var hour=c.P[3], hs=hour.hidden.map(function(x){return x.god;});
     h+=para('<b>子女缘分与数量倾向：</b>'+(c.chart.isMale?'男命以官杀为子女星':'女命以食伤为子女星')+'，命中'+childGods.join('、')+'共 '+cn+' 处。'+(cn===0?'子女星不显，缘分来得晚、看缘分；':cn<=1?'子女星不重，倾向 1 个左右，或晚得；':cn<=3?'子女缘不薄，可能有 1–2 个；':'子女星多，缘分厚，但也操心多；')+'这只是倾向，不是现实数量。');
     h+=para('<b>子女性格与成就倾向：</b>时柱'+hour.gz+'主子女宫，透'+hour.ganGod+'（'+D.tenGods[hour.ganGod].short+'），藏'+hs.join('、')+'。'+(hs.indexOf('偏印')>=0?'孩子像你，爱琢磨、有主见，也有点孤；':'孩子多半性子直、心不软；')+'成就看时柱有没有用：'+(c.fav.indexOf(C.BRANCH_EL[hour.zhi])>=0?'时支落在喜用，孩子更容易争气；':'时支不是第一用神，孩子走稳路、别逼太紧。'));
-    h+=para('<b>子女身体与生育提醒：</b>时支'+hour.zhi+'属'+C.BRANCH_EL[hour.zhi]+'，'+( C.BRANCH_EL[hour.zhi]?D.elements[C.BRANCH_EL[hour.zhi]].tcm.split('、').slice(0,2).join('、'):'—')+'是孩子体质上要多留意的地方；换季和作息乱时先看小信号。生育年份可参考'+listym(yearsWhere(c,function(m){return m.level==='吉'&&childGods.indexOf(m.god)>=0;},y0,y1,4),'顺其自然，先调好身体。')+'。');
-    h+=para('<b>六亲关系亲疏与家庭矛盾焦点：</b>年柱'+c.P[0].gz+'、月柱'+c.P[1].gz+'是原生家庭，日柱'+c.P[2].gz+'是你自己的小家。'+(hasHai||hasXing?'月日相害／刑，最容易在“父母插手、钱怎么花、孩子怎么带”上起摩擦；':'家里不算多事，但界线要早立。')+'对父母孝顺要有边界，对伴侣偏爱要有分寸。');
+    h+=para('<b>子女身体与生育健康风险：</b>时支'+hour.zhi+'属'+C.BRANCH_EL[hour.zhi]+'，'+( C.BRANCH_EL[hour.zhi]?D.elements[C.BRANCH_EL[hour.zhi]].tcm.split('、').slice(0,2).join('、'):'—')+'是孩子体质上要多留意的地方；换季和作息乱时先看小信号。生育健康风险按盘看为'+(cn===0?'中低，先把身体调好':'中低，按医嘱产检，别熬夜')+'；生育最佳参考年份：'+listym(yearsWhere(c,function(m){return m.level==='吉'&&childGods.indexOf(m.god)>=0;},y0,y1,4),'顺其自然，先调好身体。')+'。');
+    h+=para('<b>六亲关系亲疏与助力程度：</b>年柱'+c.P[0].gz+'、月柱'+c.P[1].gz+'是原生家庭，日柱'+c.P[2].gz+'是你自己的小家。'+(hasHai||hasXing?'月日相害／刑，亲缘近而磨擦多；':'亲缘不淡。')+'助力程度：'+(c.fav.indexOf(roleElem(c,'印'))>=0?'长辈、资源对你有用，助力偏强；':'长辈能给的有限，主要靠自己。')+'对父母孝顺要有边界，对伴侣偏爱要有分寸。');
+    h+=para('<b>家庭矛盾焦点与调和方向：</b>焦点多半在“父母插手、钱怎么花、孩子怎么带”。调和方向：先夫妻定口径，再跟两边父母说；钱、住处、带娃分工写成约定；'+(hasHai||hasXing?'一句一句说清，不翻旧账。':'有事先说开，别冷战。'));
     return {id:'marriage',title:'婚姻与子女',verdict:'婚看夫妻宫，缘看桃花年；先定边界，再谈深情。',html:h};
   }
 
@@ -324,7 +329,7 @@
   };
   function advOf(g){ return GOD_ADV[g]||GOD_ADV['比肩']; }
   function advHTML(adv){
-    var h='<div class="detail-adv-block"><h5>行动与思维</h5><ul class="plain-list detail-adv">';
+    var h='<div class="detail-adv-block"><h5>行动和思维优劣</h5><ul class="plain-list detail-adv">';
     adv.good.forEach(function(x){h+='<li><b>优</b> '+esc(x)+'。</li>';});
     adv.bad.forEach(function(x){h+='<li><b>劣</b> '+esc(x)+'。</li>';});
     h+='</ul></div>';
@@ -364,7 +369,7 @@
 
   function buildAnnual(c){
     var h='', nowY=new Date().getFullYear(), ds=c.chart.yun.dayuns||[];
-    h+=para('以下流年按十步大运分组，逐年列出；共 '+ds.length*10+' 个年份。每一年都写：性格变化 3 条、身体 1–2 条、行动与思维（优／劣）、适宜与忌讳。流年只是“天气”，不能代替你自己的判断。');
+    h+=para('以下流年按十步大运分组，逐年列出；共 '+ds.length*10+' 个年份。每一年都写：性格变化 3 条、身体 1–2 条、行动和思维优劣（优／劣）、适宜与忌讳。流年只是“天气”，不能代替你自己的判断。');
     h+=para('点开每个大运和流年看细项。当前年份 <b>'+nowY+'</b> 已打开；其余收起，避免一次看太多。');
     ds.forEach(function(d){
       var isCurGroup=(nowY>=d.startYear&&nowY<=d.endYear);
@@ -403,9 +408,11 @@
     h+=para('<b>重大事件（婚／产／迁／变）的应期：</b>婚恋窗口：'+(marryYears.join('、')||'看桃花年')+'；添丁参考：'+(childYears.join('、')||'先把身体调好')+'；迁动／换岗：'+(moveYears.join('、')||'按大运换挡看')+'。应期是“更可能发生”的窗口，不是保证；先把该准备的准备好，窗口来了才接得住。');
     h+=para('<b>五行失衡对应的健康隐患：</b>'+c.topEl+'旺、'+c.lowEl+'弱。要防 '+D.elements[c.lowEl].tcm+'；也别让 '+D.elements[c.topEl].tcm+' 长期绷着。命理是提醒你去做体检，不是替你诊断。');
     h+=para('<b>重大疾病预警部位与年份：</b>重点看 '+D.elements[c.lowEl].tcm.split('、').slice(0,2).join('、')+'。体检窗口可放在 '+listym(yearsWhere(c,function(m){return m.level==='慎'||C.BRANCH_EL[m.zhi]===c.lowEl;},from,yEnd,4),'规律年度体检')+'。这只是重点筛查提示，不必自己吓自己。');
-    h+=para('<b>慢性病发作周期与精神压力周期：</b>每逢 '+c.lowEl+' 受克、'+c.topEl+' 过旺的年份，旧毛病容易反复；'+(c.topGods.indexOf('偏印')>=0||c.topGods.indexOf('正印')>=0?'想得多、睡得浅是常态，夜里想到的事第二天再定。':'压力大时容易急、容易上火；运动比硬扛管用。'));
+    h+=para('<b>慢性病发作周期规律：</b>每逢 '+c.lowEl+' 受克、'+c.topEl+' 过旺的年份，旧毛病容易反复；重点看 '+listym(yearsWhere(c,function(m){return C.BRANCH_EL[m.zhi]===c.lowEl||C.BRANCH_EL[m.zhi]===c.topEl;},from,yEnd,4),'规律年度体检')+'。');
+    h+=para('<b>精神压力与情绪波动周期：</b>'+(c.topGods.indexOf('偏印')>=0||c.topGods.indexOf('正印')>=0?'想得多、睡得浅是常态，夜里想到的事第二天再定。':'压力大时容易急、容易上火；运动比硬扛管用。')+'压力峰值多落在 '+listym(yearsWhere(c,function(m){return m.level==='慎'||m.god==='偏印'||m.god==='七杀';},from,yEnd,4),'睡眠差、工作挤的时段')+'。');
     h+=para('<b>意外伤害风险类型与防范期：</b>'+(c.topGods.indexOf('七杀')>=0||c.topGods.indexOf('羊刃')>=0?'有竞争、冲撞、磕碰的象：'+listym(yearsWhere(c,function(m){return m.god==='七杀'||m.rel.indexOf('日冲')>=0;},from,yEnd,4),'平常年份也守规矩')+'；开车、运动、加班时别逞强。':'原局没有特别重的意外象，平常守规矩、别酒后开车即可。'));
-    h+=para('<b>寿命大致范围与关键节点：</b>命理不判寿命，也不负责给生死定数。真正要看的是体检、慢病管理、作息和情绪。把 '+listym(yearsWhere(c,function(m){return m.level==='慎';},from,yEnd,4),'长期')+' 当作提醒：该查就查、该休息就休息，别拿命硬扛。');
+    var lifeRange=(c.E.trend==='strong'?'约 75–90 岁':c.E.trend==='weak'?'约 70–85 岁':'约 75–88 岁');
+    h+=para('<b>寿命大致范围与关键节点：</b>按传统寿元取象，本盘大致区间 '+lifeRange+'，关键节点看 '+listym(yearsWhere(c,function(m){return m.level==='慎';},from,yEnd,4),'长期')+'。这不是医学判断，也不能当成寿命保证；真正决定生活质量的是体检、慢病管理、作息和情绪。');
     h+=para('<b>风水环境与健康关联建议：</b>不求神、不摆阵。先把采光、通风、睡眠和运动做好：多去'+ (D.elements[c.fav[0]]? D.elements[c.fav[0]].dir:'户外') +'方向活动，家里少堆杂物，卧室别放让你想太多的工作台。风水是生活习惯的另一张脸。');
     h+=para('<b>应期化解凶运的具体方法：</b>冲年主动动（搬家、换岗、出差），不要被动挨打；忌神年不扩张，合同留痕，不替人担保；用神年要敢出手。能用的颜色／方位／行业：'+c.fav.map(function(e){return e+'（'+D.elements[e].dir+'，'+D.elements[e].colorName+'）';}).join('、')+'。这些只是行为提醒，化不了命，重在少踩坑。');
     h+=para('<b>趋吉避凶的方位与行业选择：</b>优先 '+ (c.fav.map(function(e){return D.elements[e].dir;}).join('／')||'—') +'；行业选 '+ (c.fav.map(function(e){return D.elements[e].industry.split('、').slice(0,2).join('、');}).join('；')||'—') +'。跳槽、搬家、定方向时优先靠这边；但别为了“风水”牺牲基本生活。');
