@@ -813,3 +813,7 @@ a.num-back{text-decoration:none}
   .life-tags span{display:block}
   .num-table{min-width:560px}
 }
+
+
+/* v7: auto-inherit notice from八字 input */
+.num-auto{position:relative;z-index:1;margin:16px 0 0;padding:8px 11px;border-left:2px solid var(--gold);background:rgba(250,242,225,.82);font-family:var(--font-sans);font-size:11px;line-height:1.75;color:#6f583d;border-radius:2px}

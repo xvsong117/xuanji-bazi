@@ -174,12 +174,48 @@
     $('numRef').innerHTML=h;
   }
 
+  function inheritLastInput(){
+    var note=$('autoNote'); if(!note) return false;
+    var input=null;
+    try{ input=JSON.parse(localStorage.getItem('xuanji.last.v1')||'null'); }catch(e){}
+    if(!input||!input.mode){
+      note.textContent='还没有八字排盘记录；下面先用资料里的示例日期。';
+      note.hidden=false; return false;
+    }
+    if(input.mode==='pillars'){
+      note.textContent='你上次用的是「四柱直排」，只有四柱、没有完整公历生日，无法自动换算；请在下面手填日期。';
+      note.hidden=false; return false;
+    }
+    var sol=null, lunarBit='';
+    try{
+      if(input.mode==='solar' && input.solar){
+        sol=input.solar;
+      } else if(input.mode==='lunar' && input.lunar){
+        var l=input.lunar;
+        var lu=Lunar.fromYmdHms(l.y,(l.leap?-l.m:l.m),l.d,l.h,l.min,0);
+        var so=lu.getSolar();
+        sol={y:so.getYear(),m:so.getMonth(),d:so.getDay(),h:so.getHour(),min:so.getMinute()};
+        lunarBit='农历 '+l.y+'年'+(l.leap?'闰':'')+l.m+'月'+l.d+'日 '+pad2(l.h)+':'+pad2(l.min)+' → ';
+      }
+    }catch(e){}
+    if(!sol){
+      note.textContent='没能读取上次八字盘的日期；请在下面手填。';
+      note.hidden=false; return false;
+    }
+    $('lifeDate').value=sol.y+'-'+pad2(sol.m)+'-'+pad2(sol.d);
+    $('triDate').value=sol.y+'-'+pad2(sol.m)+'-'+pad2(sol.d)+'T'+pad2(sol.h)+':'+pad2(sol.min);
+    renderLife(); renderTri();
+    note.textContent='已从你刚排的八字盘带入：'+lunarBit+'公历 '+sol.y+'-'+pad2(sol.m)+'-'+pad2(sol.d)+' '+pad2(sol.h)+':'+pad2(sol.min)+'。两套数字已自动算好，无需重填。'+(input.useTrue?' 八字盘用了真太阳时校正；本页按你输入的钟表时间计。':'');
+    note.hidden=false;
+    return true;
+  }
+
   function init(){
     buildLifeRef(); buildNumRef();
     $('lifeForm').addEventListener('submit',function(e){e.preventDefault();renderLife();});
     $('triForm').addEventListener('submit',function(e){e.preventDefault();renderTri();});
     $('triFold').addEventListener('change',renderTri);
-    renderLife(); renderTri();
+    if(!inheritLastInput()){ renderLife(); renderTri(); }
   }
 
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
