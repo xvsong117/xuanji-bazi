@@ -25,6 +25,17 @@
     9:'心肠热、想法多，什么都想要；学会取舍。'
   };
   var INNER_MAP=[2,4,6,8,1,3,5,7,9];
+  var LIFE_MORE={
+    1:'你这种人，最怕的不是没人服，是没人敢劝。一个人能冲，一群人才能走远；学会分权、分钱、分功，你才不只是能人，而是能成事的人。',
+    2:'你靠人和、靠细节吃饭，最会看人脸色。可你越怕冲突，越容易把不满攒成内伤；该说“不”的时候，别绕。',
+    3:'你靠脑子和嘴吃饭，起势快，也容易把热闹当成果。定一件事做满，比开十个头值钱；脾气上来，先停一秒。',
+    4:'你适合把混乱变成流程，是团队里最能落地的人。别把谨慎拖成犹豫，也别把全家的期待都背在身上。',
+    5:'你学东西快，朋友多，直觉灵敏。最怕兴趣太广、承诺太多；收窄一条路，反而能走远。',
+    6:'你像个“问题回收站”，别人一张口，你就想接。先问自己愿不愿意、值不值得；不然帮到最后，只剩抱怨。',
+    7:'你最大的本钱是脑子，不是人脉。少纠结别人怎么想，多把一个问题钻透；拿得出手的东西，比合群更能让你站住。',
+    8:'你有野心，也会算账，越难的事越能显出你。钱要挣，局要控；别把每场都当决战，也别为了面子硬撑。',
+    9:'你共情强，是天然的连接者；但你的时间容易被所有人分走。先定自己的边界，再帮人，你的好才值钱。'
+  };
 
   var NUM={
     1:{name:'子',animal:'鼠',elem:'水',yin:'阳中阳',dir:'正北',person:'中男'},
@@ -82,6 +93,7 @@
     h+='<div class="life-tags"><span class="life-pos">正面 · '+esc(info.pos)+'</span><span class="life-neg">负面 · '+esc(info.neg)+'</span></div>';
     h+='<p class="life-inner"><span>内心码 '+inner+'</span>'+esc(innerD)+'　<small>（原文称“生命灵数”：'+esc(spirit)+'）</small></p>';
     h+='</div></div>';
+    h+='<div class="num-judg"><span class="nj-k">再断一句</span><p>'+esc(LIFE_MORE[r.root])+'</p></div>';
     out.innerHTML=h;
     $('lifeVerdict').textContent=r.root+' 号人：'+info.gist;
   }
@@ -109,6 +121,26 @@
     else r='—';
     if(Math.abs(a-b)===6) r+=' · 六冲';
     return r;
+  }
+
+  var PAIR_DETAIL={
+    '生':['年—月相生：早年有人扶，环境顺着你。被照顾得多，容易晚熟；有人递梯子，也要自己肯爬。','月—日相生：中年有人帮，家与事业能互相成全。别把帮忙当应该，账和情要分开。','日—时相生：晚年有人靠，子女、晚辈与你合得来。留点余地，别把担子全压给孩子。'],
+    '克':['年—月相克：早年管得紧，长辈给的压力大。先学会不被吓住，也别把硬话全咽下去。','月—日相克：中年内外拉扯多，钱和家容易顶在一起。先定规矩，再讲情分。','日—时相克：晚年为子女、晚辈操心。钱和住处要早安排，别等事情逼到眼前。'],
+    '比和':['年—月同气：早年像家里人的翻版，好的赖的都容易学。先看清，再照抄。','月—日同气：中年多要自己扛，身边人未必顶用。靠得住的是手艺和现金流。','日—时同气：晚景冷暖，多半由你早年的安排决定。早留退路。'],
+    '冲':['年—月相冲：早年搬家、换环境多，亲缘聚少离多。','月—日相冲：中年变动大，工作、住处、婚姻都可能换。冲不是灾，是要变；变前先留后手。','日—时相冲：晚年也闲不住，住处、身体、子女往来多变动。']
+  };
+  var STAGE_SHORT={
+    '生':['早年有人扶','中年有人帮','晚年有人靠'],
+    '克':['早年管得紧','中年拉扯多','晚年多操心'],
+    '比和':['早年随家人','中年自己扛','晚年靠安排'],
+    '冲':['早年多迁徙','中年多变动','晚年闲不住']
+  };
+  function relKind(rel){
+    if(!rel) return '';
+    if(rel.indexOf('六冲')>=0) return '冲';
+    if(rel.indexOf('克')>=0) return '克';
+    if(rel.indexOf('生')>=0) return '生';
+    return '比和';
   }
 
   function triCalc(){
@@ -161,12 +193,20 @@
     for(var j=0;j<used.length;j++){ var e=NUM[used[j]]&&NUM[used[j]].elem; if(e) cnt[e]=(cnt[e]||0)+1; }
     var ec=Object.keys(cnt).map(function(x){return x+' '+cnt[x];}).join(' · ');
     h+='<div class="tri-sum"><span>五行分布</span>'+esc(ec)+'</div>';
-    h+='<p class="tri-bound">本页只到“四数—五行—相邻生克”，不自动生成断语。四数之上还有 169 卦、四邻、交通、阳宅等大量内容，原书口径互相打架；不在这里硬算。</p>';
+    h+='<p class="tri-bound">本页断语只到“四数—五行—三组相邻生克”这一层。169 卦、四邻、交通、阳宅等大量内容，原书口径互相打架，不在这里硬算。</p>';
+    var triKinds=[], triValid=true;
+    for(var k3=0;k3<3;k3++){ var kd=relKind(pairRel(used[pairs[k3][2]],used[pairs[k3][3]])); triKinds.push(kd); if(!kd) triValid=false; }
+    if(triValid){
+      var rh='';
+      for(var k4=0;k4<3;k4++) rh+='<p>'+esc(PAIR_DETAIL[triKinds[k4]][k4])+'</p>';
+      h+='<div class="num-judg tri-judg"><span class="nj-k">三组细看</span>'+rh+'</div>';
+    }
     out.innerHTML=h;
     var vbits=[];
-    for(var k2=0;k2<pairs.length;k2++){ var rel2=pairRel(used[pairs[k2][2]],used[pairs[k2][3]]); if(rel2) vbits.push(rel2.replace(/（.*?）/g,'').replace(/，/g,'')); }
-    if(vbits.length===3) $('triVerdict').textContent='四数 '+used.join('-')+(doFold?'（日数 '+r.dayNum+' 折 '+dUsed+'）':'')+'：'+vbits.join(' · ')+'。';
-    else $('triVerdict').textContent='四数 '+used.join('-')+'：日数 '+r.dayNum+' 超出 12，含日的两组不查表。';
+    for(var k2=0;k2<3;k2++){ vbits.push(triValid?STAGE_SHORT[triKinds[k2]][k2]:''); }
+    var lead='四数 '+used.join('-')+(doFold?'（日数 '+r.dayNum+' 折 '+dUsed+'）':'')+'：';
+    if(triValid) $('triVerdict').textContent=lead+vbits.join('，')+'。';
+    else $('triVerdict').textContent=lead+'日数 '+r.dayNum+' 超出 12，含日的两组不查表。';
   }
 
   function buildNumRef(){

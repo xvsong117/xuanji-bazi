@@ -674,7 +674,7 @@
     h.push('<div class="rh-bigseal" aria-hidden="true">批</div>');
     h.push('<div class="reading-hero-side">');
     h.push('<div class="rh-sel">'+selLine+'</div>');
-    h.push('<div class="rh-actions"><button type="button" class="btn btn-outline" data-act="toChart">← 返回命盘</button><button type="button" class="btn btn-outline" data-act="print">打印命书</button></div>');
+    h.push('<div class="rh-actions"><button type="button" class="btn btn-outline" data-act="toChart">← 返回命盘</button><button type="button" class="btn btn-outline" data-act="print">打印命书</button><a class="btn btn-outline" href="detail.html">详细命书 →</a></div>');
     h.push('</div>');
     h.push('</section>');
     return h.join('');

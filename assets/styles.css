@@ -833,3 +833,93 @@ a.num-back{text-decoration:none}
   .num-reading-hero .rh-name-line h1{font-size:28px}
   .num-layout{display:block}
 }
+
+
+/* ============ v9: richer 数字断语 ============ */
+.num-judg{margin:14px 0 6px;padding:11px 14px 11px 16px;border-left:2px solid var(--red);background:linear-gradient(90deg,rgba(246,236,219,.95),rgba(251,247,239,.38));border-radius:0 2px 2px 0}
+.num-judg .nj-k{display:inline-block;font-family:var(--font-sans);font-size:9.5px;letter-spacing:.14em;color:#fff3df;background:var(--red);padding:1px 6px 2px;border-radius:2px;margin-bottom:5px}
+.num-judg p{font-family:var(--font-serif);font-size:14.5px;line-height:1.9;color:#2d261d;margin:0;text-align:justify}
+.num-judg p + p{margin-top:.5em}
+.tri-judg p{font-size:13.8px;line-height:1.85}
+@media (max-width:760px){
+  .num-judg{padding:10px 11px 10px 12px}
+  .num-judg p{font-size:14px}
+  .tri-judg p{font-size:13.2px}
+}
+
+
+/* ============ v9: 命书详批 (detail.html) ============ */
+.detail-main{max-width:1180px}
+.detail-layout{max-width:1040px;margin:0 auto}
+.detail-hero .rh-lead{font-size:19px}
+.rh-actions a.btn{text-decoration:none}
+.detail-empty{padding:44px 32px;text-align:center;max-width:760px;margin:30px auto}
+.detail-empty h1{font-family:var(--font-serif);font-size:30px;letter-spacing:.08em;margin:10px 0 14px}
+.detail-empty p{font-size:14px;line-height:1.9;color:var(--ink-2);margin:0 0 11px}
+.detail-book h3{font-family:var(--font-serif);font-size:18px;letter-spacing:.07em;line-height:1.5;margin:24px 0 9px;padding-left:10px;border-left:3px solid var(--gold);color:var(--ink)}
+.detail-book h4{font-family:var(--font-serif);font-size:15.5px;letter-spacing:.05em;line-height:1.5;margin:17px 0 7px;color:var(--ink)}
+.detail-book h5{font-family:var(--font-sans);font-size:11px;letter-spacing:.08em;line-height:1.6;margin:12px 0 5px;color:var(--red);font-weight:600}
+.detail-book .detail-sec{scroll-margin-top:92px}
+.detail-book .sec-verdict p{font-size:19px}
+.sec-body .detail-ol{margin:0 0 8px;padding-left:1.45em;font-family:var(--font-serif);font-size:15.2px;line-height:1.9;color:#2b251e;}
+.sec-body .detail-ol li{margin:0 0 .3em;padding-left:.1em;text-align:justify}
+.sec-body .detail-ol li::marker{font-family:var(--font-sans);font-size:.8em;color:var(--red);font-weight:600}
+.sec-body .detail-good li::marker{color:#45664f}
+.sec-body .detail-bad li::marker{color:var(--red)}
+.sec-body .detail-health li{font-size:14.8px;line-height:1.85}
+.sec-body .detail-health li b{color:#7c5e37}
+.sec-body .detail-adv{margin:0 0 8px}
+.sec-body .detail-adv li{font-size:14.4px;line-height:1.8}
+.sec-body .detail-adv li b{color:var(--red);margin-right:3px}
+.sec-body .detail-adv li:nth-child(-n+2) b{color:#45664f}
+.detail-adv-block h5 + .plain-list{margin-top:3px}
+.detail-reltip{font-family:var(--font-sans)!important;font-size:10.8px!important;line-height:1.7!important;color:#8c5d3f!important;background:#faf1e4;border-left:2px solid #cba56b;padding:4px 7px;margin:6px 0!important}
+.detail-disclaimer{margin:22px 0 4px;padding:11px 13px;border-top:1px solid #e3d5be;font-family:var(--font-sans);font-size:10.8px;line-height:1.8;color:var(--ink-3);text-align:justify}
+.detail-book details.detail-run{margin:10px 0;border:1px solid #ddc8a5;border-radius:2px;background:#faf4e8;scroll-margin-top:80px}
+.detail-book details.detail-run > summary{display:flex;flex-wrap:wrap;align-items:center;gap:7px 9px;padding:9px 11px;cursor:pointer;list-style:none;font-family:var(--font-sans);font-size:11px;line-height:1.55;color:#5a4630;background:#f6ecdb}
+.detail-book details.detail-run > summary::-webkit-details-marker{display:none}
+.detail-book details.detail-run[open] > summary{border-bottom:1px solid #e1d0b4}
+.detail-book details.detail-run > summary::before{content:'▸';color:#a78a5c;font-size:11px;line-height:1}
+.detail-book details.detail-run[open] > summary::before{content:'▾'}
+.detail-run .dr-age{font-family:var(--font-sans);font-size:10.5px;color:#876b47;border:1px solid #d9c29a;padding:1px 5px;border-radius:2px;background:#fffaf0;white-space:nowrap}
+.detail-run .dr-gz{font-family:var(--font-serif);font-size:17px;letter-spacing:.08em;color:#2a2118}
+.detail-run .dr-god{color:#7a5d38;font-size:10.5px}
+.detail-run .dr-lv,.detail-year .dr-lv{font-size:10px;padding:1px 6px;border-radius:10px;border:1px solid #c9c0a9;color:#6e604d;background:#f4efe2;white-space:nowrap}
+.detail-run .dr-lv.lv-吉{color:#2f5d42;background:#eaf2e7;border-color:#b9cfb7}
+.detail-run .dr-lv.lv-慎{color:#8b3529;background:#f9e8e0;border-color:#ddb6a7}
+.detail-run .dr-lv.lv-平{color:#705733;background:#f5ecd9;border-color:#d8c39b}
+.detail-runbody{padding:11px 14px 12px}
+.detail-yeargroup{border-color:#d6bd93!important;background:#f8f0df!important}
+.detail-yeargroup > .detail-runbody{padding:5px 8px 10px}
+.detail-year{margin:7px 0;border:1px solid #e5d6be;border-radius:2px;background:#fdfbf5}
+.detail-year > summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:7px 9px;cursor:pointer;list-style:none;font-family:var(--font-sans);font-size:10.5px;color:#5a4630}
+.detail-year > summary::-webkit-details-marker{display:none}
+.detail-year > summary::before{content:'▸';color:#a78a5c;font-size:10px}
+.detail-year[open] > summary::before{content:'▾'}
+.detail-year[open] > summary{border-bottom:1px solid #ebdfc9;background:#faf4e7}
+.detail-year .dy-year{font-family:var(--font-serif);font-size:16px;color:#2a2118}
+.detail-year .dy-gz{font-family:var(--font-serif);font-size:14px;color:#7a5d38}
+.detail-year .dy-god{font-size:10px;color:#8a6c45}
+.detail-year .dy-now{font-family:var(--font-sans);font-size:9px;background:var(--red);color:#fff2df;padding:1px 6px;border-radius:10px}
+.detail-year.is-current{border-color:#b27a5e;box-shadow:0 0 0 1px rgba(155,58,44,.08)}
+.detail-yearbody{padding:8px 10px 10px}
+.detail-yearbody h5,.detail-runbody h5{font-family:var(--font-sans);font-size:10.5px;letter-spacing:.08em;color:#9b3a2c;margin:10px 0 3px;font-weight:600}
+.detail-yearbody h5:first-child,.detail-runbody h5:first-child{margin-top:0}
+.detail-yearbody .detail-ol,.detail-runbody .detail-ol{font-size:14px;line-height:1.8}
+.detail-yearbody .detail-health li,.detail-runbody .detail-health li{font-size:13.6px;line-height:1.8}
+.detail-yearbody .detail-adv li,.detail-runbody .detail-adv li{font-size:13.5px;line-height:1.78}
+.detail-book details.detail-yeargroup > summary::before{font-size:11px}
+@media (max-width:760px){
+  .detail-book details.detail-run > summary{gap:4px 6px;padding:8px 8px}
+  .detail-run .dr-gz{font-size:15px}
+  .detail-runbody{padding:9px 9px 10px}
+  .detail-yearbody{padding:7px 7px 8px}
+  .detail-yeargroup > .detail-runbody{padding:4px 5px 8px}
+  .detail-book .detail-sec{padding:19px 0 20px}
+  .detail-hero .rh-lead{font-size:17px}
+  .detail-layout{display:block}
+}
+@media print{
+  .detail-book details:not([open]) > *:not(summary){display:block!important}
+  .detail-book details > summary{background:none!important}
+}
