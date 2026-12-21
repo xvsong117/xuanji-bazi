@@ -1053,3 +1053,46 @@ a.num-back{text-decoration:none}
   .reading-book h4{font-size:14.5px}
   .rn-group-title{padding:7px 8px 1px;flex-basis:100%}
 }
+
+
+/* ============ v15: 命书时间类条目收拢成日期行 ============ */
+.sec-body .detail-facts li.fact-dateblock{padding-bottom:9px}
+.date-list{display:flex;flex-direction:column;gap:4px;margin:5px 0 0;text-align:left}
+.date-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 7px;padding:5px 9px;border:1px solid #eee0cb;border-left:2px solid #d9bd92;background:#fcf8f0;border-radius:2px;line-height:1.6}
+.date-line.is-key{border-left-color:var(--red);background:#fbf2e2}
+.date-year{font-family:var(--font-sans);font-size:11.5px;font-weight:600;letter-spacing:.01em;color:#3f3427;min-width:82px;white-space:nowrap}
+.date-mark{font-family:var(--font-sans);font-size:9px;line-height:1.5;color:#fff3e3;background:var(--red);border-radius:2px;padding:0 4px;white-space:nowrap}
+.date-tag{font-family:var(--font-sans);font-size:9px;line-height:1.6;color:#8a4633;border:1px solid #d8bd9c;border-radius:2px;padding:0 5px;white-space:nowrap;background:#fffaf2}
+.date-when{font-family:var(--font-serif);font-size:13.5px;color:#2e261d;line-height:1.6}
+.date-range{font-family:var(--font-sans);font-size:10px;color:#8a7760;white-space:nowrap}
+.date-groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.date-group-head{display:inline-block;font-family:var(--font-sans);font-size:9.5px;letter-spacing:.08em;color:#fff4e3;border-radius:2px;padding:1px 7px;line-height:1.7}
+.date-group-head.good{background:#8a6a37}
+.date-group-head.bad{background:#8d4134}
+.date-group .date-list{margin-top:4px}
+.date-empty{font-family:var(--font-serif);font-size:13px;color:#8a7760;padding:4px 2px}
+@media (max-width:760px){
+  .date-groups{grid-template-columns:1fr;gap:6px}
+  .date-line{padding:4px 7px;gap:2px 6px}
+  .date-year{min-width:76px;font-size:11px}
+  .date-when{font-size:13px}
+  .date-range{font-size:9.5px}
+}
+
+
+/* ============ v15: 数字结果 display cleanup ============ */
+.num-result-grid{grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch}
+.num-result-card{padding:10px 10px 9px;display:flex;flex-direction:column;justify-content:flex-start}
+.num-result-card.primary{border-color:#c99d63;background:#fbf2e1}
+.num-result-card.primary > b{font-size:32px;line-height:1.12}
+.num-result-card > b{font-size:24px}
+.num-result-card > em{margin-top:auto;padding-top:3px}
+.num-check-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:5px;margin:-5px 0 12px;font-family:var(--font-sans);font-size:10px;color:#8d7c63;line-height:1.6}
+.num-check-line i{font-style:normal;color:#c0ab89}
+@media (max-width:1100px){ .num-result-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:760px){
+  .num-result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .num-result-card > b{font-size:23px}
+  .num-result-card.primary > b{font-size:30px}
+  .num-check-line{justify-content:flex-start;margin:-4px 0 10px}
+}

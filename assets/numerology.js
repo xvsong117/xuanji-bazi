@@ -148,10 +148,6 @@
 
   function heroHTML(c){
     var l=c.life, f=c.four, tag=[];
-    tag.push('<span class="mini-tag">主性格 '+l.root+'</span>');
-    if(l.firstDigits) tag.push('<span class="mini-tag">天赋 '+l.firstDigits.join('·')+'</span>');
-    tag.push('<span class="mini-tag">内心 '+l.dayRoot+'</span>');
-    tag.push('<span class="mini-tag">外心 '+l.monthRoot+'</span>');
     if(l.master.length) tag.push('<span class="mini-tag gold">卓越数 '+l.master.join('／')+'</span>');
     tag.push('<span class="mini-tag">四数 '+f.join('·')+'</span>');
     var h=[];
@@ -162,7 +158,7 @@
     h.push('    <div class="chart-meta"><span class="meta-strong">公历 '+c.y+'-'+pad2(c.m)+'-'+pad2(c.d)+' '+pad2(c.hh)+':'+pad2(c.mi)+'</span><span>农历 '+esc(c.lunarText)+'</span></div>');
     h.push('    <div class="chart-tags">'+tag.join('')+'</div>');
     h.push('  </div>');
-    h.push('  <div class="chart-dm"><span class="dm-label">主性格</span><span class="dm-char dm-num">'+l.root+'</span><span class="dm-sub">天赋 '+((l.firstDigits&&l.firstDigits.join('·'))||'—')+' · 内心 '+l.dayRoot+'</span></div>');
+    h.push('  <div class="chart-dm"><span class="dm-label">主性格</span><span class="dm-char dm-num">'+l.root+'</span><span class="dm-sub">'+((l.firstDigits&&('天赋 '+l.firstDigits.join('·')))||'数字命盘')+'</span></div>');
     h.push('  <div class="chart-actions"><a class="btn btn-primary" href="index.html">回八字 →</a><button type="button" class="btn btn-outline" onclick="document.getElementById(\'numInput\').scrollIntoView({behavior:\'smooth\'});">改生日</button><button type="button" class="btn btn-outline" onclick="window.print()">打印数字页</button></div>');
     h.push('</section>');
     return h.join('');
@@ -170,16 +166,16 @@
 
   function fillResult(c){
     var l=c.life, cards=[];
-    function card(k,v,sub){ return '<div class="num-result-card"><span>'+k+'</span><b>'+v+'</b>'+(sub?'<em>'+sub+'</em>':'')+'</div>'; }
-    cards.push(card('主性格',l.root,'常规'));
-    if(l.firstDigits) cards.push(card('天赋数',l.firstDigits.join(' · '),'两条天赋通道'));
+    function card(k,v,sub,cls){ return '<div class="num-result-card'+(cls?' '+cls:'')+'"><span>'+k+'</span><b>'+v+'</b>'+(sub?'<em>'+sub+'</em>':'')+'</div>'; }
+    cards.push(card('主性格',l.root,'','primary'));
+    if(l.firstDigits) cards.push(card('天赋数',l.firstDigits.join('·'),''));
     cards.push(card('内心码',l.dayRoot,''));
     cards.push(card('外心码',l.monthRoot,''));
-    cards.push(card('西式算法',l.westRoot,''));
-    cards.push(card('九宫法',l.top,''));
-    if(l.master.length) cards.push(card('卓越数',l.master.join(' / '),'可保留'));
-    cards.push(card('四数',c.four.join(' · '),c.dayNum>12?('农历日 '+c.dayNum+' 取根'):'年 · 月 · 日 · 时'));
+    cards.push(card('四数',c.four.join('·'),c.dayNum>12?('农历日 '+c.dayNum+' → 数根 '+c.dayEff):'年 · 月 · 日 · 时'));
+    var checks=['西式算法 '+l.westRoot,'九宫法 '+l.top];
+    if(l.master.length) checks.push('卓越数 '+l.master.join(' / '));
     var h='<div class="num-result-grid">'+cards.join('')+'</div>';
+    h+='<div class="num-check-line">'+checks.join('<i>·</i>')+'</div>';
     h+='<div class="num-judg"><span class="nj-k">占断</span><p>'+esc(LIFE[l.root].gist)+'</p></div>';
     $('resultBody').innerHTML=h;
   }
@@ -345,14 +341,14 @@
   function topsOf(cnt){ var t=Object.keys(cnt).filter(function(e){return cnt[e]>=2;}); if(!t.length){ var s=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];}); t=[s[0]]; } return t; }
 
   function clearBodies(){
-    ['resultBody','selfBody','familyBody','workBody','marriageBody','childrenBody','healthBody','neighborBody','colorBody','houseOut'].forEach(function(id){ var e=$(id); if(e) e.innerHTML=''; });
+    ['resultBody','selfBody','familyBody','workBody','marriageBody','childrenBody','healthBody','neighborBody'].forEach(function(id){ var e=$(id); if(e) e.innerHTML=''; });
   }
 
   function render(){
     var c=resolveBirth();
-    if(c.error){ $('numHero').innerHTML=''; clearBodies(); $('resultBody').innerHTML='<p class="num-err">'+esc(c.error)+'</p>'; renderHouse(); return; }
+    if(c.error){ $('numHero').innerHTML=''; clearBodies(); $('resultBody').innerHTML='<p class="num-err">'+esc(c.error)+'</p>'; return; }
     $('numHero').innerHTML=heroHTML(c);
-    fillResult(c); fillSelf(c); fillFamily(c); fillWork(c); fillMarriage(c); fillChildren(c); fillHealth(c); fillNeighbor(c); renderHouse(); fillColor(c);
+    fillResult(c); fillSelf(c); fillFamily(c); fillWork(c); fillMarriage(c); fillChildren(c); fillHealth(c); fillNeighbor(c);
   }
 
   function syncMode(){
@@ -397,7 +393,6 @@
     $('lifeForm').addEventListener('submit',function(e){ e.preventDefault(); render(); });
     var radios=document.querySelectorAll('input[name="calMode"]'); for(var i=0;i<radios.length;i++){ radios[i].addEventListener('change',function(){ syncMode(); render(); }); }
     $('lifeLeap').addEventListener('change',render);
-    ['doorPos','mainPos','stovePos','missCorner'].forEach(function(id){ $(id).addEventListener('change',renderHouse); });
     if(!inheritLastInput()) render();
   }
 

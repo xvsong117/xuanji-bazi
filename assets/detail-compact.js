@@ -231,19 +231,36 @@
     var dayMain=c.P[2].mainGod, dHs=c.P[2].hidden.map(function(x){return x.god;});
     items.push(fact('配偶什么样', '配偶：'+D.tenGods[dayMain].trait+'。'+(sc>0?'务实、会算账、有主见。':'缘分来得慢。')+'相处忌：'+((hasHai||hasXing)?'小事较真、翻旧账。':'话不说清、各自猜。')));
     var peachYears=[]; for(var y2=y0;y2<=y1;y2++){ if(yearMeta(c,y2).zhi===peach) peachYears.push(y2); }
-    var topYears=top.map(function(x){return x.m.y;});
+    var topYears=top.map(function(x){return x.m.y;}); var hotYears=top.slice(0,2).map(function(x){return x.m.y;});
     var loveLow=yearsWhere(c,function(m){return m.level==='慎'||m.god==='劫财'||m.god==='伤官';},y0,y1,4);
-    items.push(fact('桃花年', '旺：'+(topYears.join('、')||'近二十年信号不强')+'；标准桃花年：'+(peachYears.join('、')||'近二十年无')+'；收着看：'+listym(loveLow,'—')+'。'));
+    var topTxt=topYears.join('、')||'近二十年信号不强';
+    var peachTxt=peachYears.join('、')||'近二十年无';
+    items.push('<li class="fact-dateblock"><b>桃花年：</b><div class="date-list">'+
+      '<div class="date-line"><span class="date-tag">旺</span><span class="date-when">'+topTxt+'</span></div>'+
+      '<div class="date-line"><span class="date-tag">标准</span><span class="date-when">'+peachTxt+'</span></div>'+
+      '<div class="date-line"><span class="date-tag">收着看</span><span class="date-when">'+listym(loveLow,'—')+'</span></div>'+
+      '</div></li>');
     var yearLines=[];
     var show=uniq(topYears.concat(peachYears)).sort(function(a,b){return a-b;}).slice(0,6);
     show.forEach(function(y3){
       var fm=C.getFlowMonths(y3,c.dg), mm=[], m2=[];
       fm.forEach(function(x){ if(x.zhi===peach) mm.push(x); });
       fm.forEach(function(x){ if(flowRel(x.zhi,c.dz)==='合') m2.push(x); });
-      var mmTxt=mm.length?mm.map(function(x){return x.name+' '+x.gz+'（'+x.startYmd.slice(5)+'–'+x.nextYmd.slice(5)+'）';}).join('、'):'无';
-      yearLines.push(y3+' '+gzOfYear(y3)+'：旺月 '+mmTxt+(m2.length?'；合婚月 '+m2.slice(0,2).map(function(x){return x.name+' '+x.gz;}).join('、'):'')+'。');
+      var same=mm.length>0&&m2.length>0&&mm.map(function(x){return x.gz;}).join('|')===m2.slice(0,2).map(function(x){return x.gz;}).join('|');
+      var parts=[];
+      if(same){
+        parts.push('<span class="date-tag">旺月 · 合婚</span>');
+        mm.forEach(function(x){ parts.push('<span class="date-when">'+x.name+' '+x.gz+'</span><span class="date-range">'+x.startYmd.slice(5)+'–'+x.nextYmd.slice(5)+'</span>'); });
+      } else {
+        if(mm.length){ parts.push('<span class="date-tag">旺月</span>'); mm.forEach(function(x){ parts.push('<span class="date-when">'+x.name+' '+x.gz+'</span><span class="date-range">'+x.startYmd.slice(5)+'–'+x.nextYmd.slice(5)+'</span>'); }); }
+        if(m2.length){ parts.push('<span class="date-tag">合婚月</span>'); m2.slice(0,2).forEach(function(x){ parts.push('<span class="date-when">'+x.name+' '+x.gz+'</span>'); }); }
+        if(!mm.length&&!m2.length) parts.push('<span class="date-when">这年没有合月</span>');
+      }
+      var key=hotYears.indexOf(y3)>=0;
+      yearLines.push('<div class="date-line'+(key?' is-key':'')+'"><span class="date-year">'+y3+' '+gzOfYear(y3)+'</span>'+(key?'<span class="date-mark">重点</span>':'')+parts.join('')+'</div>');
     });
-    items.push(fact('桃花月', yearLines.join(' ')||'—'));
+    if(yearLines.length) items.push('<li class="fact-dateblock"><b>桃花月：</b><div class="date-list">'+yearLines.join('')+'</div></li>');
+    else items.push(fact('桃花月','近二十年没有特别集中的桃花月。'));
     var yrTxt=top.map(function(x){return x.m.y+' '+x.m.gz;}).join('、')||'近二十年没有强烈信号';
     items.push(fact('结婚时机', '应期年份：'+yrTxt+'。最集中：'+(top.length?top[0].m.y+' '+top[0].m.gz:'—')+'。障碍：'+(hasHai||hasXing?'家里或小事上的隔阂':'现实条件、异地或工作节奏')+'。'));
     var rotten=[]; for(var y5=y0;y5<=y1;y5++){ var mm5=yearMeta(c,y5); if((mm5.god==='劫财'||mm5.god==='伤官'||mm5.god==='七杀'||mm5.god==='偏印')&&(mm5.level==='慎'||mm5.rel.indexOf('日冲')>=0)) rotten.push(mm5.y+' '+mm5.gz); }
@@ -313,7 +330,10 @@
     var marryYears=yearsWhere(c,function(m){var sp=c.chart.isMale?['正财','偏财']:['正官','七杀'];return sp.indexOf(m.god)>=0&&(m.rel.indexOf('日合')>=0||m.zhi===PEACH[c.dz]);},from,yEnd,4);
     var childYears=yearsWhere(c,function(m){var cg=c.chart.isMale?['正官','七杀']:['食神','伤官'];return m.level==='吉'&&cg.indexOf(m.god)>=0;},from,yEnd,4);
     var items=[];
-    items.push(fact('未来三年好月 / 坏月', '吉月：'+(good.length?good.map(md).join('、'):'不集中。')+'；凶月：'+(bad.length?bad.map(md).join('、'):'没有特别集中的冲月。')));
+    function drow(x){ return '<div class="date-line"><span class="date-year">'+x.y+' '+x.name+'</span><span class="date-when">'+x.gz+'</span><span class="date-range">'+x.start.slice(5)+'–'+x.next.slice(5)+'</span></div>'; }
+    var goodHtml=good.length?good.map(drow).join(''):'<div class="date-empty">不集中。</div>';
+    var badHtml=bad.length?bad.map(drow).join(''):'<div class="date-empty">没有特别集中。</div>';
+    items.push('<li class="fact-dateblock"><b>未来三年好月 / 坏月：</b><div class="date-groups"><div class="date-group"><span class="date-group-head good">好月</span><div class="date-list">'+goodHtml+'</div></div><div class="date-group"><span class="date-group-head bad">坏月</span><div class="date-list">'+badHtml+'</div></div></div></li>');
     items.push(fact('婚 / 产 / 迁 / 变', '婚恋：'+(marryYears.join('、')||'看桃花年')+'；添丁：'+(childYears.join('、')||'先调身体')+'；迁动／换岗：'+(moveYears.join('、')||'按换运看')+'。'));
     items.push(fact('怎么化解', '冲年主动动（搬家、换岗、出差）；不利年不扩张，不担保，合同留痕；有利年敢出手。'+(c.fav.length?('颜色／方位／行业：'+c.fav.map(function(e){return e+'（'+D.elements[e].dir+'，'+D.elements[e].colorName+'）';}).join('、')+'。'):'五行较均衡：按当下需要补，不偏用一边。')));
     items.push(fact('方位与行业', c.fav.length?('优先 '+c.fav.map(function(e){return D.elements[e].dir;}).join('／')+'；行业选 '+c.fav.map(function(e){return D.elements[e].industry.split('、').slice(0,2).join('、');}).join('；')+'。'):'五行较均衡：按当下需要选方向；行业选已有经验、能长期做的。'));
