@@ -923,3 +923,39 @@ a.num-back{text-decoration:none}
   .detail-book details:not([open]) > *:not(summary){display:block!important}
   .detail-book details > summary{background:none!important}
 }
+
+
+/* ============ v11: 生命密码 / 数字占断 ============ */
+.num-life-form{align-items:flex-start}
+.num-calrow{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-family:var(--font-sans);font-size:11.5px;color:var(--ink-2);margin:0 0 2px}
+.num-rad,.num-leap{display:inline-flex;align-items:center;gap:4px;cursor:pointer;line-height:1.6;white-space:nowrap}
+.num-rad input,.num-leap input{accent-color:var(--red);width:14px;height:14px;margin:0}
+.num-hint{flex:1 0 100%;font-family:var(--font-sans);font-size:10.5px;line-height:1.75;color:var(--ink-3);margin:0}
+.num-conv{display:inline-block;font-family:var(--font-sans);font-size:11px;line-height:1.65;color:#715634;background:#f7eedf;border:1px solid #e6d4b4;border-radius:2px;padding:3px 8px;margin:10px 0 10px}
+.num-conv span{font-size:9.5px;letter-spacing:.1em;color:var(--ink-3);border:1px solid #ddc9a8;padding:0 4px;margin-right:5px;border-radius:2px}
+.life-more{font-family:var(--font-serif);font-size:14.5px;line-height:1.85;color:var(--ink);margin:5px 0 0}
+.num-master-note{margin:11px 0 4px;padding:7px 10px;border-left:2px solid #b4834d;background:#fbf3e3;font-family:var(--font-sans);font-size:11px;line-height:1.7;color:#745c3a;border-radius:0 2px 2px 0}
+.num-master-note b{color:#9b3a2c;font-weight:600}
+.num-master-note.is-empty{border-left-color:#c8b89e;background:#faf6ed;color:var(--ink-3)}
+.num-algo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0 12px}
+.num-algo{padding:11px 13px 12px;border:1px solid #e1d2b9;background:#fcf8f0;border-radius:2px;min-width:0}
+.na-kicker{font-family:var(--font-sans);font-size:9.5px;letter-spacing:.13em;color:var(--ink-3);line-height:1.6}
+.na-val{font-family:var(--font-serif);font-size:27px;line-height:1.3;color:var(--red);font-weight:600;margin:1px 0 3px}
+.na-formula{font-family:var(--font-sans);font-size:10.5px;line-height:1.72;color:#7b5f3d;word-break:break-word}
+.na-note{font-family:var(--font-sans);font-size:10.5px;line-height:1.7;color:var(--ink-2);margin:6px 0 0}
+.num-tri-wrap{display:grid;grid-template-columns:minmax(170px,220px) minmax(0,1fr);gap:20px;align-items:center;margin:14px 0 10px;padding:14px 15px;border:1px solid #e1d0b4;background:#fbf6eb;border-radius:2px}
+.num-tri{display:flex;flex-direction:column;align-items:center;gap:5px;font-family:var(--font-serif);line-height:1}
+.tri-top{width:44px;height:38px;display:grid;place-items:center;background:var(--red);color:#fff2df;font-size:23px;border-radius:2px;box-shadow:0 3px 9px rgba(120,40,25,.16)}
+.tri-row{display:flex;justify-content:center;gap:9px}
+.tri-row span{width:36px;height:31px;display:grid;place-items:center;border:1px solid #d8c29f;background:#fffdf8;color:#352c20;font-size:18px;border-radius:2px}
+.tri-two span{background:#f9f1e3}
+.tri-labels{display:flex;justify-content:center;gap:9px;margin-top:0}
+.tri-labels span{width:36px;text-align:center;font-family:var(--font-sans);font-size:9px;color:var(--ink-3);line-height:1.4}
+.tri-text .na-val{margin-top:0}
+.num-tri-wrap .na-note{margin-top:5px}
+@media (max-width:650px){
+  .num-algo-grid{grid-template-columns:1fr}
+  .num-tri-wrap{grid-template-columns:1fr;gap:12px}
+  .num-conv{margin-top:10px}
+  .life-more{font-size:14px}
+}

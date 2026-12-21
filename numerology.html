@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="玄机子平 · 数字别参：生命数字密码与三角神数，独立于八字的数字文化页">
-  <title>数字别参 · 玄机子平</title>
-  <link rel="stylesheet" href="assets/styles.css?v=10">
+  <meta name="description" content="玄机子平 · 生命密码：阳历生日数字相加的主性格、天赋数、内心码、外心码、西式算法与九宫法占断">
+  <title>生命密码 · 玄机子平</title>
+  <link rel="stylesheet" href="assets/styles.css?v=11">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%239c3b2e'/%3E%3Ctext x='32' y='44' font-size='38' text-anchor='middle' fill='%23ffeeda' font-family='serif'%3E数%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -24,7 +24,7 @@
         <a class="step-btn is-active" href="numerology.html" aria-current="page"><span class="step-no">肆</span><span class="step-name">数字</span></a>
       </nav>
       <div class="header-side">
-        <span class="today-pill">数字别参</span>
+        <span class="today-pill">生命密码</span>
         <a class="header-restart num-back" href="index.html">← 回八字</a>
       </div>
     </div>
@@ -33,13 +33,13 @@
   <main class="site-main num-main">
     <section class="paper reading-hero num-reading-hero">
       <div class="reading-hero-main">
-        <div class="rh-topline"><span class="eyebrow small">玄机子平 · 白话数字</span><span class="rh-series">别参 · 数字</span></div>
-        <div class="rh-name-line"><h1>数字别参</h1><span class="sex-badge">另参</span></div>
-        <div class="rh-lead-wrap"><span class="rh-lead-tag">小引</span><p class="rh-lead"><span class="lead-line">数字，另有一副脾气。</span><span class="lead-line">生命数字看公历生日；三角神数看农历四数。与八字互为独立，不混算。</span></p></div>
+        <div class="rh-topline"><span class="eyebrow small">玄机子平 · 数字占断</span><span class="rh-series">生命密码 · 占断</span></div>
+        <div class="rh-name-line"><h1>生命密码</h1><span class="sex-badge">占断</span></div>
+        <div class="rh-lead-wrap"><span class="rh-lead-tag">小引</span><p class="rh-lead"><span class="lead-line">把生日拆成数字，一路加到个位。</span><span class="lead-line">不算八字，只看这一组数字的性子；农历先换成阳历。</span></p></div>
       </div>
       <div class="rh-bigseal" aria-hidden="true">数</div>
       <div class="reading-hero-side">
-        <div class="rh-sel">生命数字 · 三角神数<br>两套数字，各自成篇</div>
+        <div class="rh-sel">主性格 · 天赋数 · 内心码 · 外心码<br>西式算法 · 九宫法 · 卓越数</div>
         <div class="rh-actions"><a class="btn btn-outline" href="index.html">← 回八字</a><a class="btn btn-outline" href="detail.html">完整命书详批 →</a><button type="button" class="btn btn-outline" onclick="window.print()">打印数字页</button></div>
       </div>
     </section>
@@ -49,42 +49,43 @@
     <div class="reading-layout num-layout">
       <aside class="reading-nav paper num-reading-nav" aria-label="数字目录">
         <div class="rn-title">数字目录</div>
-        <a class="rn-link is-active" href="#num-life" data-target="num-life"><span class="rn-no">一</span><span>生命数字</span></a>
-        <a class="rn-link" href="#num-tri" data-target="num-tri"><span class="rn-no">二</span><span>三角神数</span></a>
+        <a class="rn-link is-active" href="#num-life" data-target="num-life"><span class="rn-no">一</span><span>主性格</span></a>
+        <a class="rn-link" href="#num-algo" data-target="num-algo"><span class="rn-no">二</span><span>其他算法</span></a>
       </aside>
       <div class="reading-body">
         <article class="reading-book">
           <section class="reading-sec" id="num-life">
-            <div class="sec-head"><span class="sec-no">一</span><h2>生命数字</h2></div>
+            <div class="sec-head"><span class="sec-no">一</span><h2>主性格</h2></div>
             <div class="sec-body">
-              <div class="sec-verdict"><span class="vmark">断</span><p id="lifeVerdict">先算生日，再看数根。</p></div>
-              <p>只看公历生日的八个数字：逐位相加，再拆再相加，直到剩下 1–9。两份新 DOC 同稿异编；这是原文唯一能直接复算的部分。</p>
-              <form class="num-form" id="lifeForm" novalidate>
-                <label class="field num-field"><span class="field-label">公历生日</span><input type="date" id="lifeDate" value="1964-10-15" min="1900-01-01" max="2100-12-31" required></label>
-                <button type="submit" class="btn btn-primary num-btn">排生命数字</button>
+              <div class="sec-verdict"><span class="vmark">断</span><p id="lifeVerdict">填生日，先算主性格。</p></div>
+              <p>把阳历生日的年、月、日写成数字串，逐位相加，直到落在 1–9。农历生日先换成阳历，再按同一套数字相加。中途出现 11、22、33，可以保留为卓越数，不再往下加。</p>
+              <form class="num-form num-life-form" id="lifeForm" novalidate>
+                <div class="num-calrow" role="radiogroup" aria-label="历法">
+                  <label class="num-rad"><input type="radio" name="calMode" value="solar" checked><span>公历</span></label>
+                  <label class="num-rad"><input type="radio" name="calMode" value="lunar"><span>农历</span></label>
+                  <label class="num-leap" id="leapWrap" hidden><input type="checkbox" id="lifeLeap"><span>闰月</span></label>
+                </div>
+                <label class="field num-field"><span class="field-label" id="lifeDateLabel">阳历生日</span><input type="date" id="lifeDate" value="1996-05-16" min="1900-01-01" max="2100-12-31" required></label>
+                <button type="submit" class="btn btn-primary num-btn">排主性格</button>
+                <p class="num-hint" id="calHint">填公历生日；只记得农历时切到「农历」，本页会自动换成阳历再算。</p>
               </form>
               <div id="lifeOut" class="num-out" aria-live="polite"></div>
-              <details class="num-fold"><summary>1–9 号速查</summary><div id="lifeRef" class="life-ref"></div></details>
-              <p class="num-footnote">两份原文把中间两位叫“生命灵数”，把最终位叫“生命密码／主性格号码”。原文没有给 81 组的取码算法；本页不硬算 81 码。</p>
+              <details class="num-fold"><summary>1–9 主性格速查</summary><div id="lifeRef" class="life-ref"></div></details>
+              <p class="num-footnote">中途出现 11、22、33，可保留为卓越数、不再往下加；本页的「主性格」按最常用的 1–9 归位，并在上方单独标出卓越数。11、22、33 的保留法只是另一条阅读口径，不另作硬断。</p>
             </div>
           </section>
 
-          <section class="reading-sec" id="num-tri">
-            <div class="sec-head"><span class="sec-no">二</span><h2>三角神数</h2></div>
+          <section class="reading-sec" id="num-algo">
+            <div class="sec-head"><span class="sec-no">二</span><h2>其他算法</h2></div>
             <div class="sec-body">
-              <div class="sec-verdict"><span class="vmark">断</span><p id="triVerdict">先换算农历，再看四数生克。</p></div>
-              <p>把公历生日时辰换算成农历：年取地支序数，月取农历月，日取农历日，时取地支序数，得到“年－月－日－时”四个数。</p>
-              <form class="num-form" id="triForm" novalidate>
-                <label class="field num-field"><span class="field-label">公历生日时辰</span><input type="datetime-local" id="triDate" value="1990-06-15T14:30" min="1900-01-01T00:00" max="2100-12-31T23:59" required></label>
-                <label class="num-check"><input type="checkbox" id="triFold" checked><span>日数大于 12 时按数根折（折法演示，非原书定法）</span></label>
-                <button type="submit" class="btn btn-primary num-btn">排三角神数</button>
-              </form>
-              <div id="triOut" class="num-out" aria-live="polite"></div>
-              <p class="num-footnote">原书对 13–30 日的折法没有统一规定。本页保留“原数”，可另开“数根折日”演示；不冒充原书规则。169 卦、四邻、交通、阳宅等断语不在本页自动生成。</p>
+              <div class="sec-verdict"><span class="vmark">参</span><p id="algoVerdict">同一组生日数字，换几种常见算法交叉看。</p></div>
+              <p>同一组数字，可以换几种常见算法互相校看：天赋数、内心码、外心码、西式算法、三角形九宫法与卓越数。取法不同不等于谁算错；看不懂名称也没关系，看数字和下面的话就行。</p>
+              <div id="algoOut" class="num-out" aria-live="polite"></div>
+              <p class="num-footnote">天赋数是第一次相加的两位数，拆成两条天赋通道；内心码看出生日，外心码看出生月；西式算法按「月、日、年各自归到个位再相加」；九宫法按「日、月、年（前后两段）」四个底数两两上推。西式与九宫法通常会回到同一个主性格。</p>
             </div>
           </section>
 
-          <div class="book-end"><span></span><b>玄机子平 · 数字别参</b><span></span></div>
+          <div class="book-end"><span></span><b>玄机子平 · 生命密码</b><span></span></div>
         </article>
       </div>
     </div>
@@ -92,13 +93,13 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <div class="footer-brand"><span class="seal small">玄</span><span>玄机子平 · 数字别参</span></div>
-      <p>生命数字：公历生日数根；三角神数：农历年、月、日、时四数 · 仅供传统文化研究与娱乐参考</p>
-      <p class="footer-small">别参不是八字 · 三套系统不互译 · 不构成现实决策建议</p>
+      <div class="footer-brand"><span class="seal small">玄</span><span>玄机子平 · 生命密码</span></div>
+      <p>主性格 · 天赋数 · 内心码 · 外心码 · 西式算法 · 九宫法 · 仅供传统文化研究与娱乐参考</p>
+      <p class="footer-small">数字占断不是八字 · 不构成现实决策建议</p>
     </div>
   </footer>
 
   <script src="assets/lunar.js"></script>
-  <script src="assets/numerology.js?v=10"></script>
+  <script src="assets/numerology.js?v=11"></script>
 </body>
 </html>
