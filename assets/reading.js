@@ -57,11 +57,11 @@
     '癸':'心细，直觉准；话到嘴边又咽回去。'
   };
   var CAREER={
-    '官':{lead:'吃平台饭，靠专业和资历往上走，别自己扛摊子。',verdict:'能当骨干，别当老板。',body:'去有规矩、有层级的平台：公职、国企、大公司、政法系统。做技术、法务、财务、管理都行。先把该考的证考下来，靠资历升，不靠应酬升。自己开店、合伙做买卖，容易被人情和现金拖住。'},
+    '官':{lead:'吃平台饭，靠专业和资历往上走，别自己扛摊子。',verdict:'靠平台站稳，别急着单干。',body:'去有规矩、有层级的平台：公职、国企、大公司、政法系统。技术、法务、财务、管理都能做。先把证考下来，靠资历升，不靠酒桌升。自己扛摊子，容易被人情和现金流拖住。'},
     '财':{lead:'靠生意和人脉吃饭；有人带能挣，单打独斗会亏。',verdict:'跟对人能挣；单打独斗会亏。',body:'去离钱近的行当：经营、销售、财务、贸易、实业。先跟一个靠谱的人或平台学门道，再自己干。你人缘好，但别因为面子让利；账要算清，合同要写死。'},
     '印':{lead:'靠学历、资格和名声吃饭，越老越值钱。',verdict:'证书越硬，路越宽。',body:'去靠资格吃饭的地方：教育、医疗、研究、文职、专业技术。先把学历、职称、资格证拿到手。别跟人拼应酬，你拼不过；你拼的是别人拿不走的那张证。'},
-    '食伤':{lead:'靠手艺、作品和嘴吃饭，别去死板单位耗着。',verdict:'有作品，就有饭吃。',body:'去能发挥本事的行当：技术、设计、传媒、教学、咨询、内容。把一门手艺做到拿得出手，再做个人品牌。你受不了死板规矩，最好找个允许你发挥的岗位。'},
-    '比劫':{lead:'靠人脉和本事吃饭；合伙先写清账。',verdict:'自己干不如合伙干；账要写死。',body:'去找能一起做事的人：团队、渠道、项目、销售。你重义气，别人一开口你难拒绝；但合伙之前，先写好分成和退出条款，不要口头约定。'}
+    '食伤':{lead:'靠手艺、作品和嘴吃饭，别去死板单位耗着。',verdict:'有作品，才有饭碗。',body:'去能发挥本事的行当：技术、设计、传媒、教学、咨询、内容。把一门手艺做到拿得出手，再做个人品牌。你受不了死板规矩，最好找个允许你发挥的岗位。'},
+    '比劫':{lead:'靠人脉和本事吃饭；合伙先写清账。',verdict:'能合伙，别单干；亲兄弟也得明算账。',body:'你靠一帮人、一个圈子和一身本事吃饭。团队、渠道、项目、销售，都是你的路；单打独斗能起势，走不远。你重义气，别人一开口就难拒绝；合伙之前，分成、退出、谁担责，一条条写清楚。'}
   };
   function careerKey(name){
     var n=name||'';
@@ -79,6 +79,61 @@
     return uniq(parts).slice(0,5).join('、');
   }
   function levelWord(l){ return l==='吉'?'顺':l==='慎'?'紧':'平'; }
+
+  function hasAny(arr,names){ for(var i=0;i<names.length;i++){ if(arr.indexOf(names[i])>=0) return true; } return false; }
+  function pickByKey(arr,key){
+    if(!arr||!arr.length) return '';
+    var s=String(key), h=0;
+    for(var i=0;i<s.length;i++) h=(h*33+s.charCodeAt(i))>>>0;
+    return arr[h%arr.length];
+  }
+  var YEAR_TAG={
+    '比肩':'同路年','劫财':'分账年','食神':'作品年','伤官':'锋芒年','正财':'进账年',
+    '偏财':'机会年','正官':'名分年','七杀':'硬仗年','正印':'证书年','偏印':'钻研年'
+  };
+  var YEAR_LINES={
+    '比肩':['同辈、朋友、同行的事多：能合作，也容易比来比去；资源别一次交完。','身边的圈子会重排：谁真帮忙，谁只占位，今年会看清。','有人来分你的力、你的钱、你的面子；该拒就拒。'],
+    '劫财':['钱上的口子容易开在人情上；合伙可以，账先写死。','朋友、同行、合伙人会牵动你的钱；交情归交情，合同归合同。','有人来借力、借钱、借名头；心软一次，后面难收。'],
+    '食神':['靠手艺、作品、口碑得机会；越做越值钱。','想法能落地，东西能见人；别只图舒服。','忙里也有闲心；把本事做精，比说漂亮话管用。'],
+    '伤官':['脑子快、嘴也快；容易露头，也容易得罪人。','想换路、换岗、换活法；找好下家再掀桌。','点子多，脾气也直；先做事，再讲理。'],
+    '正财':['正事、正账多；钱要一笔一笔算，别嫌慢。','收入靠实打实：工资、提成、项目款。','该谈钱就谈钱；该你的，别让；不该你的，别拿。'],
+    '偏财':['外快、机会、人脉来得活；见好就收，别把运气当本事。','有人递项目、递路子；先看人，再看钱。','钱来得快，去得也快；落袋为安。'],
+    '正官':['职位、名分、考核的事压过来；按规矩办，别走捷径。','平台和上级会给你派活；接得住，位置就稳了。','责任变重，名分也跟着来；手续做足，别嫌麻烦。'],
+    '七杀':['硬仗、急活、压力大；躲不掉就迎上去。','有人施压，也有人在看你敢不敢接；别怂，也别蛮干。','变化快、走动多；先保身体和饭碗，再谈扩张。'],
+    '正印':['证书、学习、靠山、长辈的事有起色；把资格补齐。','贵人肯伸手；文件、审批、名声也顺，别不好意思开口。','收心读书、拜师、考证，比到处折腾强。'],
+    '偏印':['想得深、学得进；适合钻冷门、练硬功。','容易一个人闷头想；别把猜疑当判断。','灵感多，落地慢；先把一件小事做成。']
+  };
+  var YEAR_BADGE={'吉':'可进','平':'求稳','慎':'先守'};
+  var DECADE_LINE={
+    '比肩':'同辈、朋友、同行多，能合作也能争；钱上先分清楚。',
+    '劫财':'钱上的口子往往开在人情上；合伙要写账。',
+    '食神':'靠作品、口碑、手艺吃饭；慢工出细活。',
+    '伤官':'想变、想闯、想出头；先把本事拿出来。',
+    '正财':'正业、进账、稳定；把该挣的挣到手。',
+    '偏财':'机会、外快、走动；见好就收。',
+    '正官':'职位、规矩、名分；按章法来。',
+    '七杀':'硬仗、压力、变化；敢扛，但别蛮干。',
+    '正印':'学习、证书、贵人；先把资格补齐。',
+    '偏印':'钻本事、想问题、换个脑子；别把自己关起来。'
+  };
+  var FLOW_REL_TEXT={
+    '冲0':'冲年上：家里、长辈或老根基的事会动，也容易搬家远行。',
+    '合0':'合年上：家里、长辈的事牵着；老家、房子可能有动静。',
+    '重0':'重年上：本命年，心容易急、事容易扎堆；不争一时。',
+    '冲1':'冲月上：工作环境、同事或父母的事会动，可能换岗、换住处。',
+    '合1':'合月上：工作、同事关系更紧，容易被人情拉住。',
+    '重1':'重月上：老环境、老问题会重来。',
+    '冲2':'冲日上：自己、伴侣或住处会动；感情和合作都要稳住。',
+    '合2':'合日上：感情、合作有牵绊，别把话说死。',
+    '重2':'重日上：自己容易钻牛角尖，感情上旧事容易重提。',
+    '冲3':'冲时上：孩子、晚辈或收尾的事要操心。',
+    '合3':'合时上：晚辈、子女或下属的事有牵连。',
+    '重3':'重时上：旧账、旧事、旧毛病会回头。',
+    '运冲':'冲这步十年：环境、活法要换，提前留后手。',
+    '运合':'合这步十年：人情、合作的事多，条件先谈好。',
+    '运重':'重这步十年：老问题、旧局面会再出来。'
+  };
+
 
   function buildReading(chart, sel){
     var A=chart.analysis, E=A.energy, P=chart.pillars, dg=chart.dayGan, de=chart.dayElement;
@@ -112,7 +167,15 @@
 
     // 二、事业与钱
     var ind=industryText(fav)||industryText([lowEl]);
-    var workHtml=p((young?'你现在还小，这段说将来。':'')+career.body+(ind?' 行业上，往'+ind+'这些方向走，顺。':''));
+    var workHtml=p((young?'你现在还小，这段说将来。':'')+career.body);
+    var cg=[];
+    if(hasAny(topGods,['比肩','劫财'])) cg.push('你身边同辈、熟人多：能拉你一把，也能分你一口。别把“认识”当“交情”，更别把“交情”当“合同”。');
+    if(hasAny(topGods,['食神','伤官'])) cg.push('你点子多、嘴也快：本事可以先亮，脾气先收。');
+    if(hasAny(topGods,['正官','七杀'])) cg.push('你吃得了规矩饭，也扛得住硬活；最怕跟上级较劲。');
+    if(hasAny(topGods,['正印','偏印'])) cg.push('你适合靠一门硬本事、一张证、一个靠山立身；别样样都懂，样样不精。');
+    if(hasAny(topGods,['正财','偏财'])) cg.push('你眼里有生意，手上要有数；能挣钱，不等于会算账。');
+    if(cg.length) workHtml+=p(cg.slice(0,2).join(''));
+    if(ind) workHtml+=p('行业上，往'+ind+'这些方向走，顺。');
     var money=[];
     if(fav.indexOf(caiEl)>=0) money.push('你担得住财：挣得到，也存得下，中年以后家底会厚。');
     else money.push('你不是靠运气发财的命。钱只走稳路：工资、奖金、专业收入，一年一年攒。');
@@ -120,8 +183,9 @@
     if(E.pct[de]>=30) money.push('朋友多、人情多；合伙、担保、大额借钱，这三样都别碰。');
     else if(E.trend==='weak') money.push('不要合伙，不要担保，不要借大钱给人。');
     if(countMatches(chart,function(g){return g==='偏财';})>0) money.push('会有外快或副业，见好就收；别把副业当主业。');
-    if(unfav.indexOf(caiEl)>=0) money.push('发横财不是你的路。听到“稳赚”的项目，先走开。');
-    workHtml+=p(money.join(''));
+    if(unfav.indexOf(caiEl)>=0) money.push('横财不是你的路。听到“稳赚”的项目，先走开。');
+    if(money.length) workHtml+=p(money.slice(0,2).join(''));
+    if(money.length>2) workHtml+=p(money.slice(2).join(''));
     sections.push(sec('work','二','事业与钱',workHtml,career.verdict));
 
     // 三、婚姻与家
@@ -135,28 +199,37 @@
     var hasChong=dre.some(function(r){ return r.type==='冲'; });
     var hasHe=dre.some(function(r){ return r.type==='六合'||r.type==='半合'||r.type==='三合'; });
     var hasXing=dre.some(function(r){ return r.type==='刑'||r.type==='自刑'||r.type==='害'; });
+    var hasHai=dre.some(function(r){ return r.type==='害'; });
     var peachy=hasShenSha(chart,'桃花');
     var marr=[];
-    if(palaceFav) marr.push('另一半能帮你，婚后日子比一个人好过。');
-    else marr.push('你在感情里退让多，对方不一定领情；找情绪稳、能替你拿主意的人。');
+    if(palaceFav) marr.push('你这个婚配位置不差：对方不是来拖累你的，是能替你兜底的人；日子比一个人硬扛强。');
+    else marr.push('你在感情里让得多，对方不一定领情；找情绪稳、能替你拿主意的人。');
     if(zhengN>0&&pianN>0) marr.push('你身边选择不少，容易挑花眼；定下来，比继续挑重要。');
-    else if(spouseTotal===0) marr.push('正缘来得晚，多由工作或熟人牵线。');
-    else marr.push('你认定了就认真。');
-    if(hasHe) marr.push('你重感情，容易被对方牵着走；要有自己的底线。');
+    else if(spouseTotal===0) marr.push('正缘来得晚，多由工作或熟人牵线；别病急乱投医。');
+    else marr.push('你认准一个人就会认真，也要留一点自己的底线。');
+    if(hasHe) marr.push('你重感情，容易被对方牵着走；心软可以，底线不能丢。');
     else if(!hasChong && !hasXing) marr.push('感情少大波折，平平淡淡能长久。');
     if(peachy) marr.push('你不缺人追，缺的是拒绝的狠心。');
+    var mateExtra=[];
+    if(hasAny(topGods,['比肩','劫财'])) mateExtra.push('你朋友多、讲义气；婚后最忌让外人插手你们两个人的钱和事。');
+    if(hasAny(topGods,['食神','伤官'])) mateExtra.push('你嘴硬心软；争赢了道理，往往输了情分。');
+    if(hasAny(topGods,['偏印'])) mateExtra.push('你想得多，别把没发生的事先想成真的。');
+    if(hasAny(topGods,['正印'])) mateExtra.push('你耳根软、心也软；小家的主意，得你们自己拿。');
+    if(hasAny(topGods,['七杀'])) mateExtra.push('你慕强，也怕被管；找个你服气、又给你空间的人。');
+    if(mateExtra.length) marr.push(mateExtra.slice(0,2).join(''));
+    if(hasHai) marr.push('你这婚配位置带点刺：不是大吵大闹，是小事磨人；有气当天说开，别隔夜。');
     var mv;
     if(hasChong) mv='早婚不稳，晚婚才稳；先看脾气，再看条件。';
     else if(hasXing) mv='小事别较真；一较真，就翻旧账。';
-    else if(hasHe) mv='感情上你容易心软退让；找能替你拿主意的人。';
-    else if(spouseTotal===0) mv='正缘晚，别将就；越急越乱。';
-    else mv='婚姻少大坎；挑个脾气稳的就行。';
+    else if(hasHe) mv='你心软，架吵不起来；委屈却会攒在心里。';
+    else if(spouseTotal===0) mv='正缘晚，别将就；越急越挑错人。';
+    else mv='婚姻少有深坑；找个能接住你脾气的人。';
     var childNames=isMale?['正官','七杀']:['食神','伤官'];
     var childN=countMatches(chart,function(g){ return childNames.indexOf(g)>=0; });
     var fam=[
-      '母亲、长辈'+(E.pct[yinEl]>=15?'能帮你':'能帮的有限，很多事要自己拿主意'),
-      '父亲'+(E.pct[caiEl]>=15?'有主见，对你影响大':'这边缘分浅些'),
-      '朋友'+(E.pct[de]>=25?'多、人情密，别替人担保':'不用多，两个真心的就够'),
+      '母亲、长辈'+(E.pct[yinEl]>=15?'能帮你，关键时刻靠得住':'能帮的有限，很多事要自己拿主意'),
+      '父亲'+(E.pct[caiEl]>=15?'有主见，对你影响大':'这边缘分浅些，别硬求'),
+      '朋友'+(E.pct[de]>=25?'多、人情密，别替人担保':'不用多，两三个知心的就够'),
       '孩子'+(childN>0?'缘分不薄':'缘分来得晚些，顺其自然')
     ];
     if(young){ fam=fam.slice(0,3); fam[2]='朋友'+(E.pct[de]>=25?'多，合得来':'不用多，两三个知心的就够'); }
@@ -174,12 +247,29 @@
     var tcmLow=D.elements[lowEl].tcm.split('、');
     var tcmTop=D.elements[topEl].tcm.split('、');
     var healthVerdict=lowEl+'弱'+topEl+'旺：'+tcmLow[0]+'和'+tcmTop[0]+'最容易被拖累。';
+    var lowBody={
+      '木':'肝、胆、眼睛和筋最先受累；一熬夜，眼睛和脾气先跟你算账。',
+      '火':'心、睡眠和血压最先受累；心里一急，晚上就睡不沉。',
+      '土':'脾、胃、消化最先受累；饭点一乱，人就先没劲。',
+      '金':'肺、鼻子、皮肤最先受累；一到换季，它就先出毛病。',
+      '水':'腰肾、耳朵和睡眠最先受累；久坐、熬夜最伤。'
+    };
+    var highBody={
+      '木':'木气太盛，容易肝火旺、想得多；火气上来时，先别做决定。',
+      '火':'火气太旺，容易急、容易上火；少熬夜，少辛辣。',
+      '土':'土太重，容易闷、容易扛；别什么都往自己身上背。',
+      '金':'金气太硬，说话直、要求高；先松一口气，再开口。',
+      '水':'水气太重，容易想多、犯懒、怕冷；多动起来。'
+    };
     var health=[];
-    health.push(p('你最弱的是'+lowEl+'（'+E.pct[lowEl]+'%），对应'+D.elements[lowEl].tcm+'；最旺的是'+topEl+'（'+E.pct[topEl]+'%），对应'+D.elements[topEl].tcm+'。'));
-    var weakTip={'木':'少熬夜，顾好眼睛和情绪。','火':'注意睡眠、心率和眼睛。','土':'三餐按点，少吃生冷。','金':'注意肺、鼻子和皮肤。','水':'注意腰肾、耳朵，保暖，别久坐。'};
-    var strongTip={'木':'火气大时少做决定。','火':'容易上火、心急、睡浅；少辛辣。','土':'少吃撑着，注意脾胃。','金':'皮肤干、说话硬；多润少争。','水':'容易累、贪凉、想太多；多动起来。'};
-    health.push(p(weakTip[lowEl]+strongTip[topEl]));
-    health.push(p('这是倾向，不是诊断；身体不舒服就去看医生。'));
+    health.push(p('你最弱的是'+lowEl+'（'+E.pct[lowEl]+'%）：'+D.elements[lowEl].tcm+'。'+lowBody[lowEl]));
+    health.push(p('最旺的是'+topEl+'（'+E.pct[topEl]+'%）：'+D.elements[topEl].tcm+'。'+highBody[topEl]));
+    var hExtra=[];
+    if(hasAny(topGods,['食神','伤官'])) hExtra.push('你脑子快，白天停不下，晚上也难关机；睡前一小时把手机放远点。');
+    if(hasAny(topGods,['偏印'])) hExtra.push('你思虑重，容易睡浅；夜里想到的事，第二天再决定。');
+    if(hasAny(topGods,['比肩','劫财'])) hExtra.push('你火气上来爱硬扛；出去走一圈，比闷着强。');
+    if(hExtra.length) health.push(p(hExtra.slice(0,2).join('')));
+    health.push(p('这是命理上的倾向，不是诊断；身体不舒服，先去医院。'));
     sections.push(sec('health','四','身体',health.join(''),healthVerdict));
 
     // 五、运程
@@ -193,10 +283,12 @@
     var yGan=yGZ.charAt(0), yZhi=yGZ.charAt(1);
     var yGanGod=C.tenGod(dg,yGan), yZhiGod=C.tenGod(dg,HIDDEN[yZhi][0]);
     var yLevel=C.luckLevel(yGan,yZhi,fav);
+    if(fav.length||unfav.length) flow.push(p('你这盘，帮你的是'+(fav.join('、')||'—')+'；拖累你的是'+(unfav.join('、')||'—')+'。顺风年借势，逆风年收着。'));
     if(cur){
       var span=(cur.startYear?cur.startYear+'–'+cur.endYear+' 年 · ':'')+cur.startAge+'–'+cur.endAge+'岁';
       var dt=young?(cur.level==='吉'?'这十年读书顺，能出成绩。':cur.level==='慎'?'这十年学习压力偏大；别被管得太死，先把作息和身体守住。':'这是打基础的十年，按部就班。'):(cur.level==='吉'?'上升期。该争的职位、该做的事，往前推。':cur.level==='慎'?'坎。别扩张、别投资，先把饭碗和身体守住。':'过渡期。能过，但不值得赌。');
-      flow.push(p('<span class="flow-date">'+span+'</span>：'+dt));
+      var dline=DECADE_LINE[cur.ganGod]||'';
+      flow.push(p('<span class="flow-date">'+span+'</span>：'+dt+(dline?' '+dline:'')));
     }
     var ytext;
     if(young){
@@ -211,23 +303,47 @@
     if(fl.indexOf('冲')>=0) ytext+=young?' 今年容易动：搬家、转学、换班。':' 今年还会动：搬家、换岗、出差，或感情起波。';
     if(fl.indexOf('重')>=0) ytext+=young?' 旧问题会再出现：没弄懂的知识点、没处理好的同学关系。':' 旧事会重来，之前没处理完的人和账，会再来找你。';
     if(fl.indexOf('合')>=0) ytext+=young?' 容易被朋友或家里安排牵住；先把自己的想法说清楚。':' 容易被人情、合作或感情牵住，事先把条件说死。';
-    flow.push(p('<span class="flow-date">'+selYear+' 年</span>：'+ytext));
-    flowVerdict = young ? (yLevel==='慎' ? (selYear+' 年稳住节奏，别硬顶。') : yLevel==='吉' ? (selYear+' 年可以争取。') : (selYear+' 年按部就班。')) : (yLevel==='慎' ? (selYear+' 年先守，别硬闯。') : yLevel==='吉' ? (selYear+' 年可进，别错过。') : (selYear+' 年可动，别裸辞。'));
-    try{
-      var nextD=null;
-      if(cur && cur.endYear===selYear){ dayuns.forEach(function(d){ if(cur && d.index===cur.index+1) nextD=d; }); }
-      if(nextD){
-        var ns=(nextD.startYear?nextD.startYear+'–'+nextD.endYear+' 年 · ':'')+nextD.startAge+'–'+nextD.endAge+'岁';
-        var nt=nextD.level==='吉'?'换到下一段十年。这是上升期，该往前走了。':nextD.level==='慎'?'换到下一段十年。这是坎，先守。':'换到下一段十年。平，能一步一脚印往上走，别赌。';
-        flow.push(p('<span class="flow-date">'+ns+'</span>：'+nt));
+    flow.push(p('<span class="flow-date">'+selYear+' '+yGZ+'</span>：'+ytext));
+    flowVerdict = young ? (yLevel==='慎' ? (selYear+' '+yGZ+'：稳住节奏，别硬顶。') : yLevel==='吉' ? (selYear+' '+yGZ+'：可以争取。') : (selYear+' '+yGZ+'：按部就班。')) : (yLevel==='慎' ? (selYear+' '+yGZ+'：先守，别硬闯。') : yLevel==='吉' ? (selYear+' '+yGZ+'：可进，别错过。') : (selYear+' '+yGZ+'：可动，别裸辞。'));
+    var nextD=null;
+    if(cur){ dayuns.forEach(function(d){ if(d.index===cur.index+1) nextD=d; }); }
+    function annualBlock(run,label){
+      if(!run||!run.startYear) return '';
+      var ann=[];
+      for(var yy=run.startYear; yy<=run.endYear; yy++){
+        var agz=C.JIAZI[((yy-4)%60+60)%60];
+        var agan=agz.charAt(0), azhi=agz.charAt(1);
+        var agg=C.tenGod(dg,agan);
+        var agl=C.luckLevel(agan,azhi,fav);
+        var aline=pickByKey(YEAR_LINES[agg]||[''],agz+yy);
+        var arels=[];
+        for(var pi=0; pi<4; pi++){
+          var rr=flowRel(azhi,P[pi].zhi);
+          if(rr==='冲') arels.push(FLOW_REL_TEXT['冲'+pi]);
+          else if(rr==='合') arels.push(FLOW_REL_TEXT['合'+pi]);
+          else if(rr==='重') arels.push(FLOW_REL_TEXT['重'+pi]);
+        }
+        var ry=flowRel(azhi,run.zhi);
+        if(ry==='冲') arels.push(FLOW_REL_TEXT['运冲']);
+        else if(ry==='合') arels.push(FLOW_REL_TEXT['运合']);
+        else if(ry==='重') arels.push(FLOW_REL_TEXT['运重']);
+        if(yy===run.startYear) arels.push('这一步十年刚开头，先把方向立住。');
+        if(yy===run.endYear) arels.push('这一步十年走到最后一年，收尾比开新局重要。');
+        var badge=YEAR_BADGE[agl]||'';
+        var bcls=agl==='吉'?'is-good':agl==='慎'?'is-care':'is-flat';
+        ann.push('<div class="yf-item'+(yy===selYear?' is-current':'')+'"><div class="yf-head"><span class="yf-year">'+yy+'</span><span class="yf-gz">'+agz+'</span><span class="yf-tag">'+esc(YEAR_TAG[agg]||'')+'</span><span class="yf-badge '+bcls+'">'+badge+'</span>'+(yy===selYear?'<span class="yf-now">当前</span>':'')+'</div><p class="yf-body">'+esc(aline)+'</p>'+(arels.length?'<p class="yf-rel">'+esc(arels.slice(0,2).join(' '))+'</p>':'')+'</div>');
       }
-      var nx=[];
-      for(var k=1;k<=3;k++){
-        var yy=selYear+k, gz=C.JIAZI[((yy-4)%60+60)%60];
-        nx.push(yy+' 年'+levelWord(C.luckLevel(gz.charAt(0),gz.charAt(1),fav)));
-      }
-      flow.push(p('往后三年：'+nx.join('；')+'。'));
-    }catch(e){}
+      return '<div class="year-flow-head"><b>'+label+'</b><span>'+run.startYear+'–'+run.endYear+' · 顺着年份看</span></div><div class="year-flow">'+ann.join('')+'</div>';
+    }
+    flow.push(p('十年定势，一年应事。看十年，先看月底气；看一年，最后看时上那一位。年份后的「可进／求稳／先守」是总调；小字写的是这一年被原局哪一处牵动。要换一步看，回命盘点另一段十年。'));
+    flow.push(p('看年运，先看十年的底，再看这一年的风。顺风别飘，逆风别慌。'));
+    if(cur && cur.startYear) flow.push(annualBlock(cur,'这十年，一年一句'));
+    if(nextD){
+      var ns=(nextD.startYear?nextD.startYear+'–'+nextD.endYear+' 年 · ':'')+nextD.startAge+'–'+nextD.endAge+'岁';
+      var nt=nextD.level==='吉'?'换到下一段十年。这是上升期，该往前走了。':nextD.level==='慎'?'换到下一段十年。这是坎，先守。':'换到下一段十年。平，能一步一脚印往上走，别赌。';
+      flow.push(p('<span class="flow-date">'+ns+'</span>：'+nt));
+      if(nextD.startYear) flow.push(annualBlock(nextD,'下一步十年，也排开看'));
+    }
     sections.push(sec('flow','五','运程',flow.join(''),flowVerdict));
 
     // 六、古法

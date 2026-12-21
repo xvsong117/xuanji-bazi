@@ -652,3 +652,39 @@ button{cursor:pointer}
 .candidate-list{display:flex;flex-wrap:wrap;gap:6px}
 .cand-item{font-family:var(--font-serif);font-size:13px;padding:2px 8px;border:1px solid #d6c4a8;background:#fffaf1;border-radius:2px}
 .candidate-note{font-family:var(--font-sans);font-size:10.5px;color:var(--ink-3);line-height:1.7;margin:7px 0 0}
+
+
+/* ============ v5: 十年逐年流年 ============ */
+.year-flow-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:22px 0 9px;padding-top:15px;border-top:1px solid #e4d7c3}
+.year-flow-head b{font-family:var(--font-serif);font-size:15px;color:#3a2a1c;letter-spacing:.04em}
+.year-flow-head span{font-family:var(--font-sans);font-size:9.5px;color:#9a8c77;letter-spacing:.06em}
+.year-flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin:0 0 14px}
+.yf-item{padding:8px 11px 9px;border:1px solid #e7dac5;border-left:2px solid #d7c29e;background:rgba(255,252,245,.65);border-radius:2px}
+.yf-item.is-current{border-color:#cfb382;border-left-color:var(--red);background:#fbf3e3;box-shadow:inset 0 0 0 1px rgba(176,83,56,.1)}
+.yf-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px}
+.yf-year{font-family:var(--font-sans);font-size:11.5px;font-weight:700;color:#574632;letter-spacing:.03em}
+.yf-gz{font-family:var(--font-serif);font-size:12.5px;color:#7a5b3e}
+.yf-tag{font-family:var(--font-sans);font-size:9px;color:#8e6b45;background:#f3e8d5;border:1px solid #e6d3b4;padding:0 5px;border-radius:2px}
+.yf-badge{font-family:var(--font-sans);font-size:9px;border-radius:15px;padding:0 6px;line-height:1.8;margin-left:auto;letter-spacing:.03em}
+.yf-badge.is-good{color:#3f684d;background:#e9f0e7;border:1px solid #c8d9c8}
+.yf-badge.is-flat{color:#7a5c2c;background:#f6efd9;border:1px solid #e2d1aa}
+.yf-badge.is-care{color:#8d3a2d;background:#f6e5df;border:1px solid #e1bfb4}
+.yf-now{font-family:var(--font-sans);font-size:8.5px;color:var(--red);border:1px solid #d8b0a2;border-radius:2px;padding:0 4px}
+.yf-body{font-family:var(--font-serif);font-size:13.5px;line-height:1.66;color:#2b251e;margin:0;text-align:justify}
+.yf-rel{font-family:var(--font-sans);font-size:10px;line-height:1.6;color:#8b6e4e;margin:3px 0 0;border-top:1px dotted #e7d9c3;padding-top:2px}
+@media (max-width:640px){
+  .year-flow{grid-template-columns:1fr;gap:7px}
+  .year-flow-head{flex-wrap:wrap;gap:3px}
+  .yf-body{font-size:13px}
+}
+@media print{
+  .year-flow{grid-template-columns:1fr 1fr;gap:4px 8px}
+  .yf-item{page-break-inside:avoid;background:#fff !important;border-color:#bbb !important}
+  .yf-badge,.yf-tag{color:#444 !important;border-color:#bbb !important;background:#fff !important}
+}
+
+
+/* v5 specificity fixes: make yearly card body/rel styles actually apply over .sec-body p */
+.sec-body .yf-body{font-size:14px;line-height:1.72;color:#2b251e;margin:0;text-align:justify}
+.sec-body .yf-rel{font-size:10.5px;line-height:1.62;color:#8b6e4e;margin:3px 0 0;padding-top:2px;border-top:1px dotted #e7d9c3}
+@media (max-width:640px){ .sec-body .yf-body{font-size:13.5px} }
