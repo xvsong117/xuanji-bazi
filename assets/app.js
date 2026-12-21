@@ -656,16 +656,22 @@
       if(data.sel) bits.push(data.sel.year+'年');
       if(data.month) bits.push(mdShort(data.month.startYmd)+'起');
       if(data.day) bits.push(mdShort(data.day.ymd));
-      selLine='<span class="rh-sel-k">当前查看</span>'+bits.join(' · ');
+      selLine='<span class="rh-sel-k">当前查看</span>：'+bits.join(' · ');
     }
+    var pillars='';
+    ch.pillars.forEach(function(p){
+      pillars+='<div class="rh-pillar'+(p.index===2?' is-day':'')+'"><i>'+['年','月','日','时'][p.index]+'</i><b>'+p.gan+'</b><b>'+p.zhi+'</b></div>';
+    });
+    var leadHtml=(r.lead||'').split('。').filter(function(x){return x;}).map(function(x){ return '<span class="lead-line">'+esc(x)+'。</span>'; }).join('');
     var h=[];
     h.push('<section class="paper reading-hero">');
     h.push('<div class="reading-hero-main">');
-    h.push('<div class="eyebrow small">白话命书 · 断语</div>');
-    h.push('<h1>'+esc(ch.name||'无名氏')+' <span class="sex-badge">'+(ch.isMale?'乾造':'坤造')+'</span></h1>');
-    h.push('<div class="rh-gzs">'+esc(r.gzs)+'</div>');
-    h.push('<div class="rh-lead-wrap"><span class="rh-lead-tag">一句话</span><p class="rh-lead">'+esc(r.lead||'')+'</p></div>');
+    h.push('<div class="rh-topline"><span class="eyebrow small">玄机子平 · 白话命书</span><span class="rh-series">批命 · 断语</span></div>');
+    h.push('<div class="rh-name-line"><h1>'+esc(ch.name||'无名氏')+'</h1><span class="sex-badge">'+(ch.isMale?'乾造':'坤造')+'</span></div>');
+    h.push('<div class="rh-pillars" aria-label="四柱">'+pillars+'</div>');
+    h.push('<div class="rh-lead-wrap"><span class="rh-lead-tag">直断</span><p class="rh-lead">'+leadHtml+'</p></div>');
     h.push('</div>');
+    h.push('<div class="rh-bigseal" aria-hidden="true">批</div>');
     h.push('<div class="reading-hero-side">');
     h.push('<div class="rh-sel">'+selLine+'</div>');
     h.push('<div class="rh-actions"><button type="button" class="btn btn-outline" data-act="toChart">← 返回命盘</button><button type="button" class="btn btn-outline" data-act="print">打印命书</button></div>');
@@ -690,9 +696,13 @@
     var nav='<div class="rn-title">断语目录</div>';
     nav+=r.sections.map(function(s){ return '<a class="rn-link" href="#read-'+s.id+'" data-target="'+s.id+'"><span class="rn-no">'+s.no+'</span><span>'+esc(s.title)+'</span></a>'; }).join('');
     $('readingNav').innerHTML=nav;
-    $('readingBody').innerHTML=r.sections.map(function(s){
-      return '<section class="paper reading-sec" id="read-'+s.id+'"><div class="sec-head"><span class="sec-no">'+s.no+'</span><h2>'+esc(s.title)+'</h2></div><div class="sec-body">'+s.html+'</div></section>';
-    }).join('');
+    var book='<article class="reading-book">';
+    r.sections.forEach(function(s){
+      var v=s.verdict? '<div class="sec-verdict"><span class="vmark">断</span><p>'+esc(s.verdict)+'</p></div>' : '';
+      book+='<section class="reading-sec" id="read-'+s.id+'"><div class="sec-head"><span class="sec-no">'+s.no+'</span><h2>'+esc(s.title)+'</h2></div><div class="sec-body">'+v+s.html+'</div></section>';
+    });
+    book+='<div class="book-end"><span></span><b>玄机子平</b><span></span></div></article>';
+    $('readingBody').innerHTML=book;
     setupReadingSpy();
   }
 
