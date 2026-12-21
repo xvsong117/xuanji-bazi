@@ -11,6 +11,7 @@
 
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function pad2(n){ n=Number(n); return (n<10?'0':'')+n; }
+  function mdShort(ymd){ var a=(ymd||'').split('-'); return a.length===3?((+a[1])+'月'+(+a[2])+'日'):(ymd||''); }
   function todayParts(){ var d=new Date(); return {y:d.getFullYear(),m:d.getMonth()+1,d:d.getDate(),h:d.getHours(),min:d.getMinutes()}; }
   function todayYmd(){ var t=todayParts(); return t.y+'-'+pad2(t.m)+'-'+pad2(t.d); }
   function fmtMin(n){ n=Number(n); return (n>=0?'+':'−')+Math.abs(n).toFixed(1)+'分'; }
@@ -390,7 +391,7 @@
     h.push('    <span class="dm-sub">'+ch.dayElement+' · '+E.label+'</span>');
     h.push('  </div>');
     h.push('  <div class="chart-actions">');
-    h.push('    <button type="button" class="btn btn-primary" data-act="toReading">读命书 →</button>');
+    h.push('    <button type="button" class="btn btn-primary" data-act="toReading">读断语 →</button>');
     h.push('    <button type="button" class="btn btn-outline" data-act="toInput">重新起盘</button>');
     h.push('    <button type="button" class="btn btn-outline" data-act="print">打印命盘</button>');
     h.push('  </div>');
@@ -398,11 +399,33 @@
     return h.join('');
   }
 
+  function pillarMobileHTML(P){
+    var h=['<div class="pillar-mobile">'];
+    P.forEach(function(p){
+      var sha=p.shenSha.length? p.shenSha.map(function(x){ var tip=esc(D.shensha[x]||''); return '<span class="sha" tabindex="0" title="'+tip+'" data-tip="'+tip+'">'+esc(x)+'</span>'; }).join('') : '<span class="muted">—</span>';
+      var hh=p.hidden.map(function(x){ return '<span class="hid"><b class="'+elClass(C.STEM_EL[x.gan])+'">'+x.gan+'</b><i>'+x.god+'</i></span>'; }).join('');
+      h.push('<article class="pm-card'+(p.index===2?' pm-day':'')+'">');
+      h.push('<div class="pm-top"><span class="pm-title">'+p.title+'</span><span class="pm-god">'+(p.index===2?'日主':p.ganGod)+'</span></div>');
+      h.push('<div class="pm-chars"><span class="pm-char '+elClass(C.STEM_EL[p.gan])+'">'+p.gan+'</span><span class="pm-char '+elClass(C.BRANCH_EL[p.zhi])+'">'+p.zhi+'</span></div>');
+      h.push('<div class="pm-line"><span class="pm-k">藏干</span><span class="pm-v">'+hh+'</span></div>');
+      h.push('<div class="pm-grid">');
+      h.push('<div class="pm-cell"><span>星运</span><b>'+p.diShi+'</b></div>');
+      h.push('<div class="pm-cell"><span>自坐</span><b>'+p.ziZuo+'</b></div>');
+      h.push('<div class="pm-cell"><span>空亡</span><b>'+p.xunKong+'</b></div>');
+      h.push('<div class="pm-cell"><span>纳音</span><b>'+p.naYin+'</b></div>');
+      h.push('</div>');
+      h.push('<div class="pm-line pm-sha"><span class="pm-k">神煞</span><span class="pm-v">'+sha+'</span></div>');
+      h.push('</article>');
+    });
+    h.push('</div>');
+    return h.join('');
+  }
+
   function pillarsHTML(ch){
     var P=ch.pillars, h=[];
     h.push('<section class="paper block" id="block-pillars">');
     h.push('<div class="block-head"><div><div class="eyebrow small">基本排盘</div><h2>四柱命盘</h2></div><div class="block-hint">藏干 · 十神 · 星运 · 自坐 · 空亡 · 纳音 · 神煞</div></div>');
-    h.push('<div class="table-scroll"><table class="pillar-table"><thead><tr><th class="rowhead"></th>');
+    h.push('<div class="table-scroll pillar-desktop"><table class="pillar-table"><thead><tr><th class="rowhead"></th>');
     P.forEach(function(p){ h.push('<th>'+p.title+'</th>'); });
     h.push('</tr></thead><tbody>');
     // 主星
@@ -441,7 +464,7 @@
     });
     h.push('</tr>');
     h.push('</tbody></table></div>');
-    h.push('<p class="mobile-scroll-hint">左右滑动查看完整四柱 →</p>');
+    h.push(pillarMobileHTML(P));
     var foot=[];
     if(ch.taiYuan) foot.push('<span><b>胎元</b>'+esc(ch.taiYuan)+'</span>');
     if(ch.mingGong) foot.push('<span><b>命宫</b>'+esc(ch.mingGong)+'</span>');
@@ -598,16 +621,27 @@
       });
       h.push('</div></div>');
     }
-    h.push('<p class="tiny-note">大运以十年为一步；流年一年一换；流月以节气为界；流日以日干为气。点击切换时，“断语”中的流年点睛会同步更新。</p>');
+    h.push('<p class="tiny-note">大运十年一步；流年一年一换；流月按节气换；流日按天干走。点击切换时，断语会同步更新。</p>');
     h.push('</section>');
     return h.join('');
+  }
+
+  function chartQuickNavHTML(){
+    return '<nav class="chart-quick" aria-label="命盘分区">'+
+      '<span class="cq-label">转到</span>'+
+      '<button type="button" class="cq-btn" data-act="scroll" data-target="block-pillars">四柱</button>'+
+      '<button type="button" class="cq-btn" data-act="scroll" data-target="block-energy">五行</button>'+
+      '<button type="button" class="cq-btn" data-act="scroll" data-target="block-relations">关系</button>'+
+      '<button type="button" class="cq-btn" data-act="scroll" data-target="block-flow">十年</button>'+
+      '<button type="button" class="cq-btn cq-cta" data-act="toReading">读断语 →</button>'+
+    '</nav>';
   }
 
   function renderChart(){
     var ch=state.chart; if(!ch) return;
     var data=currentSelData(); if(!data) return;
     $('chartTop').innerHTML=chartTopHTML(ch);
-    $('chartContent').innerHTML=pillarsHTML(ch)+energyHTML(ch)+relationsHTML(ch)+dayunFlowHTML(ch,data);
+    $('chartContent').innerHTML=chartQuickNavHTML()+pillarsHTML(ch)+energyHTML(ch)+relationsHTML(ch)+dayunFlowHTML(ch,data);
   }
 
 
@@ -617,18 +651,20 @@
   function readingHeaderHTML(ch,r,data){
     var selLine='';
     if(data && data.dayun){
-      selLine='<span class="rh-sel-k">所看</span><b>'+data.dayun.ganzhi+'</b>大运 · <b>'+data.sel.year+' '+data.yearGZ+'</b>流年';
-      if(data.month) selLine+=' · <b>'+data.month.gz+'</b> '+data.month.name;
-      if(data.day) selLine+=' · <b>'+data.day.gz+'</b> '+data.day.label;
+      var bits=[];
+      if(data.dayun.startYear) bits.push(data.dayun.startYear+'–'+data.dayun.endYear+'年');
+      if(data.sel) bits.push(data.sel.year+'年');
+      if(data.month) bits.push(mdShort(data.month.startYmd)+'起');
+      if(data.day) bits.push(mdShort(data.day.ymd));
+      selLine='<span class="rh-sel-k">当前查看</span>'+bits.join(' · ');
     }
-    var facts=r.facts.map(function(f){ return '<span class="rh-fact"><i>'+esc(f.k)+'</i><b>'+esc(f.v)+'</b></span>'; }).join('');
     var h=[];
     h.push('<section class="paper reading-hero">');
     h.push('<div class="reading-hero-main">');
-    h.push('<div class="eyebrow small">命书 · 断语</div>');
+    h.push('<div class="eyebrow small">白话命书 · 断语</div>');
     h.push('<h1>'+esc(ch.name||'无名氏')+' <span class="sex-badge">'+(ch.isMale?'乾造':'坤造')+'</span></h1>');
     h.push('<div class="rh-gzs">'+esc(r.gzs)+'</div>');
-    h.push('<div class="rh-facts">'+facts+'</div>');
+    h.push('<div class="rh-lead-wrap"><span class="rh-lead-tag">一句话</span><p class="rh-lead">'+esc(r.lead||'')+'</p></div>');
     h.push('</div>');
     h.push('<div class="reading-hero-side">');
     h.push('<div class="rh-sel">'+selLine+'</div>');
@@ -651,7 +687,7 @@
       return;
     }
     $('readingHeader').innerHTML=readingHeaderHTML(ch,r,data);
-    var nav='<div class="rn-title">命书目录</div>';
+    var nav='<div class="rn-title">断语目录</div>';
     nav+=r.sections.map(function(s){ return '<a class="rn-link" href="#read-'+s.id+'" data-target="'+s.id+'"><span class="rn-no">'+s.no+'</span><span>'+esc(s.title)+'</span></a>'; }).join('');
     $('readingNav').innerHTML=nav;
     $('readingBody').innerHTML=r.sections.map(function(s){
@@ -722,6 +758,7 @@
     if(act==='toReading'){ showView('reading'); return; }
     if(act==='toInput'){ showView('input'); return; }
     if(act==='print'){ window.print(); return; }
+    if(act==='scroll'){ var tt=document.getElementById(el.getAttribute('data-target')); if(tt) tt.scrollIntoView({behavior:'smooth',block:'start'}); return; }
     if(act==='today'){ actionToday(); renderChart(); return; }
     if(act==='dayun'){ state.sel=selForDayun(ch,+el.getAttribute('data-index'),true); renderChart(); return; }
     if(act==='year'){ actionYear(ch,+el.getAttribute('data-year')); renderChart(); return; }
