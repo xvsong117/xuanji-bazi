@@ -17,19 +17,40 @@
     return null;
   }
   function heroHTML(chart){
-    var P=chart.pillars, pillars='';
-    P.forEach(function(p){ pillars+='<div class="rh-pillar'+(p.index===2?' is-day':'')+'"><i>'+['年','月','日','时'][p.index]+'</i><b>'+p.gan+'</b><b>'+p.zhi+'</b></div>'; });
+    var m=chart.meta||{}, E=chart.analysis.energy, isPillars=chart.mode==='pillars';
+    var meta='', tags='';
+    if(isPillars){
+      meta+='<span class="meta-strong">四柱直排　'+esc(chart.pillars.map(function(p){return p.gan+p.zhi;}).join('　'))+'</span>';
+      meta+='<span>大运'+(chart.yun.forward?'顺行':'逆行')+'</span>';
+      meta+='<span>起运虚岁 '+chart.yun.startAge+' 岁</span>';
+      if(chart.birthYear) meta+='<span>参考公历年 '+chart.birthYear+'</span>';
+    } else {
+      var cal=m.calibration&&m.calibration.enabled;
+      if(cal) meta+='<span class="meta-strong">公历 '+esc(m.originalText||m.solarText||'')+' → 真太阳时 '+esc(m.solarText||'')+'</span>';
+      else meta+='<span class="meta-strong">公历 '+esc(m.solarText||'')+'</span>';
+      if(m.lunarText) meta+='<span>'+esc(m.lunarText)+'</span>';
+      if(m.weekday) meta+='<span>'+esc(m.weekday)+'</span>';
+      if(m.city) meta+='<span>'+esc(m.city)+(m.lng!==null&&m.lng!==undefined?' · 东经'+m.lng+'° 北纬'+m.lat+'°':'')+'</span>';
+    }
+    var age=''; if(chart.birthYear){ age='<span class="meta-age">虚岁 '+(new Date().getFullYear()-chart.birthYear+1)+'</span>'; }
+    if(m.zodiac) tags+='<span class="mini-tag">生肖 · '+esc(m.zodiac)+'</span>';
+    if(!isPillars && m.calibration && m.calibration.enabled) tags+='<span class="mini-tag gold">真太阳时已校正</span>';
+    if(isPillars) tags+='<span class="mini-tag gold">四柱直排</span>';
+    var cls={'木':'el-mu','火':'el-huo','土':'el-tu','金':'el-jin','水':'el-shui'}[chart.dayElement]||'';
     var h=[];
-    h.push('<section class="paper reading-hero detail-hero">');
-    h.push('<div class="reading-hero-main">');
-    h.push('<div class="rh-topline"><span class="eyebrow small">玄机子平 · 白话命书</span><span class="rh-series">命书 · 详批</span></div>');
-    h.push('<div class="rh-name-line"><h1>'+esc(chart.name||'无名氏')+'</h1><span class="sex-badge">'+(chart.isMale?'乾造':'坤造')+'</span></div>');
-    h.push('<div class="rh-pillars" aria-label="四柱">'+pillars+'</div>');
-    h.push('<div class="rh-lead-wrap"><span class="rh-lead-tag">详批</span><p class="rh-lead"><span class="lead-line">格局、用神、六亲、婚姻、事业、健康、大运、流年，一次讲透。</span><span class="lead-line">好话丑话都写在纸上；命是底牌，怎么打还在你手里。</span></p></div>');
-    h.push('</div>');
-    h.push('<div class="rh-bigseal" aria-hidden="true">详</div>');
-    h.push('<div class="reading-hero-side"><div class="rh-sel">八字主盘 · 十步大运 · 逐年流年</div>');
-    h.push('<div class="rh-actions"><a class="btn btn-outline" href="index.html">← 返回命书</a><button type="button" class="btn btn-outline" onclick="window.print()">打印详批</button></div></div>');
+    h.push('<section class="paper chart-hero detail-chart-hero">');
+    h.push('  <div class="chart-id">');
+    h.push('    <div class="eyebrow small">命书详批 · 四柱总览</div>');
+    h.push('    <h1 class="chart-name">'+esc(chart.name||'无名氏')+' <span class="sex-badge">'+(chart.isMale?'乾造':'坤造')+'</span></h1>');
+    h.push('    <div class="chart-meta">'+meta+age+'</div>');
+    h.push('    <div class="chart-tags">'+tags+'</div>');
+    h.push('  </div>');
+    h.push('  <div class="chart-dm"><span class="dm-label">日主</span><span class="dm-char '+cls+'">'+chart.dayGan+'</span><span class="dm-sub">'+chart.dayElement+' · '+esc(E.label||'')+'</span></div>');
+    h.push('  <div class="chart-actions">');
+    h.push('    <a class="btn btn-primary" href="index.html">回命书 →</a>');
+    h.push('    <button type="button" class="btn btn-outline" onclick="sessionStorage.setItem(\'xuanji.view\',\'input\');location.href=\'index.html\';return false;">重新起盘</button>');
+    h.push('    <button type="button" class="btn btn-outline" onclick="window.print()">打印详批</button>');
+    h.push('  </div>');
     h.push('</section>');
     return h.join('');
   }
