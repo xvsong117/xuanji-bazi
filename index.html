@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="玄机子平 · 传统四柱八字排盘、命盘、流年大运与命书断语">
+  <meta name="description" content="玄机子平 · 传统四柱八字排盘、命盘与完整命书">
   <title>玄机子平 · 八字命盘</title>
-  <link rel="stylesheet" href="assets/styles.css?v=13">
+  <link rel="stylesheet" href="assets/styles.css?v=14">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%239c3b2e'/%3E%3Ctext x='32' y='44' font-size='38' text-anchor='middle' fill='%23ffeeda' font-family='serif'%3E命%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -15,13 +15,13 @@
     <div class="header-inner">
       <a class="brand" href="#" data-nav="input" aria-label="玄机子平 首页">
         <span class="seal">玄</span>
-        <span class="brand-text"><strong>玄机子平</strong><small>四柱排盘 · 命书断语</small></span>
+        <span class="brand-text"><strong>玄机子平</strong><small>四柱排盘 · 完整命书</small></span>
       </a>
       <nav class="steps-nav" aria-label="页面切换">
         <button type="button" class="step-btn is-active" data-nav="input"><span class="step-no">壹</span><span class="step-name">起盘</span></button>
         <button type="button" class="step-btn" data-nav="chart"><span class="step-no">贰</span><span class="step-name">命盘</span></button>
-        <button type="button" class="step-btn" data-nav="reading"><span class="step-no">叁</span><span class="step-name">断语</span></button>
-        <a class="step-btn" href="numerology.html?v=13" aria-label="生命密码"><span class="step-no">肆</span><span class="step-name">数字</span></a>
+        <button type="button" class="step-btn" data-nav="reading"><span class="step-no">叁</span><span class="step-name">命书</span></button>
+        <a class="step-btn" href="numerology.html?v=14" aria-label="生命密码"><span class="step-no">肆</span><span class="step-name">数字</span></a>
       </nav>
       <div class="header-side">
         <span id="todayPill" class="today-pill"></span>
@@ -37,12 +37,12 @@
         <div class="hero-copy">
           <div class="eyebrow"><span class="eyebrow-line"></span>子平命理 · 四柱推演</div>
           <h1>一纸生辰，<br><em>排尽一生</em>。</h1>
-          <p class="hero-lead">公历、农历、四柱皆可起盘；以经纬校正真太阳时，排出四柱、藏干、十神、神煞，再推大运、流年、流月、流日。命盘与断语，一层一层，看个明白。</p>
+          <p class="hero-lead">公历、农历、四柱皆可起盘；以经纬校正真太阳时，排出四柱、藏干、十神、神煞，再推大运、流年、流月、流日。命盘与命书，一层一层，看个明白。</p>
           <div class="hero-badges">
             <span>公历 · 农历 · 四柱</span>
             <span>真太阳时校准</span>
             <span>大运 · 流年 · 流月 · 流日</span>
-            <span>六段白话直断</span>
+            <span>完整命书 · 13 章</span>
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
@@ -165,7 +165,7 @@
             <ol class="side-steps">
               <li><span>壹</span><div><b>起盘</b><p>公历 / 农历 / 四柱，先排准四柱与大运。</p></div></li>
               <li><span>贰</span><div><b>命盘</b><p>四柱藏干、十神星运、五行气象、刑冲合会、大运流年流月流日。</p></div></li>
-              <li><span>叁</span><div><b>断语</b><p>六段白话直断：总断、事业与钱、婚姻与家、身体、运程、古法。每段先给一句断语，再讲清楚为什么。</p></div></li>
+              <li><span>叁</span><div><b>命书</b><p>完整命书一页读完：先看六句速览，再按总断、底子、性子、家里、婚姻、子女、身体、事业、大运、流年、做法、古法顺读。</p></div></li>
             </ol>
           </section>
 
@@ -176,7 +176,7 @@
               <li>真太阳时＝标准时＋经度差（每度 4 分钟）＋均时差。纬度用于记录出生方位，不改变时刻。</li>
               <li>23:00–24:00 为晚子时，本站日柱仍按当日干支；如按“子时换日”的流派，请知悉口径不同。</li>
               <li>四柱直排不知道真实起运岁数；要精确大运，请尽量填写公历或农历生日。</li>
-              <li>神煞只作参考，断语以格局、喜用、刑冲、岁运为纲。</li>
+              <li>神煞只作参考，命书以格局、喜用、刑冲、岁运为纲。</li>
             </ul>
           </section>
 
@@ -199,11 +199,11 @@
       <div id="chartContent"></div>
     </section>
 
-    <!-- ================= 断语 ================= -->
-    <section id="view-reading" class="view" aria-label="断语">
+    <!-- ================= 命书 ================= -->
+    <section id="view-reading" class="view" aria-label="命书">
       <div id="readingHeader"></div>
       <div class="reading-layout">
-        <aside id="readingNav" class="reading-nav paper" aria-label="断语目录"></aside>
+        <aside id="readingNav" class="reading-nav paper" aria-label="命书目录"></aside>
         <div id="readingBody" class="reading-body"></div>
       </div>
     </section>
@@ -222,7 +222,9 @@
   <script src="assets/lunar.js"></script>
   <script src="assets/data.js"></script>
   <script src="assets/core.js"></script>
-  <script src="assets/reading.js?v=13"></script>
-  <script src="assets/app.js?v=13"></script>
+  <script src="assets/reading.js?v=14"></script>
+  <script src="assets/detail.js?v=14"></script>
+  <script src="assets/detail-compact.js?v=14"></script>
+  <script src="assets/app.js?v=14"></script>
 </body>
 </html>

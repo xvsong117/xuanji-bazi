@@ -71,15 +71,15 @@
   function dsOf(c){ return c.chart.yun.dayuns||[]; }
 
   function buildBasics(c){
-    var P=c.P, E=c.E, pct=c.pct, top=c.topGods, prof=c.prof;
-    var roots=(E.roots||[]).join('、')||'无根';
+    var P=c.P, E=c.E, pct=c.pct, top=c.topGods;
+    var roots=(E.roots||[]).join('、')||'无根'; var rootNames=roots.replace(/支/g,'');
     var type='正格';
     if(!E.hasRoots&&(E.samePct||0)<20) type='从格（待复核）';
     else if((E.samePct||0)>=88) type='从强／专旺格（待复核）';
     var hua=(P[1].gan&&GAN_HE[c.dg]===P[1].gan);
-    var fromTxt=type==='正格'?('从格：不成立——日主有根（'+roots+'），不能从。'):(type+'。');
-    var huaTxt=hua?'化气格：日干与月干相合，有化气之象，需细看。':'化气格：不成立——日干'+c.dg+'与月干'+(P[1].gan||'—')+'不合。';
-    var wai='外格：不另取。';
+    var fromTxt=type==='正格'?('从格不成立：日主在 '+rootNames+' 都有根，不能从。'):(type+'。');
+    var huaTxt=hua?'化气格：日干与月干相合，有化气之象，需细看。':'化气格不成立：日干'+c.dg+'与月干'+(P[1].gan||'—')+'不合。';
+    var wai='外格不另取。';
     var favRoles=c.fav.map(function(e){return e+'（'+ROLE_PLAIN[roleOf(e,c.de)]+'）';}).join('、');
     var unfRoles=c.unfav.map(function(e){return e+'（'+ROLE_PLAIN[roleOf(e,c.de)]+'）';}).join('、');
     var favPct=sum(c.fav.map(function(e){return pct[e]||0;}));
@@ -87,19 +87,21 @@
     var sortedStr=c.sorted.map(function(e){return e+' '+fmtPct(pct[e]);}).join(' · ');
     var hasFire=P.some(function(p){return C.STEM_EL[p.gan]==='火';})||P.some(function(p){return p.hidden.some(function(h){return C.STEM_EL[h.gan]==='火';});});
     var gods=top.map(function(g){return g+'×'+(c.godCounts[g]||0);}).join('、');
+    var gmap={比肩:'同辈',劫财:'同辈',食神:'才华',伤官:'表达',正财:'正财',偏财:'偏财',正官:'规矩',七杀:'压力',正印:'学习',偏印:'学习'};
+    var gcnt={}; top.forEach(function(g){ var k=gmap[g]; gcnt[k]=(gcnt[k]||0)+(c.godCounts[g]||0); }); var godsPlain=Object.keys(gcnt).map(function(k){return k+' '+gcnt[k]+' 处';}).join('、');
     var rels=(c.chart.relations||[]).map(function(r){return r.label;}).join('；')||'没有明显的刑冲合害';
     var items=[];
-    items.push(fact('原局格局定性', type+' · '+c.pattern.name+'。'+fromTxt+huaTxt+wai));
-    items.push(fact('用神与忌神', '帮你：'+favRoles+'。拖你：'+unfRoles+'。首取 '+c.fav[0]+'。'));
-    items.push(fact('五行旺衰与流通', sortedStr+'。'+c.topEl+'最旺，'+c.lowEl+'最弱。最旺占 '+fmtPct(pct[c.topEl])+'，最弱只有 '+fmtPct(pct[c.lowEl])+'；喜用合计 '+fmtPct(favPct)+'。'));
-    items.push(fact('日主强弱与根气', c.dg+c.de+'，生'+P[1].zhi+'月，'+(E.trend==='strong'?'身旺':E.trend==='weak'?'身弱':'中和')+'；根在 '+roots+'；同类 '+fmtPct(E.samePct)+'。'+(E.hasRoots?'有根，底气足。':'根浅，先借力。')));
-    items.push(fact('命局清浊与层次', level+'（'+fmtPct(favPct)+'）。清在方向清楚：用 '+c.fav.join('、')+'；浊在 '+(c.unfav.join('、')||'忌神')+' 太重，容易用错力。'));
-    items.push(fact('调候用神是否得力', '按节气：'+D.climate[P[1].zhi]+' 原局火 '+fmtPct(pct['火'])+'、水 '+fmtPct(pct['水'])+'。'+(hasFire?'有火，'+(pct['火']<15?'但火力偏轻，需行运补。':'有力度。'):'火不见，调候不够，只能靠运。')));
-    items.push(fact('十神组合的吉凶倾向', '最重：'+gods+'。'+(top[0]?'主调 '+D.tenGods[top[0]].trait+'。':'')+(top[1]?'其次 '+D.tenGods[top[1]].short+'。':'')));
-    items.push(fact('刑冲合害对格局的影响', rels+'。冲=动，合=牵绊，害=内耗，刑=较劲；'+(rels==='没有明显的刑冲合害'?'格局较静。':'这些关系会把吉凶放大。')));
-    return {id:'basics',title:'底子',verdict:'先看清底子，再看人、看运。',html:factList(items)};
+    items.push(fact('命格', (type==='正格'?'正格 · '+c.pattern.name:type)+'。'+fromTxt+huaTxt+wai));
+    items.push(fact('有利 / 不利', c.fav.length?('有利：'+favRoles+'。不利：'+unfRoles+'。优先补 '+c.fav[0]+'。'):'五行比较均衡，没有一边倒；看大运、流年变化来找平衡。'));
+    items.push(fact('五行强弱', sortedStr+'。'+c.topEl+'最旺，'+c.lowEl+'最弱；对你有用的三类合计 '+fmtPct(favPct)+'。'));
+    items.push(fact('自身强弱', c.dg+c.de+'，生在'+P[1].zhi+'月，'+(E.trend==='strong'?'身旺':E.trend==='weak'?'身弱':'中和')+'；根在 '+rootNames+'；同类 '+fmtPct(E.samePct)+'。'+(E.hasRoots?'有根，底气足。':'根浅，先借力。')));
+    items.push(fact('格局层次', level+'（'+fmtPct(favPct)+'）。'+(c.fav.length?('思路清楚：用 '+c.fav.join('、')+'；弱在 '+c.unfav.join('、')+' 太重，容易用错力。'):'五行比较均衡，没有明显偏枯；稳扎稳打比押一边强。')));
+    items.push(fact('寒暖', D.climate[P[1].zhi]+' 原局火 '+fmtPct(pct['火'])+'、水 '+fmtPct(pct['水'])+'。'+(hasFire?'有火，'+(pct['火']<15?'但火力偏轻，要等运来补。':'有力度。'):'不见火，寒暖不够，只能靠运补。')));
+    items.push(fact('性格主调', '最重：'+godsPlain+'。'+(top[0]?'主调 '+D.tenGods[top[0]].trait+'。':'')+(top[1]?'其次 '+D.tenGods[top[1]].short+'。':'')));
+    items.push(fact('冲合刑害', rels+'。冲=动，合=牵绊，害=内耗，刑=较劲；'+(rels==='没有明显的刑冲合害'?'格局较静。':'这些关系会把吉凶放大。')));
+    var v=c.pattern.name+(E.trend==='strong'?'，身旺':'，'+(E.trend==='weak'?'身弱':'中和'))+'；'+(c.fav.length?('有利 '+c.fav.join('、')+'，不利 '+c.unfav.join('、')+'。'):'五行较均衡，走运看平衡。');
+    return {id:'basics',title:'底子',verdict:v,html:factList(items)};
   }
-
   function buildCharacter(c){
     var good=[],bad=[],seen={};
     function add(arr,x){ if(x&&!seen[x]){seen[x]=1;arr.push(x);} }
@@ -116,37 +118,40 @@
     if(/正官|七杀/.test(tg)) b.push('先看规矩、先担责任');
     var domains=[]; c.topGods.forEach(function(g){ D.tenGods[g].domain.split('、').forEach(function(x){ if(domains.indexOf(x)<0) domains.push(x); }); });
     var boxes=[];
-    boxes.push(fact('性格核心特质', c.prof.short+'；阴影：'+c.prof.shadow+'。'));
+    boxes.push(fact('性格核心', c.prof.short+'；阴影：'+c.prof.shadow+'。'));
     boxes.push(fact('行为模式', b.length?b.join('；')+'。':'按自己的节奏来，不爱被人催。'));
-    boxes.push(fact('天赋领域与擅长方向', (domains.slice(0,8).join('、')||'靠一门拿得出手的本事')+'。'));
+    boxes.push(fact('擅长方向', (domains.slice(0,8).join('、')||'靠一门拿得出手的本事')+'。'));
     var h=factList(boxes);
-    h+=h4('优点 · '+good.length+' 条')+'<ol class="detail-ol detail-traits detail-good">'+good.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol>';
-    h+=h4('缺点 · '+bad.length+' 条')+'<ol class="detail-ol detail-traits detail-bad">'+bad.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol>';
-    return {id:'character',title:'性子',verdict:'优点 '+good.length+' 条，缺点 '+bad.length+' 条。',html:h};
+    h+='<div class="trait-pair"><div class="trait-col"><h4>优点 · '+good.length+' 条</h4><ol class="detail-ol detail-traits detail-good">'+good.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol></div>';
+    h+='<div class="trait-col"><h4>缺点 · '+bad.length+' 条</h4><ol class="detail-ol detail-traits detail-bad">'+bad.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol></div></div>';
+    var v=(c.prof.short||'')+'；短板：'+(c.prof.shadow||'')+'。';
+    return {id:'character',title:'性子',verdict:v,html:h};
   }
-
   function buildHome(c){
     var fa=starElem(c,'偏财')||starElem(c,'正财')||roleElem(c,'财'), mo=starElem(c,'正印')||starElem(c,'偏印')||roleElem(c,'印');
     var fg=c.P[0].ganGod, mg=c.P[1].ganGod;
+    var fgood=(SHORT_GOOD[fg]||[]).slice(0,2).join('、'), fbad=(SHORT_BAD[fg]||[]).slice(0,2).join('、');
+    var mgood=(SHORT_GOOD[mg]||[]).slice(0,2).join('、'), mbad=(SHORT_BAD[mg]||[]).slice(0,2).join('、');
     var h='';
     h+=factList([
-      fact('父亲性格', ELEMWORD[fa]+'；年柱透 '+fg+'（'+D.tenGods[fg].short+'）。'),
-      fact('母亲性格', ELEMWORD[mo]+'；月柱透 '+mg+'（'+D.tenGods[mg].short+'）。')
+      fact('父亲', ELEMWORD[fa]+'；'+(fgood?fgood:'有担当')+(fbad?'；也'+fbad:'')+'。'),
+      fact('母亲', ELEMWORD[mo]+'；'+(mgood?mgood:'心细')+(mbad?'；也'+mbad:'')+'。')
     ]);
-    h+=h4('父亲 · 优点 5 条')+'<ol class="detail-ol detail-traits"><li>'+PARENT_GOOD.father.join('</li><li>')+'</li></ol>';
-    h+=h4('父亲 · 缺点 5 条')+'<ol class="detail-ol detail-traits"><li>'+PARENT_BAD.father.join('</li><li>')+'</li></ol>';
-    h+=h4('母亲 · 优点 5 条')+'<ol class="detail-ol detail-traits"><li>'+PARENT_GOOD.mother.join('</li><li>')+'</li></ol>';
-    h+=h4('母亲 · 缺点 5 条')+'<ol class="detail-ol detail-traits"><li>'+PARENT_BAD.mother.join('</li><li>')+'</li></ol>';
+    h+='<div class="trait-pair parent-trait-pair">';
+    h+='<div class="trait-col"><h4>父亲 · 优点 5 条</h4><ol class="detail-ol detail-traits"><li>'+PARENT_GOOD.father.join('</li><li>')+'</li></ol><h4>父亲 · 缺点 5 条</h4><ol class="detail-ol detail-traits"><li>'+PARENT_BAD.father.join('</li><li>')+'</li></ol></div>';
+    h+='<div class="trait-col"><h4>母亲 · 优点 5 条</h4><ol class="detail-ol detail-traits"><li>'+PARENT_GOOD.mother.join('</li><li>')+'</li></ol><h4>母亲 · 缺点 5 条</h4><ol class="detail-ol detail-traits"><li>'+PARENT_BAD.mother.join('</li><li>')+'</li></ol></div>';
+    h+='</div>';
     var ds=dsOf(c), early=ds[0];
-    var etext='年柱 '+c.P[0].gz+'、月柱 '+c.P[1].gz+'。'+(early?('少年 '+early.startAge+'–'+early.endAge+'岁 '+early.ganzhi+'：'+early.level+'。'):'')+'家里有规矩，也给你留了自己的主意。';
+    var etext='年柱 '+c.P[0].gz+'、月柱 '+c.P[1].gz+'。'+(early?('少年 '+early.startAge+'–'+early.endAge+'岁 '+early.ganzhi+'（'+early.startYear+'–'+early.endYear+'）：'+early.level+'。'):'')+'家里有规矩，也给你留了自己的主意。';
     var rels=(c.chart.relations||[]).filter(function(r){return r.i===2||r.j===2;});
     var hasHai=rels.some(function(r){return r.type==='害';});
     h+=factList([
-      fact('早年家庭环境与成长轨迹', etext),
-      fact('六亲关系亲疏与助力程度', '亲缘不淡；助力：'+(c.fav.indexOf(roleElem(c,'印'))>=0?'长辈、老师、资源能帮上。':'长辈能帮的有限，主要靠自己。')),
-      fact('家庭矛盾焦点与调和方向', '焦点：父母插手、钱怎么花、孩子怎么带。做法：夫妻先定口径，再跟两边父母说；钱和住处早讲清。'+(hasHai?'月日相害，越亲越容易较真。':''))
+      fact('早年与成长', etext),
+      fact('六亲助力', '亲缘不淡；'+(c.fav.indexOf(roleElem(c,'印'))>=0?'长辈、老师、资源能帮上，但主要还靠自己。':'长辈能帮的有限，主要靠自己。')),
+      fact('家庭矛盾', '焦点：父母插手、钱怎么花、孩子怎么带。做法：夫妻先定口径，再跟两边父母说；钱和住处早讲清。'+(hasHai?'月日相害，越亲越容易较真。':''))
     ]);
-    return {id:'home',title:'家里与早年',verdict:'父母是来处，边界是自己定的。',html:h};
+    var v='父母能帮，但帮不到底；越亲，越要把钱和边界讲清楚。';
+    return {id:'home',title:'家里与早年',verdict:v,html:h};
   }
 
   var BDX={buildBasics:buildBasics,buildCharacter:buildCharacter,buildHome:buildHome};
@@ -159,20 +164,23 @@
     ds.forEach(function(d){ if(d.startAge>=54&&!late) late=d; });
     var favPct=sum(c.fav.map(function(e){return c.pct[e]||0;}));
     var caiE=roleElem(c,'财'), guanE=roleElem(c,'官杀'), yinE=roleElem(c,'印');
+    function dline(d){ return d.startAge+'–'+d.endAge+'岁 '+d.ganzhi+'（'+d.startYear+'–'+d.endYear+'） '+d.level; }
     var items=[];
-    if(youth) items.push(fact('青年阶段学业与起步机遇', youth.startAge+'–'+youth.endAge+'岁 '+youth.ganzhi+'，'+youth.level+'。'+(youth.level==='吉'?'起步顺；学一门能换钱的硬本事，别急着证明自己。':'多用几年试错；先拿一个能拿得出手的资格。')));
-    items.push(fact('中年事业高度与成就上限', (mids.length?mids.map(function(d){return d.startAge+'–'+d.endAge+'岁 '+d.ganzhi+' '+d.level;}).join('；')+'。':'—')+'上限看行运把 '+c.fav.join('、')+' 扶起来；忌硬碰硬。'));
-    if(late) items.push(fact('晚年生活状态与归宿', late.startAge+'岁后 '+late.ganzhi+'，'+late.level+'。时柱 '+c.P[3].gz+'：'+(late.level==='吉'?'晚景有靠。':late.level==='慎'?'钱和住处早安排。':'晚景平淡，规律过日子最稳。')));
-    items.push(fact('一生财富总体量级与来源', (favPct>=45?'上等':favPct>=25?'中上':'中平偏稳')+'。'+(c.fav.indexOf(caiE)>=0?'财星为用：能担财，来源是'+D.elements[caiE].industry.split('、').slice(0,3).join('、')+'。':'财星不是第一用神：靠专业、平台、稳工资，不押横财。')));
-    items.push(fact('财富层次与偏向', (favPct>=45?'上等':favPct>=25?'中上':'中平')+'；偏向'+(c.fav.indexOf(caiE)>=0?'正业＋专业积累':'稳工资、平台和长期积累')+'。不靠横财。'));
-    items.push(fact('社会地位与影响力范围', (guanE&&c.fav.indexOf(guanE)>=0?'适合有规矩的平台、管理岗、体制内；能被看见。':'靠专业和口碑，在行业、圈子里有影响。')+'影响先从'+D.elements[c.fav[0]].dir+'这一路开始。'));
+    if(youth) items.push(fact('起步与学业', youth.startAge+'–'+youth.endAge+'岁 '+youth.ganzhi+'（'+youth.startYear+'–'+youth.endYear+'），'+youth.level+'。'+(youth.level==='吉'?'起步顺；学一门能换钱的硬本事，别急着证明自己。':'多用几年试错；先拿一个能拿得出手的资格。')));
+    items.push(fact('中年事业上限', (mids.length?mids.map(dline).join('；')+'。':'—')+'上限看行运能不能把 '+(c.fav.length?c.fav.join('、')+' 扶起来':'长板拉长、短板补齐')+'；忌硬碰硬。'));
+    if(late) items.push(fact('晚年归宿', late.startAge+'岁后 '+late.ganzhi+'（'+late.startYear+'–'+late.endYear+'），'+late.level+'。时柱 '+c.P[3].gz+'：'+(late.level==='吉'?'晚景有靠。':late.level==='慎'?'钱和住处早安排。':'晚景平淡，规律过日子最稳。')));
+    items.push(fact('财富量级与来源', (favPct>=45?'上等':favPct>=25?'中上':'中平偏稳')+'。'+(c.fav.indexOf(caiE)>=0?'财星为用：能担财，来源是'+D.elements[caiE].industry.split('、').slice(0,3).join('、')+'。':'财星不排第一：靠专业、平台、稳工资，不押横财。')));
+    items.push(fact('财富偏向', (favPct>=45?'上等':favPct>=25?'中上':'中平')+'；偏向'+(c.fav.indexOf(caiE)>=0?'正业＋专业积累':'稳工资、平台和长期积累')+'。不靠横财。'));
+    items.push(fact('社会地位', (guanE&&c.fav.indexOf(guanE)>=0?'适合有规矩的平台、管理岗、体制内；能被看见。':'靠专业和口碑，在行业、圈子里有影响。')+(c.fav.length?'影响先从'+D.elements[c.fav[0]].dir+'这一路开始。':'')));
     var turn=[]; ds.forEach(function(d){ if(d.startYear) turn.push(d.startYear+' '+d.ganzhi); });
     var swing=yearsWhere(c,function(m){return m.rel.indexOf('日冲')>=0||m.rel.indexOf('日合')>=0;},nowY+1,nowY+18,4);
-    items.push(fact('人生重大转折年份区间', '换运：'+(turn.slice(0,6).join('、')||'—')+'；日支被冲、合的年份：'+listym(swing,'按大运看')+'。'));
-    items.push(fact('整体运势起伏周期规律', ds.map(function(d){return d.startAge+'–'+d.endAge+' '+d.level;}).join('；')+'。吉年敢走，平年守住，慎年先别折腾。'));
-    return {id:'course',title:'一生大势',verdict:'先看每一步的势，再看每一年的事。',html:factList(items)};
+    items.push(fact('重大转折年', '换运：'+(turn.slice(0,6).join('、')||'—')+'；日支被冲、合的年份：'+listym(swing,'按大运看')+'。'));
+    items.push(fact('运势周期', ds.map(function(d){return d.startAge+'–'+d.endAge+' '+d.level;}).join('；')+'。吉年敢走，平年守住，慎年先别折腾。'));
+    var ji=ds.filter(function(d){return d.level==='吉';}).map(function(d){return d.startAge+'–'+d.endAge+'岁';});
+    var shen=ds.filter(function(d){return d.level==='慎';}).map(function(d){return d.startAge+'–'+d.endAge+'岁';});
+    var v=(ji.length?'吉运 '+ji.join('、')+'。':'')+(shen.length?'慎运 '+shen.join('、')+'。':'')+(ji.length?'顺着走，别错过。':'稳字当头。');
+    return {id:'course',title:'一生大势',verdict:v,html:factList(items)};
   }
-
   function buildWork(c){
     var nowY=new Date().getFullYear(), y0=nowY+1, y1=y0+19;
     var fav=c.fav;
@@ -186,18 +194,18 @@
     var risk=yearsWhere(c,function(m){return m.level==='慎'||((m.god==='七杀'||m.god==='劫财')&&m.rel.indexOf('日冲')>=0);},y0,y1,4);
     var badlaw=yearsWhere(c,function(m){return m.level==='慎'&&(m.god==='伤官'||m.god==='七杀');},y0,y1,3);
     var items=[];
-    items.push(fact('适合的职业方向与行业属性', '喜用 '+fav.join('、')+'；行业：'+(inds.slice(0,8).join('、')||'靠平台的专业工作')+'。'));
-    items.push(fact('学历与学习能力倾向', ((c.topGods.indexOf('正印')>=0||c.topGods.indexOf('偏印')>=0)?'适合读书、考证；靠资格和老师带。':'不爱死记硬背；靠兴趣、动手和作品。')+(c.topGods.indexOf('食神')>=0||c.topGods.indexOf('伤官')>=0?'脑子快、表达强，偏科也能靠一门本事出头。':'')));
-    items.push(fact('正财稳定性与偏财投机性', '正财 '+zheng+' 处、偏财 '+pian+' 处。'+(zheng>0?'正业和工资是你的底。':'稳定工资不一定是最强路。')+(pian>0?'偏财见：外快、项目会来，见好就收。':'偏财不显：别把投机当主业。')));
-    items.push(fact('创业成功率与合伙吉凶', (c.fav.indexOf(roleElem(c,'财'))>=0&&(c.topGods.indexOf('食神')>=0||c.topGods.indexOf('伤官')>=0)?'成功率中等偏上：有财路，靠作品和团队。':biPct>=30?'成功率中等：有冲劲，成败在合伙和现金流。':'成功率中等偏下：先跟平台学门道，别自己硬扛。')+(biPct>=30?'合伙可以，账先写死。':'先别重仓合伙。')));
-    items.push(fact('职场晋升关键年份', listym(prom,'未来二十年没有特别突出的年份；升迁看平台。')+'。'));
-    items.push(fact('跳槽或转行最佳时机', listym(move,'先忍一忍，等食伤、冲动年再动。')+'。别裸辞。'));
-    items.push(fact('投资盈亏概率与风险期', (fav.indexOf(roleElem(c,'财'))>=0?'盈亏参半：偏财年有赚的机会，只做看得懂的。':'偏保守：别碰不懂的。')+'风险年：'+listym(risk,'没有集中爆雷年。')+'。'));
-    items.push(fact('贵人出现领域与年份', listym(help,'贵人不在流年，在平台和长辈。')+'。多找'+(c.fav.indexOf(roleElem(c,'印'))>=0?'长辈、老师、平台、资质':'同行、作品、老师')+'。'));
-    items.push(fact('小人干扰类型与防范期', listym(risk,'平常低调，少惹是非。')+'。防'+((c.topGods.indexOf('劫财')>=0||c.topGods.indexOf('比肩')>=0)?'同辈、合伙人、熟人借钱借名':'职场里话多的人')+'；留合同、留记录。'));
-    items.push(fact('考试升学运势与关键节点', listym(exam,'按部就班，别临时抱佛脚。')+'。'));
-    items.push(fact('官非诉讼概率与化解方向', (c.topGods.indexOf('伤官')>=0||c.topGods.indexOf('七杀')>=0?'中低：合同、口舌要留证据。':'低：别替人担保。')+'防：'+listym(badlaw,'没有集中年份。')+'。守法、留痕、别签空白。'));
-    return {id:'work',title:'学业·事业·财富',verdict:'学一门硬本事，赚一份干净钱。',html:factList(items)};
+    items.push(fact('适合的行业', fav.length?('有利 '+fav.join('、')+'；行业：'+(inds.slice(0,8).join('、')||'靠平台的专业工作')+'。'):'五行较均衡，行业不设限；选你已经做过、能稳定积累的方向。'));
+    items.push(fact('读书与学历', ((c.topGods.indexOf('正印')>=0||c.topGods.indexOf('偏印')>=0)?'适合读书、考证；靠资格和老师带。':'不爱死记硬背；靠兴趣、动手和作品。')+(c.topGods.indexOf('食神')>=0||c.topGods.indexOf('伤官')>=0?'脑子快、表达强，偏科也能靠一门本事出头。':'')));
+    items.push(fact('工资 / 外快', '稳工资 '+zheng+' 处、外快机会 '+pian+' 处。'+(zheng>0?'正业和工资是你的底。':'稳定工资不一定是最强路。')+(pian>0?'外快、项目会来，见好就收。':'外快不显：别把投机当主业。')));
+    items.push(fact('创业与合伙', (c.fav.indexOf(roleElem(c,'财'))>=0&&(c.topGods.indexOf('食神')>=0||c.topGods.indexOf('伤官')>=0)?'成功率中等偏上：有财路，靠作品和团队。':biPct>=30?'成功率中等：有冲劲，成败在合伙和现金流。':'成功率中等偏下：先跟平台学门道，别自己硬扛。')+(biPct>=30?'合伙可以，账先写死。':'先别重仓合伙。')));
+    items.push(fact('升职年', listym(prom,'未来二十年没有特别突出的年份；升迁看平台。')+'。'));
+    items.push(fact('转行年', listym(move,'先忍一忍，等食伤、冲动年再动。')+'。别裸辞。'));
+    items.push(fact('投资 / 风险年', (fav.indexOf(roleElem(c,'财'))>=0?'盈亏参半：外快年有赚的机会，只做看得懂的。':'偏保守：别碰不懂的。')+'风险年：'+listym(risk,'没有集中爆雷年。')+'。'));
+    items.push(fact('贵人', (help.length?listym(help)+'。':'不在流年，在平台和长辈。')+'多找'+(c.fav.indexOf(roleElem(c,'印'))>=0?'长辈、老师、平台、资质':'同行、作品、老师')+'。'));
+    items.push(fact('防小人', listym(risk,'平常低调，少惹是非。')+'。防'+((c.topGods.indexOf('劫财')>=0||c.topGods.indexOf('比肩')>=0)?'同辈、合伙人、熟人借钱借名':'职场里话多的人')+'；留合同、留记录。'));
+    items.push(fact('考试年', listym(exam,'按部就班，别临时抱佛脚。')+'。'));
+    items.push(fact('官非 / 合同', (c.topGods.indexOf('伤官')>=0||c.topGods.indexOf('七杀')>=0?'中低：合同、口舌要留证据。':'低：别替人担保。')+'防：'+(badlaw.length?listym(badlaw):'没有集中年份')+'。守法、留痕、别签空白。'));
+    return {id:'work',title:'学业·事业·财富',verdict:'靠硬本事吃饭；要合伙，账先写死。',html:factList(items)};
   }
 
   function buildMarriage(c){
@@ -219,13 +227,13 @@
     ranking.sort(function(a,b){return b.s-a.s;});
     var top=ranking.slice(0,5);
     var items=[];
-    items.push(fact('婚姻稳定程度与婚灾概率', (hasChong?'早婚不稳，变化大。':hasHai||hasXing?'小事磨人，容易积怨。':hasHe?'感情黏，牵挂多。':'稳定度中上。')+'婚灾概率：'+(hasChong?'中高':'中低')+'，不等于必离。'));
+    items.push(fact('稳不稳', (hasChong?'早婚不稳，变化大。':hasHai||hasXing?'小事磨人，容易积怨。':hasHe?'感情黏，牵挂多。':'稳定度中上。')+'婚灾概率：'+(hasChong?'中高':'中低')+'，不等于必离。'));
     var dayMain=c.P[2].mainGod, dHs=c.P[2].hidden.map(function(x){return x.god;});
-    items.push(fact('配偶性格特征与相处模式', '配偶：'+D.tenGods[dayMain].trait+'。'+(sc>0?'务实、会算账、有主见。':'缘分来得慢。')+'相处忌：'+((hasHai||hasXing)?'小事较真、翻旧账。':'话不说清、各自猜。')));
+    items.push(fact('配偶什么样', '配偶：'+D.tenGods[dayMain].trait+'。'+(sc>0?'务实、会算账、有主见。':'缘分来得慢。')+'相处忌：'+((hasHai||hasXing)?'小事较真、翻旧账。':'话不说清、各自猜。')));
     var peachYears=[]; for(var y2=y0;y2<=y1;y2++){ if(yearMeta(c,y2).zhi===peach) peachYears.push(y2); }
     var topYears=top.map(function(x){return x.m.y;});
     var loveLow=yearsWhere(c,function(m){return m.level==='慎'||m.god==='劫财'||m.god==='伤官';},y0,y1,4);
-    items.push(fact('恋爱桃花旺衰年份', '旺：'+(topYears.join('、')||'近二十年信号不强')+'；标准桃花年：'+(peachYears.join('、')||'近二十年无')+'；收着看：'+listym(loveLow,'—')+'。'));
+    items.push(fact('桃花年', '旺：'+(topYears.join('、')||'近二十年信号不强')+'；标准桃花年：'+(peachYears.join('、')||'近二十年无')+'；收着看：'+listym(loveLow,'—')+'。'));
     var yearLines=[];
     var show=uniq(topYears.concat(peachYears)).sort(function(a,b){return a-b;}).slice(0,6);
     show.forEach(function(y3){
@@ -233,15 +241,16 @@
       fm.forEach(function(x){ if(x.zhi===peach) mm.push(x); });
       fm.forEach(function(x){ if(flowRel(x.zhi,c.dz)==='合') m2.push(x); });
       var mmTxt=mm.length?mm.map(function(x){return x.name+' '+x.gz+'（'+x.startYmd.slice(5)+'–'+x.nextYmd.slice(5)+'）';}).join('、'):'无';
-      yearLines.push(y3+' '+gzOfYear(y3)+'：旺月 '+mmTxt+(m2.length?'；合婚姻宫月 '+m2.slice(0,2).map(function(x){return x.name+' '+x.gz;}).join('、'):'')+'。');
+      yearLines.push(y3+' '+gzOfYear(y3)+'：旺月 '+mmTxt+(m2.length?'；合婚月 '+m2.slice(0,2).map(function(x){return x.name+' '+x.gz;}).join('、'):'')+'。');
     });
-    items.push(fact('桃花旺月（按候选年）', yearLines.join(' ')||'—'));
+    items.push(fact('桃花月', yearLines.join(' ')||'—'));
     var yrTxt=top.map(function(x){return x.m.y+' '+x.m.gz;}).join('、')||'近二十年没有强烈信号';
-    items.push(fact('结婚最佳时机与障碍', '应期年份：'+yrTxt+'。最集中：'+(top.length?top[0].m.y+' '+top[0].m.gz:'—')+'。障碍：'+(hasHai||hasXing?'家里或小事上的隔阂':'现实条件、异地或工作节奏')+'。'));
+    items.push(fact('结婚时机', '应期年份：'+yrTxt+'。最集中：'+(top.length?top[0].m.y+' '+top[0].m.gz:'—')+'。障碍：'+(hasHai||hasXing?'家里或小事上的隔阂':'现实条件、异地或工作节奏')+'。'));
     var rotten=[]; for(var y5=y0;y5<=y1;y5++){ var mm5=yearMeta(c,y5); if((mm5.god==='劫财'||mm5.god==='伤官'||mm5.god==='七杀'||mm5.god==='偏印')&&(mm5.level==='慎'||mm5.rel.indexOf('日冲')>=0)) rotten.push(mm5.y+' '+mm5.gz); }
-    items.push(fact('有没有烂桃花', rotten.length?('有。防 '+rotten.slice(0,4).join('、')+'：这些年份容易遇到拉扯、暧昧、旧情回头。'):('以正缘型为主；'+(peachYears.length?'标准桃花年：'+peachYears.join('、'):'近二十年桃花不旺。'))));
-    items.push(fact('离婚复婚可能性与条件', '离婚可能性：'+(hasChong?'中等偏高':'中低')+'；复婚可能性：'+(hasHe?'中等——有合，能谈。':'偏低——先看双方肯不肯改。')+'真到分手，先谈钱、住处、孩子。'));
-    return {id:'marriage',title:'婚姻',verdict:'看夫妻宫，看桃花年，先定边界再谈深情。',html:factList(items)};
+    items.push(fact('烂桃花', rotten.length?('有。防 '+rotten.slice(0,4).join('、')+'：这些年份容易遇到拉扯、暧昧、旧情回头。'):('以正缘型为主；'+(peachYears.length?'标准桃花年：'+peachYears.join('、'):'近二十年桃花不旺。'))));
+    items.push(fact('分手 / 复合', '离婚可能性：'+(hasChong?'中等偏高':'中低')+'；复婚可能性：'+(hasHe?'中等——有合，能谈。':'偏低——先看双方肯不肯改。')+'真到分手，先谈钱、住处、孩子。'));
+    var mv=topYears.length?('慢热，先定边界；重点看 '+topYears.slice(0,2).join('、')+' 年。'):'慢热，先定边界；近二十年桃花信号不强。';
+    return {id:'marriage',title:'婚姻',verdict:mv,html:factList(items)};
   }
 
   function buildChildren(c){
@@ -250,11 +259,12 @@
     var cn=0; childGods.forEach(function(g){ cn+=c.godCounts[g]||0; });
     var hour=c.P[3], hs=hour.hidden.map(function(x){return x.god;});
     var items=[];
-    items.push(fact('子女缘分深浅与数量倾向', '命中'+childGods.join('、')+'共 '+cn+' 处。'+(cn===0?'缘分晚些，看缘分；':cn<=1?'缘分不重，1个左右或晚得；':cn<=3?'缘分不薄，1–2个；':'子女星多，缘分厚，也操心多；')+'只作倾向，不是现实数量。'));
-    items.push(fact('子女性格与成就预期', '时柱'+hour.gz+'：透 '+D.tenGods[hour.ganGod].short+'，藏 '+hs.join('、')+'。'+(hs.indexOf('偏印')>=0?'孩子像你，有主见、爱琢磨，也有点孤。':'孩子多半直爽、有主见。')+(c.fav.indexOf(C.BRANCH_EL[hour.zhi])>=0?'时支为喜用，孩子更容易争气。':'时支不是第一用神，走稳路，别逼太紧。')));
-    items.push(fact('子女身体', '时支'+hour.zhi+'属'+C.BRANCH_EL[hour.zhi]+'：'+(C.BRANCH_EL[hour.zhi]?D.elements[C.BRANCH_EL[hour.zhi]].tcm.split('、').slice(0,2).join('、'):'—')+'要多留意；换季、作息乱时先看小信号。'));
-    items.push(fact('生育健康风险与最佳年份', '按盘看风险中低；产检别省，别熬夜。参考年：'+listym(yearsWhere(c,function(m){return m.level==='吉'&&childGods.indexOf(m.god)>=0;},y0,y1,4),'顺其自然，先调身体')+'。'));
-    return {id:'children',title:'子女',verdict:'子女是缘分，不是任务。',html:factList(items)};
+    items.push(fact('子女缘', '看子女的星共 '+cn+' 处。'+(cn===0?'缘分晚些，看缘分；':cn<=1?'缘分不重，1个左右或晚得；':cn<=3?'缘分不薄，1–2个；':'子女星多，缘分厚，也操心多；')+'只作倾向，不是现实数量。'));
+    items.push(fact('孩子性格', '时柱 '+hour.gz+'：孩子像你，有主见、爱琢磨'+(hs.indexOf('偏印')>=0?'，也有点孤':'')+'。'+(c.fav.indexOf(C.BRANCH_EL[hour.zhi])>=0?'时支落在你的有利处：孩子更容易争气。':'时支不算最有利：走稳路，别逼太紧。')));
+    items.push(fact('孩子身体', '时支'+hour.zhi+'属'+C.BRANCH_EL[hour.zhi]+'：'+(C.BRANCH_EL[hour.zhi]?D.elements[C.BRANCH_EL[hour.zhi]].tcm.split('、').slice(0,2).join('、'):'—')+'要多留意；换季、作息乱时先看小信号。'));
+    items.push(fact('生育时机', '按盘看风险中低；产检别省，别熬夜。参考年：'+listym(yearsWhere(c,function(m){return m.level==='吉'&&childGods.indexOf(m.god)>=0;},y0,y1,4),'顺其自然，先调身体')+'。'));
+    var cv=(cn===0?'子女缘偏晚':cn<=1?'子女缘不重，约 1 个或晚得':cn<=3?'子女缘不薄，1–2 个':'子女星多，缘分厚，也操心多')+'；孩子'+(hs.indexOf('偏印')>=0?'像你，有主见、爱琢磨':'多半直爽、有主见')+'。';
+    return {id:'children',title:'子女',verdict:cv,html:factList(items)};
   }
 
   function buildHealth(c){
@@ -265,7 +275,7 @@
     var rels=(c.chart.relations||[]).map(function(r){return r.type;});
     var hai=rels.indexOf('害')>=0;
     var h=[];
-    h.push('<h4>自己与父母的身体 · 好与坏（10条）</h4>');
+    h.push('<h4>你和父母的身体 · 好与坏 10 条</h4>');
     h.push('<ul class="plain-list detail-facts">');
     h.push('<li><b>自己 · 好：</b>'+(c.E.hasRoots?'有根，底子不薄；恢复快。':'底子偏薄，胜在懂得借力。')+'</li>');
     h.push('<li><b>自己 · 坏：</b>'+low+'最弱（'+fmtPct(c.pct[low])+'）：'+lowT+'最先受累。</li>');
@@ -278,17 +288,19 @@
     h.push('<li><b>母亲 · 坏：</b>'+mEl+'弱时，'+mT+'易反复；操心多、睡不好就更累。</li>');
     h.push('<li><b>全家 · 提醒：</b>这是倾向，不是诊断；不舒服先就医，父母体检别省。</li>');
     h.push('</ul>');
+    h=h.join('');
     var items=[];
-    items.push(fact('五行失衡对应的健康隐患', top+'旺、'+low+'弱：防 '+lowT+'，也别让 '+topT+' 一直绷着。'));
-    items.push(fact('重大疾病预警部位与年份', '重点看 '+lowT+'。体检年：'+listym(yearsWhere(c,function(m){return m.level==='慎'||C.BRANCH_EL[m.zhi]===low;},from,yEnd,4),'规律年度体检')+'。只作重点筛查提示。'));
-    items.push(fact('慢性病发作周期规律', '每逢 '+low+' 受克、'+top+' 过旺的年份，旧毛病容易反复；重点看 '+listym(yearsWhere(c,function(m){return C.BRANCH_EL[m.zhi]===low||C.BRANCH_EL[m.zhi]===top;},from,yEnd,4),'规律年度体检')+'。'));
-    items.push(fact('意外伤害风险类型与防范期', (c.topGods.indexOf('七杀')>=0?'防冲撞、磕碰：'+listym(yearsWhere(c,function(m){return m.god==='七杀'||m.rel.indexOf('日冲')>=0;},from,yEnd,4),'平常年份也守规矩')+'。':'没有特别重的意外象；守规矩即可。')+'开车、运动别逞强。'));
-    items.push(fact('精神压力与情绪波动周期', (c.topGods.indexOf('偏印')>=0||c.topGods.indexOf('正印')>=0?'想得多、睡得浅；夜里想到的事第二天再定。':'压力大时容易急、容易上火；运动比硬扛管用。')+'压力峰值：'+listym(yearsWhere(c,function(m){return m.level==='慎'||m.god==='偏印'||m.god==='七杀';},from,yEnd,4),'睡不好、工作挤的时段')+'。'));
+    items.push(fact('五行短板', top+'旺、'+low+'弱：防 '+lowT+'，也别让 '+topT+' 一直绷着。'));
+    items.push(fact('重点体检年', '重点看 '+lowT+'。体检年：'+listym(yearsWhere(c,function(m){return m.level==='慎'||C.BRANCH_EL[m.zhi]===low;},from,yEnd,4),'规律年度体检')+'。只作重点筛查提示。'));
+    items.push(fact('容易反复的年', '每逢 '+low+' 受克、'+top+' 过旺的年份，旧毛病容易反复；重点看 '+listym(yearsWhere(c,function(m){return C.BRANCH_EL[m.zhi]===low||C.BRANCH_EL[m.zhi]===top;},from,yEnd,4),'规律年度体检')+'。'));
+    items.push(fact('外伤 / 意外', (c.topGods.indexOf('七杀')>=0?'防冲撞、磕碰：'+listym(yearsWhere(c,function(m){return m.god==='七杀'||m.rel.indexOf('日冲')>=0;},from,yEnd,4),'平常年份也守规矩')+'。':'没有特别重的意外象；守规矩即可。')+'开车、运动别逞强。'));
+    items.push(fact('压力峰值', (c.topGods.indexOf('偏印')>=0||c.topGods.indexOf('正印')>=0?'想得多、睡得浅；夜里想到的事第二天再定。':'压力大时容易急、容易上火；运动比硬扛管用。')+'压力峰值：'+listym(yearsWhere(c,function(m){return m.level==='慎'||m.god==='偏印'||m.god==='七杀';},from,yEnd,4),'睡不好、工作挤的时段')+'。'));
     var range=(c.E.trend==='strong'?'约 75–90 岁':c.E.trend==='weak'?'约 70–85 岁':'约 75–88 岁');
-    items.push(fact('寿命大致范围与关键节点', '按传统寿元取象：'+range+'；关键节点 '+listym(yearsWhere(c,function(m){return m.level==='慎';},from,yEnd,4),'长期')+'。不是医学判断，也不是保证。'));
-    items.push(fact('风水环境与健康关联建议', '先把采光、通风、睡眠、运动做好；多去'+D.elements[c.fav[0]].dir+'，少堆杂物。风水是生活习惯。'));
+    items.push(fact('寿命取象', '按传统寿元取象：'+range+'；关键节点 '+listym(yearsWhere(c,function(m){return m.level==='慎';},from,yEnd,4),'长期')+'。不是医学判断，也不是保证。'));
+    items.push(fact('居家调养', '先把采光、通风、睡眠、运动做好；'+(c.fav.length?'多去'+D.elements[c.fav[0]].dir+'，':'')+'少堆杂物。风水是生活习惯。'));
     h+=factList(items);
-    return {id:'health',title:'身体',verdict:'先看底子，再看哪年要查。',html:h};
+    var hv=low+'最弱（'+fmtPct(c.pct[low])+'）：'+lowT+'先受累；'+top+'最旺（'+fmtPct(c.pct[top])+'）：'+topT+'别一直绷着。';
+    return {id:'health',title:'身体',verdict:hv,html:h};
   }
 
   function buildAction(c){
@@ -301,12 +313,16 @@
     var marryYears=yearsWhere(c,function(m){var sp=c.chart.isMale?['正财','偏财']:['正官','七杀'];return sp.indexOf(m.god)>=0&&(m.rel.indexOf('日合')>=0||m.zhi===PEACH[c.dz]);},from,yEnd,4);
     var childYears=yearsWhere(c,function(m){var cg=c.chart.isMale?['正官','七杀']:['食神','伤官'];return m.level==='吉'&&cg.indexOf(m.god)>=0;},from,yEnd,4);
     var items=[];
-    items.push(fact('未来三年关键吉凶月份', '吉月：'+(good.length?good.map(md).join('、'):'不集中。')+'；凶月：'+(bad.length?bad.map(md).join('、'):'没有特别集中的冲月。')));
-    items.push(fact('重大事件（婚／产／迁／变）的应期', '婚恋：'+(marryYears.join('、')||'看桃花年')+'；添丁：'+(childYears.join('、')||'先调身体')+'；迁动／换岗：'+(moveYears.join('、')||'按换运看')+'。'));
-    items.push(fact('应期化解凶运的具体方法建议', '冲年主动动（搬家、换岗、出差）；忌神年不扩张，不担保，合同留痕；用神年敢出手。颜色／方位／行业：'+c.fav.map(function(e){return e+'（'+D.elements[e].dir+'，'+D.elements[e].colorName+'）';}).join('、')+'。'));
-    items.push(fact('趋吉避凶的方位与行业选择', '优先 '+c.fav.map(function(e){return D.elements[e].dir;}).join('／')+'；行业选 '+c.fav.map(function(e){return D.elements[e].industry.split('、').slice(0,2).join('、');}).join('；')+'。'));
-    items.push(fact('心态调整与行为改进方向', '最大毛病是“'+c.prof.shadow+'”。做法：'+(c.E.trend==='strong'?'先听完，再决定要不要反驳。':c.E.trend==='weak'?'先做一件小事，别等状态完美。':'先定期限，到点就交卷。')+'把“'+c.fav.join('、')+'”活成习惯。'));
-    return {id:'action',title:'未来三年与做法',verdict:'看清月份，留好退路，改掉一个毛病。',html:factList(items)};
+    items.push(fact('未来三年好月 / 坏月', '吉月：'+(good.length?good.map(md).join('、'):'不集中。')+'；凶月：'+(bad.length?bad.map(md).join('、'):'没有特别集中的冲月。')));
+    items.push(fact('婚 / 产 / 迁 / 变', '婚恋：'+(marryYears.join('、')||'看桃花年')+'；添丁：'+(childYears.join('、')||'先调身体')+'；迁动／换岗：'+(moveYears.join('、')||'按换运看')+'。'));
+    items.push(fact('怎么化解', '冲年主动动（搬家、换岗、出差）；不利年不扩张，不担保，合同留痕；有利年敢出手。'+(c.fav.length?('颜色／方位／行业：'+c.fav.map(function(e){return e+'（'+D.elements[e].dir+'，'+D.elements[e].colorName+'）';}).join('、')+'。'):'五行较均衡：按当下需要补，不偏用一边。')));
+    items.push(fact('方位与行业', c.fav.length?('优先 '+c.fav.map(function(e){return D.elements[e].dir;}).join('／')+'；行业选 '+c.fav.map(function(e){return D.elements[e].industry.split('、').slice(0,2).join('、');}).join('；')+'。'):'五行较均衡：按当下需要选方向；行业选已有经验、能长期做的。'));
+    items.push(fact('改哪里', '最大毛病是“'+c.prof.shadow+'”。做法：'+(c.E.trend==='strong'?'先听完，再决定要不要反驳。':c.E.trend==='weak'?'先做一件小事，别等状态完美。':'先定期限，到点就交卷。')+'把“'+c.fav.join('、')+'”活成习惯。'));
+    var av='';
+    if(good.length) av+='好月先抓 '+good[0].y+' '+good[0].name;
+    if(bad.length) av+=(av?'；':'')+'坏月避 '+bad[0].y+' '+bad[0].name;
+    av+='。';
+    return {id:'action',title:'未来三年与做法',verdict:av,html:factList(items)};
   }
 
   function cleanDetails(html){
@@ -321,10 +337,24 @@
     var dy=by.dayun?cleanDetails(by.dayun.html):'', an=by.annual?cleanDetails(by.annual.html):'';
     dy=dy.replace(/<span class="dr-god">[^<]*<\/span>/g,'').replace(/<p><b>这一步：<\/b>[\s\S]*?<\/p>/g,'');
     an=an.replace(/<span class="dy-god">[^<]*<\/span>/g,'').replace(/<span class="dr-god">[^<]*<\/span>/g,'');
-    var dayunSec={id:'dayun',title:'大运',verdict:'每步十年：性格、身体、行动、宜忌。',html:'<p>每步十年：看性格变化、身体、行动和思维、宜忌。当前步已展开。</p>'+dy};
-    var annualSec={id:'annual',title:'流年',verdict:'一年一断：顺年借势，平年求稳，慎年先守。',html:'<p>按十步大运分组，100年逐年：性格3条、身体1–2条、行动和思维4条、宜忌4条。当前年已展开。</p>'+an};
-    var sections=[buildBasics(c),buildCharacter(c),buildHome(c),buildCourse(c),buildWork(c),buildMarriage(c),buildChildren(c),buildHealth(c),dayunSec,annualSec,buildAction(c)];
-    sections.forEach(function(s,i){ s.no=CN_NO[i]||String(i+1); });
+    var ds=dsOf(c), nowY=new Date().getFullYear();
+    ds.forEach(function(d){
+      if(!d.startYear) return;
+      var age='<span class="dr-age">'+d.startAge+'–'+d.endAge+'岁</span>';
+      var rep='<span class="dr-age">'+d.startAge+'–'+d.endAge+'岁 <i class="dr-yrs">'+d.startYear+'–'+d.endYear+'</i></span>';
+      dy=dy.replace(age,rep); an=an.replace(age,rep);
+    });
+    var cur=null; ds.forEach(function(d){ if(d.startYear<=nowY&&nowY<=d.endYear) cur=d; });
+    var dv=cur?('当前 '+cur.startAge+'–'+cur.endAge+'岁 '+cur.ganzhi+'（'+cur.startYear+'–'+cur.endYear+'）：'+cur.level+'。'):'每步十年：性格、身体、行动、宜忌。';
+    var ym=yearMeta(c,nowY);
+    var av=nowY+' '+ym.gz+'：'+(ym.level==='吉'?'可进':ym.level==='慎'?'先守':'求稳')+'。';
+    var dayunSec={id:'dayun',title:'大运',verdict:dv,html:dy};
+    var annualSec={id:'annual',title:'流年',verdict:av,html:an};
+    var sections=[buildBasics(c),buildCharacter(c),buildHome(c),buildMarriage(c),buildChildren(c),buildHealth(c),buildCourse(c),buildWork(c),dayunSec,annualSec,buildAction(c)];
+    sections.forEach(function(s,i){
+      s.no=CN_NO[i]||String(i+1);
+      s.html=s.html.replace(/。。+/g,'。').replace(/；。/g,'。').replace(/，。/g,'。').replace(/：。/g,'：').replace(/原局/g,'命局');
+    });
     return {chart:chart,sections:sections};
   }
   BD.buildDetail=buildDetail;

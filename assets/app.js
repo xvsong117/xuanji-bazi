@@ -327,7 +327,7 @@
     updateNavState(view);
     if(view==='chart') renderChart();
     if(view==='reading') renderReading();
-    document.title = view==='reading' ? '命书断语 · 玄机子平' : view==='chart' ? '命盘 · 玄机子平' : '玄机子平 · 八字命盘';
+    document.title = view==='reading' ? '命书 · 玄机子平' : view==='chart' ? '命盘 · 玄机子平' : '玄机子平 · 八字命盘';
     try{ sessionStorage.setItem('xuanji.view',view); }catch(e){}
     if(!opts || !opts.noScroll) window.scrollTo({top:0,behavior:'smooth'});
     if(view==='reading') setTimeout(setupReadingSpy, 120);
@@ -391,7 +391,7 @@
     h.push('    <span class="dm-sub">'+ch.dayElement+' · '+E.label+'</span>');
     h.push('  </div>');
     h.push('  <div class="chart-actions">');
-    h.push('    <button type="button" class="btn btn-primary" data-act="toReading">读断语 →</button>');
+    h.push('    <button type="button" class="btn btn-primary" data-act="toReading">读命书 →</button>');
     h.push('    <button type="button" class="btn btn-outline" data-act="toInput">重新起盘</button>');
     h.push('    <button type="button" class="btn btn-outline" data-act="print">打印命盘</button>');
     h.push('  </div>');
@@ -621,7 +621,7 @@
       });
       h.push('</div></div>');
     }
-    h.push('<p class="tiny-note">大运十年一步；流年一年一换；流月按节气换；流日按天干走。点击切换时，断语会同步更新。</p>');
+    h.push('<p class="tiny-note">大运十年一步；流年一年一换；流月按节气换；流日按天干走。点击切换时，命书会同步更新。</p>');
     h.push('</section>');
     return h.join('');
   }
@@ -633,7 +633,7 @@
       '<button type="button" class="cq-btn" data-act="scroll" data-target="block-energy">五行</button>'+
       '<button type="button" class="cq-btn" data-act="scroll" data-target="block-relations">关系</button>'+
       '<button type="button" class="cq-btn" data-act="scroll" data-target="block-flow">十年</button>'+
-      '<button type="button" class="cq-btn cq-cta" data-act="toReading">读断语 →</button>'+
+      '<button type="button" class="cq-btn cq-cta" data-act="toReading">读命书 →</button>'+
     '</nav>';
   }
 
@@ -647,8 +647,14 @@
 
   // ---------- reading ----------
   var readingObserver=null;
+  var BOOK_CN=['一','二','三','四','五','六','七','八','九','十','十一','十二','十三'];
 
   function readingHeaderHTML(ch,r,data){
+    var top=chartTopHTML(ch);
+    top=top.replace('命盘 · 四柱总览','命书 · 四柱总览');
+    top=top.replace('<section class="paper chart-hero">','<section class="paper chart-hero book-hero">');
+    var acts='<div class="chart-actions book-actions"><button type="button" class="btn btn-primary" data-act="toChart">← 回命盘</button><button type="button" class="btn btn-outline" data-act="toInput">重新起盘</button><button type="button" class="btn btn-outline" data-act="print">打印命书</button></div>';
+    top=top.replace(/<div class="chart-actions">[\s\S]*?<\/div>\s*<\/section>/,acts+'</section>');
     var selLine='';
     if(data && data.dayun){
       var bits=[];
@@ -656,28 +662,67 @@
       if(data.sel) bits.push(data.sel.year+'年');
       if(data.month) bits.push(mdShort(data.month.startYmd)+'起');
       if(data.day) bits.push(mdShort(data.day.ymd));
-      selLine='<span class="rh-sel-k">当前查看</span>：'+bits.join(' · ');
+      selLine='<span class="book-lead-view">当前查看：'+esc(bits.join(' · '))+'</span>';
     }
-    var pillars='';
-    ch.pillars.forEach(function(p){
-      pillars+='<div class="rh-pillar'+(p.index===2?' is-day':'')+'"><i>'+['年','月','日','时'][p.index]+'</i><b>'+p.gan+'</b><b>'+p.zhi+'</b></div>';
-    });
     var leadHtml=(r.lead||'').split('。').filter(function(x){return x;}).map(function(x){ return '<span class="lead-line">'+esc(x)+'。</span>'; }).join('');
     var h=[];
-    h.push('<section class="paper reading-hero">');
-    h.push('<div class="reading-hero-main">');
-    h.push('<div class="rh-topline"><span class="eyebrow small">玄机子平 · 白话命书</span><span class="rh-series">批命 · 断语</span></div>');
-    h.push('<div class="rh-name-line"><h1>'+esc(ch.name||'无名氏')+'</h1><span class="sex-badge">'+(ch.isMale?'乾造':'坤造')+'</span></div>');
-    h.push('<div class="rh-pillars" aria-label="四柱">'+pillars+'</div>');
-    h.push('<div class="rh-lead-wrap"><span class="rh-lead-tag">直断</span><p class="rh-lead">'+leadHtml+'</p></div>');
-    h.push('</div>');
-    h.push('<div class="rh-bigseal" aria-hidden="true">批</div>');
-    h.push('<div class="reading-hero-side">');
-    h.push('<div class="rh-sel">'+selLine+'</div>');
-    h.push('<div class="rh-actions"><button type="button" class="btn btn-outline" data-act="toChart">← 返回命盘</button><button type="button" class="btn btn-outline" data-act="print">打印命书</button><a class="btn btn-outline" href="detail.html">详细命书 →</a></div>');
-    h.push('</div>');
+    h.push('<section class="paper book-lead" aria-label="直断">');
+    h.push('  <div class="book-lead-head"><span class="book-lead-tag">直断</span>'+selLine+'</div>');
+    h.push('  <p class="book-lead-text">'+leadHtml+'</p>');
     h.push('</section>');
-    return h.join('');
+    return top+h.join('');
+  }
+
+  function quickItemsFrom(r){
+    var by={}; (r.sections||[]).forEach(function(s){by[s.id]=s;});
+    var out=[];
+    function add(id,label,target,fallback){
+      var s=by[id]; var text=(s&&s.verdict)||fallback||'';
+      if(text) out.push({label:label,text:text,target:target});
+    }
+    add('overall','总断','overall');
+    add('work','事业·钱','work');
+    add('family','婚姻·家','marriage');
+    add('health','身体','health');
+    add('flow','运程','annual');
+    add('classics','古法','classics','旺则抑之，弱则扶之。');
+    return out;
+  }
+
+  function quickHTML(items){
+    if(!items||!items.length) return '';
+    var cards=items.map(function(x){
+      return '<a class="glance-card" href="#read-'+x.target+'" data-target="'+x.target+'"><span class="glance-k">'+esc(x.label)+'<i>→</i></span><b>'+esc(x.text)+'</b></a>';
+    }).join('');
+    return '<section class="paper book-glance" aria-label="先看六句"><div class="glance-head"><div><div class="eyebrow small">一页速读</div><h2>先看这 6 句</h2></div><p>点一条，直接跳到那章。</p></div><div class="glance-grid">'+cards+'</div></section>';
+  }
+
+  function buildUnifiedReading(r,ch){
+    var old={}; (r.sections||[]).forEach(function(s){old[s.id]=s;});
+    var full=null;
+    try{ if(window.BaziDetail&&window.BaziDetail.buildDetail) full=window.BaziDetail.buildDetail(ch); }catch(e){ if(window.console) console.error(e); }
+    if(!full||!full.sections||!full.sections.length) return {sections:r.sections,quick:quickItemsFrom(r)};
+    var by={}; full.sections.forEach(function(s){by[s.id]=s;});
+    var order=['basics','character','home','marriage','children','health','course','work','dayun','annual','action'];
+    var all=[];
+    if(old.overall) all.push(old.overall);
+    order.forEach(function(id){ if(by[id]) all.push(by[id]); });
+    full.sections.forEach(function(s){ if(order.indexOf(s.id)<0) all.push(s); });
+    if(old.classics) all.push(old.classics);
+    all.forEach(function(s,i){ s.no=BOOK_CN[i]||String(i+1); });
+    return {sections:all,quick:quickItemsFrom(r)};
+  }
+
+  function readingNavHTML(sections){
+    var by={}; sections.forEach(function(s){by[s.id]=s;});
+    var groups=[['自己',['overall','basics','character']],['家里',['home','marriage','children','health']],['前程',['course','work','dayun','annual']],['落点',['action','classics']]];
+    var h='<div class="rn-title">命书目录</div>';
+    groups.forEach(function(g){
+      var links=[];
+      g[1].forEach(function(id){ var s=by[id]; if(s) links.push('<a class="rn-link" href="#read-'+s.id+'" data-target="'+s.id+'"><span class="rn-no">'+s.no+'</span><span>'+esc(s.title)+'</span></a>'); });
+      if(links.length) h+='<div class="rn-group-title">'+g[0]+'</div>'+links.join('');
+    });
+    return h;
   }
 
   function renderReading(){
@@ -688,20 +733,20 @@
     catch(err){
       $('readingHeader').innerHTML='';
       $('readingNav').innerHTML='';
-      $('readingBody').innerHTML='<div class="paper block"><p>断语生成出错：'+esc(err.message||'')+'</p></div>';
+      $('readingBody').innerHTML='<div class="paper block"><p>命书生成出错：'+esc(err.message||'')+'</p></div>';
       if(window.console) console.error(err);
       return;
     }
-    $('readingHeader').innerHTML=readingHeaderHTML(ch,r,data);
-    var nav='<div class="rn-title">断语目录</div>';
-    nav+=r.sections.map(function(s){ return '<a class="rn-link" href="#read-'+s.id+'" data-target="'+s.id+'"><span class="rn-no">'+s.no+'</span><span>'+esc(s.title)+'</span></a>'; }).join('');
-    $('readingNav').innerHTML=nav;
+    var merged=buildUnifiedReading(r,ch);
+    r.sections=merged.sections;
+    $('readingHeader').innerHTML=readingHeaderHTML(ch,r,data)+quickHTML(merged.quick);
+    $('readingNav').innerHTML=readingNavHTML(r.sections);
     var book='<article class="reading-book">';
     r.sections.forEach(function(s){
       var v=s.verdict? '<div class="sec-verdict"><span class="vmark">断</span><p>'+esc(s.verdict)+'</p></div>' : '';
       book+='<section class="reading-sec" id="read-'+s.id+'"><div class="sec-head"><span class="sec-no">'+s.no+'</span><h2>'+esc(s.title)+'</h2></div><div class="sec-body">'+v+s.html+'</div></section>';
     });
-    book+='<div class="book-end"><span></span><b>玄机子平</b><span></span></div></article>';
+    book+='<div class="book-end"><span></span><b>玄机子平 · 命书</b><span></span></div></article>';
     $('readingBody').innerHTML=book;
     setupReadingSpy();
   }
@@ -711,6 +756,10 @@
     if(!links.length) return;
     for(var i=0;i<links.length;i++){
       (function(a){ a.onclick=function(e){ e.preventDefault(); var id=a.getAttribute('data-target'); var t=document.getElementById('read-'+id); if(t){ t.scrollIntoView({behavior:'smooth',block:'start'}); history.replaceState(null,'','#read-'+id); } }; })(links[i]);
+    }
+    var gl=document.querySelectorAll('.book-glance .glance-card');
+    for(var q=0;q<gl.length;q++){
+      (function(a){ a.onclick=function(e){ e.preventDefault(); var id=a.getAttribute('data-target'); var t=document.getElementById('read-'+id); if(t){ t.scrollIntoView({behavior:'smooth',block:'start'}); history.replaceState(null,'','#read-'+id); } }; })(gl[q]);
     }
     if(readingObserver){ readingObserver.disconnect(); readingObserver=null; }
     if(typeof IntersectionObserver==='undefined') return;

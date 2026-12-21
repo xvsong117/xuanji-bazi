@@ -1010,3 +1010,46 @@ a.num-back{text-decoration:none}
   .num-house-field select{width:100%}
   .num-chart-hero .dm-sub{font-size:10px}
 }
+
+
+/* ============ v14: 命书合并 · 一页速读 + 13章 ============ */
+.reading-book h4{font-family:var(--font-serif);font-size:15.5px;letter-spacing:.05em;line-height:1.5;margin:17px 0 7px;color:var(--ink)}
+.reading-book .sec-body .detail-facts + h4{margin-top:20px}
+.book-hero{margin-bottom:12px}
+.book-lead{padding:18px 26px 19px;margin-bottom:12px}
+.book-lead-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.book-lead-tag{display:inline-flex;align-items:center;font-family:var(--font-sans);font-size:10px;letter-spacing:.16em;color:#fff3e2;background:var(--red);padding:3px 9px;border-radius:2px}
+.book-lead-view{font-family:var(--font-sans);font-size:10px;color:var(--ink-3);line-height:1.7}
+.book-lead-text{margin:10px 0 0;font-family:var(--font-serif);font-size:20px;line-height:1.8;letter-spacing:.015em;color:#221a13;font-weight:600}
+.book-lead-text .lead-line{display:block}
+.book-glance{padding:20px 24px 18px;margin-bottom:16px}
+.glance-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:12px}
+.glance-head h2{font-family:var(--font-serif);font-size:23px;letter-spacing:.1em;margin:3px 0 0}
+.glance-head p{font-family:var(--font-sans);font-size:10.5px;color:var(--ink-3);margin:0}
+.glance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.glance-card{display:flex;flex-direction:column;gap:5px;text-decoration:none;border:1px solid #e0d1b8;background:#fcf8f0;padding:10px 12px 11px;border-radius:2px;transition:border-color .15s,background .15s,transform .15s}
+.glance-card:hover{border-color:var(--gold);background:#faf2e2;transform:translateY(-1px)}
+.glance-k{display:flex;align-items:center;justify-content:space-between;font-family:var(--font-sans);font-size:9.5px;letter-spacing:.13em;color:#8c3b2d}
+.glance-k i{font-style:normal;font-size:11px;color:#b69b73}
+.glance-card b{font-family:var(--font-serif);font-size:15.3px;line-height:1.65;font-weight:600;color:#2b231b}
+.rn-group-title{font-family:var(--font-sans);font-size:9px;letter-spacing:.15em;color:#a59178;padding:10px 8px 2px;border-top:1px solid #eadfcd;margin-top:8px}
+.rn-group-title:first-of-type{border-top:0;margin-top:0;padding-top:3px}
+.reading-nav .rn-no{width:auto;min-width:17px;flex:none;white-space:nowrap}
+.trait-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:2px 0 8px}
+.trait-col h4{margin-top:6px}
+.trait-col .detail-ol{margin-bottom:4px}
+.parent-trait-pair .trait-col h4:first-child{margin-top:2px}
+.detail-run .dr-yrs{font-style:normal;font-family:var(--font-sans);font-size:9.5px;letter-spacing:0;color:#9a866b;margin-left:3px;display:inline-block}
+@media (max-width:760px){
+  .book-lead{padding:15px 16px 16px}
+  .book-lead-text{font-size:17px;line-height:1.78}
+  .book-glance{padding:16px 14px 14px}
+  .glance-head h2{font-size:20px}
+  .glance-head p{display:none}
+  .glance-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .glance-card{padding:8px 9px 9px}
+  .glance-card b{font-size:13.5px;line-height:1.6}
+  .trait-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .reading-book h4{font-size:14.5px}
+  .rn-group-title{padding:7px 8px 1px;flex-basis:100%}
+}
