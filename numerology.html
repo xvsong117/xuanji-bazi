@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="玄机子平 · 生命密码：阳历生日数字相加的主性格、天赋数、内心码、外心码、西式算法与九宫法占断">
-  <title>生命密码 · 玄机子平</title>
-  <link rel="stylesheet" href="assets/styles.css?v=12">
+  <meta name="description" content="玄机子平 · 数字占断：主性格、性格、家里与早年、学业事业财运、婚姻、子女、身体、四邻、阳宅风水与方位颜色">
+  <title>数字占断 · 玄机子平</title>
+  <link rel="stylesheet" href="assets/styles.css?v=13">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%239c3b2e'/%3E%3Ctext x='32' y='44' font-size='38' text-anchor='middle' fill='%23ffeeda' font-family='serif'%3E数%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -24,68 +24,70 @@
         <a class="step-btn is-active" href="numerology.html" aria-current="page"><span class="step-no">肆</span><span class="step-name">数字</span></a>
       </nav>
       <div class="header-side">
-        <span class="today-pill">生命密码</span>
+        <span class="today-pill">数字占断</span>
         <a class="header-restart num-back" href="index.html">← 回八字</a>
       </div>
     </div>
   </header>
 
   <main class="site-main num-main">
-    <section class="paper reading-hero num-reading-hero">
-      <div class="reading-hero-main">
-        <div class="rh-topline"><span class="eyebrow small">玄机子平 · 数字占断</span><span class="rh-series">生命密码 · 占断</span></div>
-        <div class="rh-name-line"><h1>生命密码</h1><span class="sex-badge">占断</span></div>
-        <div class="rh-lead-wrap"><span class="rh-lead-tag">小引</span><p class="rh-lead"><span class="lead-line">把生日拆成数字，一路加到个位。</span><span class="lead-line">不算八字，只看这一组数字的性子；农历先换成阳历。</span></p></div>
-      </div>
-      <div class="rh-bigseal" aria-hidden="true">数</div>
-      <div class="reading-hero-side">
-        <div class="rh-sel">主性格 · 天赋数 · 内心码 · 外心码<br>西式算法 · 九宫法 · 卓越数</div>
-        <div class="rh-actions"><a class="btn btn-outline" href="index.html">← 回八字</a><a class="btn btn-outline" href="detail.html">完整命书详批 →</a><button type="button" class="btn btn-outline" onclick="window.print()">打印数字页</button></div>
-      </div>
-    </section>
+    <div id="numHero"></div>
 
-    <p id="autoNote" class="num-auto" role="status" hidden></p>
+    <section class="paper block num-input-panel" id="numInput">
+      <div class="block-head">
+        <div><div class="eyebrow small">数字占断</div><h2>换一个生日</h2></div>
+        <div class="block-hint">公历 / 农历 · 出生时间</div>
+      </div>
+      <form class="num-form num-life-form" id="lifeForm" novalidate>
+        <div class="num-calrow" role="radiogroup" aria-label="历法">
+          <label class="num-rad"><input type="radio" name="calMode" value="solar" checked><span>公历</span></label>
+          <label class="num-rad"><input type="radio" name="calMode" value="lunar"><span>农历</span></label>
+          <label class="num-leap" id="leapWrap" hidden><input type="checkbox" id="lifeLeap"><span>闰月</span></label>
+        </div>
+        <label class="field num-field"><span class="field-label" id="lifeDateLabel">公历生日</span><input type="date" id="lifeDate" value="1996-05-16" min="1900-01-01" max="2100-12-31" required></label>
+        <label class="field num-field num-time-field"><span class="field-label">出生时间</span><input type="time" id="lifeTime" value="14:30" required></label>
+        <button type="submit" class="btn btn-primary num-btn">重新算</button>
+        <p class="num-hint" id="calHint">填公历生日与出生时间；农历请切到「农历」，本页会先换成阳历。</p>
+      </form>
+      <p id="autoNote" class="num-auto" role="status" hidden></p>
+    </section>
 
     <div class="reading-layout num-layout">
       <aside class="reading-nav paper num-reading-nav" aria-label="数字目录">
         <div class="rn-title">数字目录</div>
-        <a class="rn-link is-active" href="#num-life" data-target="num-life"><span class="rn-no">一</span><span>主性格</span></a>
-        <a class="rn-link" href="#num-algo" data-target="num-algo"><span class="rn-no">二</span><span>其他算法</span></a>
+        <a class="rn-link is-active" href="#num-result" data-target="num-result"><span class="rn-no">一</span><span>数字结果</span></a>
+        <a class="rn-link" href="#num-self" data-target="num-self"><span class="rn-no">二</span><span>性格</span></a>
+        <a class="rn-link" href="#num-family" data-target="num-family"><span class="rn-no">三</span><span>家里与早年</span></a>
+        <a class="rn-link" href="#num-work" data-target="num-work"><span class="rn-no">四</span><span>学业·事业·财运</span></a>
+        <a class="rn-link" href="#num-marriage" data-target="num-marriage"><span class="rn-no">五</span><span>婚姻</span></a>
+        <a class="rn-link" href="#num-children" data-target="num-children"><span class="rn-no">六</span><span>子女</span></a>
+        <a class="rn-link" href="#num-health" data-target="num-health"><span class="rn-no">七</span><span>身体</span></a>
+        <a class="rn-link" href="#num-neighbor" data-target="num-neighbor"><span class="rn-no">八</span><span>四邻与人缘</span></a>
+        <a class="rn-link" href="#num-house" data-target="num-house"><span class="rn-no">九</span><span>阳宅风水</span></a>
+        <a class="rn-link" href="#num-color" data-target="num-color"><span class="rn-no">十</span><span>方位与颜色</span></a>
       </aside>
       <div class="reading-body">
         <article class="reading-book">
-          <section class="reading-sec" id="num-life">
-            <div class="sec-head"><span class="sec-no">一</span><h2>主性格</h2></div>
-            <div class="sec-body">
-              <div class="sec-verdict"><span class="vmark">断</span><p id="lifeVerdict">填生日，先算主性格。</p></div>
-              <p>把阳历生日的年、月、日写成数字串，逐位相加，直到落在 1–9。农历生日先换成阳历，再按同一套数字相加。中途出现 11、22、33，可以保留为卓越数，不再往下加。</p>
-              <form class="num-form num-life-form" id="lifeForm" novalidate>
-                <div class="num-calrow" role="radiogroup" aria-label="历法">
-                  <label class="num-rad"><input type="radio" name="calMode" value="solar" checked><span>公历</span></label>
-                  <label class="num-rad"><input type="radio" name="calMode" value="lunar"><span>农历</span></label>
-                  <label class="num-leap" id="leapWrap" hidden><input type="checkbox" id="lifeLeap"><span>闰月</span></label>
-                </div>
-                <label class="field num-field"><span class="field-label" id="lifeDateLabel">阳历生日</span><input type="date" id="lifeDate" value="1996-05-16" min="1900-01-01" max="2100-12-31" required></label>
-                <button type="submit" class="btn btn-primary num-btn">排主性格</button>
-                <p class="num-hint" id="calHint">填公历生日；只记得农历时切到「农历」，本页会自动换成阳历再算。</p>
-              </form>
-              <div id="lifeOut" class="num-out" aria-live="polite"></div>
-              <details class="num-fold"><summary>1–9 主性格速查</summary><div id="lifeRef" class="life-ref"></div></details>
-              <p class="num-footnote">中途出现 11、22、33，可保留为卓越数、不再往下加；本页的「主性格」按最常用的 1–9 归位，并在上方单独标出卓越数。11、22、33 的保留法只是另一条阅读口径，不另作硬断。</p>
+          <section class="reading-sec" id="num-result"><div class="sec-head"><span class="sec-no">一</span><h2>数字结果</h2></div><div class="sec-body" id="resultBody"></div></section>
+          <section class="reading-sec" id="num-self"><div class="sec-head"><span class="sec-no">二</span><h2>性格</h2></div><div class="sec-body" id="selfBody"></div></section>
+          <section class="reading-sec" id="num-family"><div class="sec-head"><span class="sec-no">三</span><h2>家里与早年</h2></div><div class="sec-body" id="familyBody"></div></section>
+          <section class="reading-sec" id="num-work"><div class="sec-head"><span class="sec-no">四</span><h2>学业·事业·财运</h2></div><div class="sec-body" id="workBody"></div></section>
+          <section class="reading-sec" id="num-marriage"><div class="sec-head"><span class="sec-no">五</span><h2>婚姻</h2></div><div class="sec-body" id="marriageBody"></div></section>
+          <section class="reading-sec" id="num-children"><div class="sec-head"><span class="sec-no">六</span><h2>子女</h2></div><div class="sec-body" id="childrenBody"></div></section>
+          <section class="reading-sec" id="num-health"><div class="sec-head"><span class="sec-no">七</span><h2>身体</h2></div><div class="sec-body" id="healthBody"></div></section>
+          <section class="reading-sec" id="num-neighbor"><div class="sec-head"><span class="sec-no">八</span><h2>四邻与人缘</h2></div><div class="sec-body" id="neighborBody"></div></section>
+          <section class="reading-sec" id="num-house"><div class="sec-head"><span class="sec-no">九</span><h2>阳宅风水</h2></div><div class="sec-body" id="houseBody">
+            <p class="num-house-intro">看宅先给门向和主位；有缺角、灶位再补上。</p>
+            <div class="num-house-form">
+              <label class="num-house-field"><span>门向</span><select id="doorPos"><option value="">未选</option><option value="1">坎 · 正北</option><option value="3">艮 · 东北</option><option value="4">震 · 正东</option><option value="5">巽 · 东南</option><option value="7">离 · 正南</option><option value="8">坤 · 西南</option><option value="10">兑 · 正西</option><option value="11">乾 · 西北</option></select></label>
+              <label class="num-house-field"><span>主位</span><select id="mainPos"><option value="">未选</option><option value="1">坎 · 正北</option><option value="3">艮 · 东北</option><option value="4">震 · 正东</option><option value="5">巽 · 东南</option><option value="7">离 · 正南</option><option value="8">坤 · 西南</option><option value="10">兑 · 正西</option><option value="11">乾 · 西北</option></select></label>
+              <label class="num-house-field"><span>灶位（可选）</span><select id="stovePos"><option value="">未选</option><option value="1">坎 · 正北</option><option value="3">艮 · 东北</option><option value="4">震 · 正东</option><option value="5">巽 · 东南</option><option value="7">离 · 正南</option><option value="8">坤 · 西南</option><option value="10">兑 · 正西</option><option value="11">乾 · 西北</option></select></label>
+              <label class="num-house-field"><span>缺角（可选）</span><select id="missCorner"><option value="">无 / 未选</option><option value="乾">乾 · 西北</option><option value="坎">坎 · 正北</option><option value="艮">艮 · 东北</option><option value="震">震 · 正东</option><option value="巽">巽 · 东南</option><option value="离">离 · 正南</option><option value="坤">坤 · 西南</option><option value="兑">兑 · 正西</option></select></label>
             </div>
-          </section>
-
-          <section class="reading-sec" id="num-algo">
-            <div class="sec-head"><span class="sec-no">二</span><h2>其他算法</h2></div>
-            <div class="sec-body">
-              <div class="sec-verdict"><span class="vmark">参</span><p id="algoVerdict">同一组生日数字，换几种常见算法交叉看。</p></div>
-              <p>同一组数字，可以换几种常见算法互相校看：天赋数、内心码、外心码、西式算法、三角形九宫法与卓越数。取法不同不等于谁算错；看不懂名称也没关系，看数字和下面的话就行。</p>
-              <div id="algoOut" class="num-out" aria-live="polite"></div>
-              <p class="num-footnote">天赋数是第一次相加的两位数，拆成两条天赋通道；内心码看出生日，外心码看出生月；西式算法按「月、日、年各自归到个位再相加」；九宫法按「日、月、年（前后两段）」四个底数两两上推。西式与九宫法通常会回到同一个主性格。</p>
-            </div>
-          </section>
-
-          <div class="book-end"><span></span><b>玄机子平 · 生命密码</b><span></span></div>
+            <div id="houseOut" class="num-out" aria-live="polite"></div>
+          </div></section>
+          <section class="reading-sec" id="num-color"><div class="sec-head"><span class="sec-no">十</span><h2>方位与颜色</h2></div><div class="sec-body" id="colorBody"></div></section>
+          <div class="book-end"><span></span><b>玄机子平 · 数字占断</b><span></span></div>
         </article>
       </div>
     </div>
@@ -93,13 +95,14 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <div class="footer-brand"><span class="seal small">玄</span><span>玄机子平 · 生命密码</span></div>
-      <p>主性格 · 天赋数 · 内心码 · 外心码 · 西式算法 · 九宫法 · 仅供传统文化研究与娱乐参考</p>
-      <p class="footer-small">数字占断不是八字 · 不构成现实决策建议</p>
+      <div class="footer-brand"><span class="seal small">玄</span><span>玄机子平</span></div>
+      <p>依传统子平命理文献与六十种命理典籍整理 · 仅供传统文化研究与娱乐参考 · 不构成医疗、法律、投资或婚恋决策建议</p>
+      <p class="footer-small">公历/农历转换 · 节气排四柱 · 真太阳时 · 大运流年流月流日</p>
     </div>
   </footer>
 
   <script src="assets/lunar.js"></script>
-  <script src="assets/numerology.js?v=12"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/numerology.js?v=13"></script>
 </body>
 </html>
