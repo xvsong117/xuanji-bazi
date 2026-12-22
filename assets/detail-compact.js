@@ -154,7 +154,7 @@
     items.push(fact('寒暖', D.climate[P[1].zhi]+' 原局火 '+fmtPct(pct['火'])+'、水 '+fmtPct(pct['水'])+'。'+(hasFire?'有火，'+(pct['火']<15?'但火力偏轻，要等运来补。':'有力度。'):'不见火，寒暖不够，只能靠运补。')));
     items.push(fact('性格主调', '最重：'+godsPlain+'。'+(top[0]?'主调 '+D.tenGods[top[0]].trait+'。':'')+(top[1]?'其次 '+D.tenGods[top[1]].short+'。':'')));
     items.push(fact('冲合刑害', rels+'。冲=动，合=牵绊，害=内耗，刑=较劲；'+(rels==='没有明显的刑冲合害'?'格局较静。':'这些关系会把吉凶放大。')));
-    var v=c.pattern.name+(E.trend==='strong'?'，身旺':'，'+(E.trend==='weak'?'身弱':'中和'))+'；'+(c.fav.length?('有利 '+c.fav.join('、')+'，不利 '+c.unfav.join('、')+'。'):'原局喜忌不分明，走运看平衡。');
+    var v=(E.trend==='strong'?'底子很足':E.trend==='weak'?'底子偏弱':'底子比较匀')+'；'+(c.fav.length?('帮你的是 '+c.fav.join('、')+'；拖你的是 '+c.unfav.join('、')+'。'):'没有特别偏的帮手，顺着走更稳。');
     return {id:'basics',title:'底子',verdict:v,html:factList(items)+hourBlockHTML(c)};
   }
   function buildCharacter(c){

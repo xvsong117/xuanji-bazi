@@ -146,7 +146,16 @@
     var topGods=A.topGods||[];
     var ck=careerKey(A.pattern.name) || '';
     var career=CAREER[ck] || {lead:'稳扎稳打，靠专业吃饭。',verdict:'稳字当头。',body:'别押宝。选一门能长期积累的行当做，做得久比做得快重要。'};
-    var lead=dg+de+'命，'+seasonWord+'出生，'+STR_PLAIN[E.label]+'。'+career.lead;
+    var nowY=new Date().getFullYear(), cur=null;
+    var dyns=(chart.yun&&chart.yun.dayuns)||[];
+    for(var dyi=0;dyi<dyns.length;dyi++){ if(dyns[dyi].startYear<=nowY&&nowY<=dyns[dyi].endYear){ cur=dyns[dyi]; break; } }
+    var topClause=(topGods[0]&&BLUNT[topGods[0]])?BLUNT[topGods[0]].split('；')[0]:'';
+    var lead=dg+de+'命，'+seasonWord+'出生，'+STR_PLAIN[E.label]+'。';
+    lead+=(topClause?topClause+'；':'')+career.lead;
+    var tail=topEl+'最多、'+lowEl+'最少；'+(fav.length?fav.join('、')+'帮你':'没有特别偏的帮手');
+    if(cur) tail+='；现在'+cur.startAge+'–'+cur.endAge+'岁：'+(cur.level==='吉'?'顺，可进。':cur.level==='慎'?'紧，先守。':'平，稳住。');
+    else tail+='。';
+    lead+=tail;
     var sections=[];
     var ageNow=(chart.birthYear? (new Date().getFullYear()-chart.birthYear+1) : 99);
     var young=ageNow<18;
