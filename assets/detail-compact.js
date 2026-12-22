@@ -78,19 +78,36 @@
     var rels=(c.chart.relations||[]).filter(function(r){return r.i===3||r.j===3;});
     return {hp:hp,hg:hg,hz:hz,hname:hz+'时',range:HOUR_RANGE[hz]||'',tg:tg,hEl:hEl,gEl:gEl,hidden:hidden,mainGod:hp.mainGod||'',rels:rels,isFav:c.fav.indexOf(hEl)>=0,isUnfav:c.unfav.indexOf(hEl)>=0};
   }
+  var HOUR_JOB={比肩:'团队项目、同辈合作、需要主见的岗位',劫财:'销售、合伙、投资、朋友介绍的项目',食神:'手艺、餐饮、设计、内容',伤官:'技术、创意、传播、教学、自由职业',正财:'工资、财务、实业、理财',偏财:'销售、生意、副业、投资',正官:'公职、管理、体制、合规',七杀:'管理、项目负责、执法、创业',正印:'教育、研究、文书、考证',偏印:'研究、技术、冷门专业、策划'};
+  var REL_ACT={
+    '父母':{冲:'会和父母顶撞、分开住；多半会因婚事、钱或住处起争执',刑:'会和父母为钱、婚事、带孩子较劲',害:'和父母容易暗中消耗；他们插手你的婚事、钱，你会憋着不说',合:'父母牵得紧，大事小事都想过问',伏吟:'父母那边的旧事、老毛病会反复',天干相冲:'和父母说话容易顶'},
+    '同辈和工作':{冲:'工作环境、同事关系容易动；会换岗或换团队',刑:'和同事、同行容易较劲；分工和合同要写细',害:'同事、同辈容易暗中消耗你',合:'同辈、搭档牵得紧；有人帮，也容易被拉去帮忙',伏吟:'旧同事、旧项目容易回头',天干相冲:'和同辈、同事说话容易顶'},
+    '伴侣':{冲:'两口子容易聚少离多；会为买房、孩子上学、双方父母的钱争执',刑:'会为钱、家务、双方父母的事翻旧账',害:'会和对方家人、亲戚暗中较劲；有话当天说开',合:'感情黏、牵挂多；也容易互相管，留点空间',伏吟:'旧事或老问题容易重来',天干相冲:'两个人说话容易顶；先听完再答'},
+    '晚辈':{冲:'子女、晚辈容易往外走，或跟你对着干',刑:'子女、晚辈容易跟你较劲',害:'为子女、晚辈的事暗中操心',合:'子女、晚辈黏你，牵得紧',伏吟:'子女、晚辈的旧事会重来',天干相冲:'和晚辈说话容易顶'}
+  };
+  function relCat(t){ if(t==='冲') return '冲'; if(t==='刑'||t==='自刑') return '刑'; if(t==='害') return '害'; if(t==='伏吟') return '伏吟'; if(t==='天干相冲') return '天干相冲'; if(t&&t.indexOf('合')>=0) return '合'; return ''; }
   function hourRelParts(h){
     var role={0:'父母',1:'同辈和工作',2:'伴侣',3:'晚辈'};
-    var terms={冲:'聚少离多、容易分开',刑:'爱较劲','自刑':'爱较劲',害:'容易暗中消耗',伏吟:'旧事容易重来','天干相冲':'说话容易顶'};
     var arr=[];
     h.rels.forEach(function(r){
-      var o=r.i===3?r.j:r.i, t=r.type;
-      var phrase=terms[t]||(t.indexOf('合')>=0?'牵得紧':'有牵动');
+      var o=r.i===3?r.j:r.i, cat=relCat(r.type);
+      var txt=((REL_ACT[role[o]]||{})[cat])||'有些牵动';
       var ex=null;
       for(var k=0;k<arr.length;k++) if(arr[k].o===o) ex=arr[k];
       if(!ex){ ex={o:o,list:[]}; arr.push(ex); }
-      if(ex.list.indexOf(phrase)<0) ex.list.push(phrase);
+      if(ex.list.indexOf(txt)<0) ex.list.push(txt);
     });
-    return arr.map(function(x){return {role:role[x.o],text:x.list.join('、')};});
+    return arr.map(function(x){return {role:role[x.o],text:x.list.join('；')};});
+  }
+  function hourPartnerText(h){ var p=hourRelParts(h).filter(function(x){return x.role==='伴侣';})[0]; return p?p.text:''; }
+  function hourSummary(c){
+    var h=hourProfile(c), tg=h.tg||{}, p=hourPartnerText(h), tcm=D.elements[h.hEl]?D.elements[h.hEl].tcm.split('、').slice(0,2).join('、'):'';
+    var bits=[];
+    if(tg.trait) bits.push(tg.trait);
+    if(HOUR_JOB[h.hg]) bits.push('适合'+HOUR_JOB[h.hg].split('、').slice(0,3).join('、'));
+    if(p) bits.push('和伴侣：'+p.split('；')[0]);
+    if(tcm) bits.push(tcm+'要留意');
+    return h.hname+' · '+h.hp.gz+'：'+bits.join('；')+'。';
   }
   function hourBlockHTML(c){
     var h=hourProfile(c), tg=h.tg||{};
@@ -102,6 +119,7 @@
     var parts=hourRelParts(h);
     if(parts.length) parts.forEach(function(p){ items.push(fact('和'+p.role+'的关系', p.text+'。')); });
     else items.push(fact('和身边人的关系', '没有明显的拉扯，落点比较安静。'));
+    if(HOUR_JOB[h.hg]) items.push(fact('这个时辰的事业方向', HOUR_JOB[h.hg]+'。'));
     var eTxt=h.hz+'属'+h.hEl+'。'+(h.isFav?h.hEl+'是你的助力，晚年更有底气。':h.isUnfav?h.hEl+'是你的短处，晚年的事早做安排。':'不偏有利，也不偏不利。');
     items.push(fact('这个时辰属什么', eTxt));
     items.push(fact('看子女与晚年', '子女、晚辈和晚年的收尾，先看这个时辰。'));
@@ -164,7 +182,7 @@
     var h=factList(boxes);
     h+='<div class="trait-pair"><div class="trait-col"><h4>优点 · '+good.length+' 条</h4><ol class="detail-ol detail-traits detail-good">'+good.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol></div>';
     h+='<div class="trait-col"><h4>缺点 · '+bad.length+' 条</h4><ol class="detail-ol detail-traits detail-bad">'+bad.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol></div></div>';
-    var v=(c.prof.short||'')+'；短板：'+(c.prof.shadow||'')+'。';
+    var v=(c.prof.short||'')+'；短板：'+(c.prof.shadow||'')+'。'+hh.hname+'：'+(hh.tg.trait||'')+'。';
     return {id:'character',title:'性子',verdict:v,html:h};
   }
   function buildHome(c){
@@ -185,12 +203,14 @@
     var etext='年柱 '+c.P[0].gz+'、月柱 '+c.P[1].gz+'。'+(early?('少年 '+early.startAge+'–'+early.endAge+'岁 '+early.ganzhi+'（'+early.startYear+'–'+early.endYear+'）：'+early.level+'。'):'')+'家里有规矩，也给你留了自己的主意。';
     var rels=(c.chart.relations||[]).filter(function(r){return r.i===2||r.j===2;});
     var hasHai=rels.some(function(r){return r.type==='害';});
+    var hh=hourProfile(c), hp=(hourRelParts(hh).filter(function(x){return x.role==='父母';})[0]||{}).text||'';
     h+=factList([
       fact('早年与成长', etext),
       fact('六亲助力', '亲缘不淡；'+(c.fav.indexOf(roleElem(c,'印'))>=0?'长辈、老师、资源能帮上，但主要还靠自己。':'长辈能帮的有限，主要靠自己。')),
-      fact('家庭矛盾', '焦点：父母插手、钱怎么花、孩子怎么带。做法：夫妻先定口径，再跟两边父母说；钱和住处早讲清。'+(hasHai?'月日相害，越亲越容易较真。':''))
+      fact('家庭矛盾', '焦点：父母插手、钱怎么花、孩子怎么带。做法：夫妻先定口径，再跟两边父母说；钱和住处早讲清。'+(hasHai?'月日相害，越亲越容易较真。':'')),
+      fact('生时对父母', hp?hp+'。':'生时和父母这头没有明显拉扯。')
     ]);
-    var v='父母能帮，但帮不到底；越亲，越要把钱和边界讲清楚。';
+    var v='父母能帮，但帮不到底；越亲，越要把钱和边界讲清楚。'+(hp?' '+hp+'。':'');
     return {id:'home',title:'家里与早年',verdict:v,html:h};
   }
 
@@ -221,7 +241,8 @@
     items.push(fact('运势周期', ds.map(function(d){return d.startAge+'–'+d.endAge+' '+d.level;}).join('；')+'。吉年敢走，平年守住，慎年先别折腾。'));
     var ji=ds.filter(function(d){return d.level==='吉';}).map(function(d){return d.startAge+'–'+d.endAge+'岁';});
     var shen=ds.filter(function(d){return d.level==='慎';}).map(function(d){return d.startAge+'–'+d.endAge+'岁';});
-    var v=(ji.length?'吉运 '+ji.join('、')+'。':'')+(shen.length?'慎运 '+shen.join('、')+'。':'')+(ji.length?'顺着走，别错过。':'稳字当头。');
+    var ctail=ji.length?'顺着走，别错过。':(shen.length?'慎运要收，平运里找机会。':'十步大运全是平运，没有大起大落；看准年份再动。');
+    var v=(ji.length?'吉运 '+ji.join('、')+'。':'')+(shen.length?'慎运 '+shen.join('、')+'。':'')+ctail;
     return {id:'course',title:'一生大势',verdict:v,html:factList(items)};
   }
   function buildWork(c){
@@ -239,7 +260,7 @@
     var badlaw=yearsWhere(c,function(m){return m.level==='慎'&&(m.god==='伤官'||m.god==='七杀');},y0,y1,3);
     var items=[];
     items.push(fact('适合的行业', fav.length?('有利 '+fav.join('、')+'；行业：'+(inds.slice(0,8).join('、')||'靠平台的专业工作')+'。'):'原局喜忌不分明，行业不设限；选你已经做过、能稳定积累的方向。'));
-    items.push(fact('这个时辰的事业方向', (hh.tg.trait||'')+'。适合 '+(hh.tg.domain||'和主行业一致')+'。'));
+    items.push(fact('这个时辰的事业方向', (hh.tg.trait||'')+'。适合 '+(HOUR_JOB[hh.hg]||hh.tg.domain||'和主行业一致')+'。'));
     items.push(fact('读书与学历', ((c.topGods.indexOf('正印')>=0||c.topGods.indexOf('偏印')>=0)?'适合读书、考证；靠资格和老师带。':'不爱死记硬背；靠兴趣、动手和作品。')+(c.topGods.indexOf('食神')>=0||c.topGods.indexOf('伤官')>=0?'脑子快、表达强，偏科也能靠一门本事出头。':'')));
     items.push(fact('工资 / 外快', '稳工资 '+zheng+' 处、外快机会 '+pian+' 处。'+(zheng>0?'正业和工资是你的底。':'稳定工资不一定是最强路。')+(pian>0?'外快、项目会来，见好就收。':'外快不显：别把投机当主业。')));
     items.push(fact('创业与合伙', (c.fav.indexOf(roleElem(c,'财'))>=0&&(c.topGods.indexOf('食神')>=0||c.topGods.indexOf('伤官')>=0)?'成功率中等偏上：有财路，靠作品和团队。':biPct>=30?'成功率中等：有冲劲，成败在合伙和现金流。':'成功率中等偏下：先跟平台学门道，别自己硬扛。')+(biPct>=30?'合伙可以，账先写死。':'先别重仓合伙。')));
@@ -250,7 +271,8 @@
     items.push(fact('防小人', listym(risk,'平常低调，少惹是非。')+'。防'+((c.topGods.indexOf('劫财')>=0||c.topGods.indexOf('比肩')>=0)?'同辈、合伙人、熟人借钱借名':'职场里话多的人')+'；留合同、留记录。'));
     items.push(fact('考试年', listym(exam,'按部就班，别临时抱佛脚。')+'。'));
     items.push(fact('官非 / 合同', (c.topGods.indexOf('伤官')>=0||c.topGods.indexOf('七杀')>=0?'中低：合同、口舌要留证据。':'低：别替人担保。')+'防：'+(badlaw.length?listym(badlaw):'没有集中年份')+'。守法、留痕、别签空白。'));
-    return {id:'work',title:'学业·事业·财富',verdict:'靠硬本事吃饭；要合伙，账先写死。',html:factList(items)};
+    var wv='靠硬本事吃饭；'+(HOUR_JOB[hh.hg]?('适合'+HOUR_JOB[hh.hg].split('、').slice(0,3).join('、')+'。'):'')+'要合伙，账先写死。';
+    return {id:'work',title:'学业·事业·财富',verdict:wv,html:factList(items)};
   }
 
   function buildMarriage(c){
@@ -326,7 +348,8 @@
     var rotten=[]; for(var y5=y0;y5<=y1;y5++){ var mm5=yearMeta(c,y5); if((mm5.god==='劫财'||mm5.god==='伤官'||mm5.god==='七杀'||mm5.god==='偏印')&&(mm5.level==='慎'||mm5.rel.indexOf('日冲')>=0)) rotten.push(mm5.y+' '+mm5.gz); }
     items.push(fact('烂桃花', rotten.length?('有。防 '+rotten.slice(0,4).join('、')+'：这些年份容易遇到拉扯、暧昧、旧情回头。'):('以正缘型为主；'+(peachYears.length?'标准桃花年：'+peachYears.join('、'):'近二十年桃花不旺。'))));
     items.push(fact('分手 / 复合', '离婚可能性：'+(hasChong?'中等偏高':'中低')+'；复婚可能性：'+(hasHe?'中等——有合，能谈。':'偏低——先看双方肯不肯改。')+'真到分手，先谈钱、住处、孩子。'));
-    var mv=topYears.length?('慢热，先定边界；重点看 '+topYears.slice(0,2).join('、')+' 年。'):'慢热，先定边界；近二十年桃花信号不强。';
+    var ptxt=hourPartnerText(hh), phead=ptxt?ptxt.split('；')[0]:'';
+    var mv=(topYears.length?('慢热，先定边界；重点看 '+topYears.slice(0,2).join('、')+' 年。'):'慢热，先定边界；近二十年桃花信号不强。')+(phead?' '+hh.hname+'：'+phead+'。':'');
     return {id:'marriage',title:'婚姻',verdict:mv,html:factList(items)};
   }
 
@@ -343,7 +366,8 @@
     items.push(fact('孩子性格', hh.hname+'出生：孩子像你，有主见、爱琢磨'+(hs.indexOf('偏印')>=0?'，也有点孤':'')+'。'+(c.fav.indexOf(C.BRANCH_EL[hour.zhi])>=0?'这个时辰落在你的有利处：孩子更容易争气。':'这个时辰不算最有利：走稳路，别逼太紧。')));
     items.push(fact('孩子身体', '这个时辰属'+C.BRANCH_EL[hour.zhi]+'：'+(C.BRANCH_EL[hour.zhi]?D.elements[C.BRANCH_EL[hour.zhi]].tcm.split('、').slice(0,2).join('、'):'—')+'要多留意；换季、作息乱时先看小信号。'));
     items.push(fact('生育时机', '按盘看风险中低；产检别省，别熬夜。参考年：'+listym(yearsWhere(c,function(m){return m.level==='吉'&&childGods.indexOf(m.god)>=0;},y0,y1,4),'顺其自然，先调身体')+'。'));
-    var cv=(cn===0?'子女缘偏晚':cn<=1?'子女缘不重，约 1 个或晚得':cn<=3?'子女缘不薄，1–2 个':'子女星多，缘分厚，也操心多')+'；孩子'+(hs.indexOf('偏印')>=0?'像你，有主见、爱琢磨':'多半直爽、有主见')+'。';
+    var cjob=(HOUR_JOB[hh.hg]||'').split('、').slice(0,2).join('、');
+    var cv=(cn===0?'子女缘偏晚':cn<=1?'子女缘不重，约 1 个或晚得':cn<=3?'子女缘不薄，1–2 个':'子女星多，缘分厚，也操心多')+'；孩子'+(hs.indexOf('偏印')>=0?'像你，有主见、爱琢磨':'多半直爽、有主见')+'。'+(cjob?'孩子适合'+cjob+'。':'');
     return {id:'children',title:'子女',verdict:cv,html:factList(items)};
   }
 
@@ -409,7 +433,7 @@
     var av='';
     if(good.length) av+='好月先抓 '+good[0].y+' '+good[0].name;
     if(bad.length) av+=(av?'；':'')+'坏月避 '+bad[0].y+' '+bad[0].name;
-    if(!av) av='未来三年没有特别集中好月或坏月，按部就班，稳字当头。';
+    if(!av) av='未来三年没有特别集中好月或坏月，按部就班，稳字当头';
     av+='。';
     return {id:'action',title:'未来三年与做法',verdict:av,html:factList(items)};
   }
@@ -445,7 +469,7 @@
       s.no=CN_NO[i]||String(i+1);
       s.html=s.html.replace(/。。+/g,'。').replace(/；。/g,'。').replace(/，。/g,'。').replace(/：。/g,'：').replace(/原局/g,'命局');
     });
-    var hourGlance=hg.hname+' · '+hg.hp.gz+(hg.tg&&hg.tg.trait?('：'+hg.tg.trait+'。'):'。');
+    var hourGlance=hourSummary(c);
     return {chart:chart,sections:sections,hourGlance:hourGlance};
   }
   BD.buildDetail=buildDetail;

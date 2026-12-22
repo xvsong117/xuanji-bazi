@@ -711,7 +711,15 @@
     full.sections.forEach(function(s){ if(order.indexOf(s.id)<0) all.push(s); });
     if(old.classics) all.push(old.classics);
     all.forEach(function(s,i){ s.no=BOOK_CN[i]||String(i+1); });
-    var quick=quickItemsFrom(r);
+    var qby={}; all.forEach(function(s){qby[s.id]=s;});
+    var quick=[];
+    var tot=(old.overall&&old.overall.verdict)||'';
+    if(by.basics&&by.basics.verdict) tot=(tot?tot+' ':'')+by.basics.verdict;
+    if(tot) quick.push({label:'总断',text:tot,target:'overall'});
+    [['work','事业·钱'],['marriage','婚姻'],['health','身体'],['annual','流年']].forEach(function(x){
+      var q=qby[x[0]]; if(q&&q.verdict) quick.push({label:x[1],text:q.verdict,target:x[0]});
+    });
+    if(old.classics) quick.push({label:'古法',text:old.classics.verdict||'旺则抑之，弱则扶之。',target:'classics'});
     var hg=full.hourGlance||'';
     if(hg) quick.push({label:'生时',text:hg,target:'basics',hour:true});
     return {sections:all,quick:quick,hourGlance:hg};
