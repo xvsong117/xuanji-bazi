@@ -669,6 +669,7 @@
     h.push('<section class="paper book-lead" aria-label="直断">');
     h.push('  <div class="book-lead-head"><span class="book-lead-tag">直断</span>'+selLine+'</div>');
     h.push('  <p class="book-lead-text">'+leadHtml+'</p>');
+    if(r.hourGlance) h.push('  <p class="book-lead-hour"><span class="book-lead-hour-k">生时</span>'+esc(r.hourGlance)+'</p>');
     h.push('</section>');
     return top+h.join('');
   }
@@ -692,16 +693,16 @@
   function quickHTML(items){
     if(!items||!items.length) return '';
     var cards=items.map(function(x){
-      return '<a class="glance-card" href="#read-'+x.target+'" data-target="'+x.target+'"><span class="glance-k">'+esc(x.label)+'<i>→</i></span><b>'+esc(x.text)+'</b></a>';
+      return '<a class="glance-card'+(x.hour?' glance-hour':'')+'" href="#read-'+x.target+'" data-target="'+x.target+'"><span class="glance-k">'+esc(x.label)+'<i>→</i></span><b>'+esc(x.text)+'</b></a>';
     }).join('');
-    return '<section class="paper book-glance" aria-label="先看六句"><div class="glance-head"><div><div class="eyebrow small">一页速读</div><h2>先看这 6 句</h2></div><p>点一条，直接跳到那章。</p></div><div class="glance-grid">'+cards+'</div></section>';
+    return '<section class="paper book-glance" aria-label="速览"><div class="glance-head"><div><div class="eyebrow small">一页速读</div><h2>先看这 '+items.length+' 句</h2></div><p>点一条，直接跳到那章。</p></div><div class="glance-grid">'+cards+'</div></section>';
   }
 
   function buildUnifiedReading(r,ch){
     var old={}; (r.sections||[]).forEach(function(s){old[s.id]=s;});
     var full=null;
     try{ if(window.BaziDetail&&window.BaziDetail.buildDetail) full=window.BaziDetail.buildDetail(ch); }catch(e){ if(window.console) console.error(e); }
-    if(!full||!full.sections||!full.sections.length) return {sections:r.sections,quick:quickItemsFrom(r)};
+    if(!full||!full.sections||!full.sections.length) return {sections:r.sections,quick:quickItemsFrom(r),hourGlance:''};
     var by={}; full.sections.forEach(function(s){by[s.id]=s;});
     var order=['basics','character','home','marriage','children','health','course','work','dayun','annual','action'];
     var all=[];
@@ -710,7 +711,10 @@
     full.sections.forEach(function(s){ if(order.indexOf(s.id)<0) all.push(s); });
     if(old.classics) all.push(old.classics);
     all.forEach(function(s,i){ s.no=BOOK_CN[i]||String(i+1); });
-    return {sections:all,quick:quickItemsFrom(r)};
+    var quick=quickItemsFrom(r);
+    var hg=full.hourGlance||'';
+    if(hg) quick.push({label:'生时',text:hg,target:'basics',hour:true});
+    return {sections:all,quick:quick,hourGlance:hg};
   }
 
   function readingNavHTML(sections){
@@ -738,7 +742,7 @@
       return;
     }
     var merged=buildUnifiedReading(r,ch);
-    r.sections=merged.sections;
+    r.sections=merged.sections; r.hourGlance=merged.hourGlance||'';
     $('readingHeader').innerHTML=readingHeaderHTML(ch,r,data)+quickHTML(merged.quick);
     $('readingNav').innerHTML=readingNavHTML(r.sections);
     var book='<article class="reading-book">';

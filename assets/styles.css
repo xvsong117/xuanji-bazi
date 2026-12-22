@@ -1096,3 +1096,28 @@ a.num-back{text-decoration:none}
   .num-result-card.primary > b{font-size:30px}
   .num-check-line{justify-content:flex-start;margin:-4px 0 10px}
 }
+
+
+/* ============ v16: 生时 precision callout + quick card ============ */
+.book-lead-hour{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:10px 0 0;padding-top:9px;border-top:1px dashed #e5d7c1;font-family:var(--font-serif);font-size:15px;line-height:1.7;color:#44382b}
+.book-lead-hour-k{flex:none;font-family:var(--font-sans);font-size:9.5px;letter-spacing:.12em;color:#fff3e2;background:#8a6a37;border-radius:2px;padding:1px 6px;line-height:1.7}
+.glance-card.glance-hour{grid-column:1/-1;flex-direction:row;align-items:center;gap:10px 14px;border-color:#cba66e;background:#fbf2df}
+.glance-card.glance-hour .glance-k{flex:none;width:40px}
+.glance-card.glance-hour .glance-k i{display:none}
+.glance-card.glance-hour b{font-size:15.2px}
+@media (max-width:760px){
+  .book-lead-hour{font-size:14px}
+  .glance-card.glance-hour b{font-size:13.6px}
+}
+
+
+/* ============ v16: 数字直断 + 生时时间条 ============ */
+.num-lead{margin-bottom:12px}
+.num-time-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:0 0 12px;padding:8px 11px;border:1px solid #eadbc4;background:#fcf8f0;border-radius:2px;font-family:var(--font-serif);font-size:13.5px;line-height:1.7;color:#3c3226}
+.nts-k{font-family:var(--font-sans);font-size:9px;letter-spacing:.12em;color:#fff4e3;background:#8a6a37;border-radius:2px;padding:1px 6px}
+.num-time-line b{font-family:var(--font-serif);font-size:15px;color:#2c241b}
+.nts-note{font-family:var(--font-sans);font-size:9.5px;color:#8d7c63;line-height:1.7}
+@media (max-width:760px){
+  .num-time-line{font-size:12.5px}
+  .nts-note{flex-basis:100%}
+}

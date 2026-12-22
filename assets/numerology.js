@@ -116,11 +116,13 @@
     if(dt.getFullYear()!==y||dt.getMonth()!==m-1||dt.getDate()!==d||y<1900||y>2100) return {error:'请填 1900–2100 之间的合法公历日期。'};
     var lu=Solar.fromYmdHms(y,m,d,t.h,t.min,0).getLunar();
     var yearNum=ZHI[lu.getYearZhi()], monthNum=Math.abs(lu.getMonth()), dayNum=lu.getDay(), hourNum=ZHI[lu.getTimeZhi()];
-    var dayEff=dayNum<=12?dayNum:digitRoot(dayNum);
+    var dayTail=dayNum%10; if(dayTail===0) dayTail=10;
+    var dayEff=dayNum<=12?dayNum:dayTail;
+    var rawFour=[yearNum,monthNum,dayNum,hourNum];
     var four=[yearNum,monthNum,dayEff,hourNum];
     var lunarText=lu.getYearInGanZhi()+'年 '+lu.getMonthInChinese()+'月'+lu.getDayInChinese()+' · '+lu.getTimeZhi()+'时';
     return {y:y,m:m,d:d,hh:t.h,mi:t.min,fromLunar:fromLunar,lunarOriginal:lunarOriginal,lunarText:lunarText,lu:lu,
-      yearNum:yearNum,monthNum:monthNum,dayNum:dayNum,hourNum:hourNum,dayEff:dayEff,four:four,life:calcLife(y,m,d)};
+      yearNum:yearNum,monthNum:monthNum,dayNum:dayNum,hourNum:hourNum,dayEff:dayEff,rawFour:rawFour,four:four,life:calcLife(y,m,d)};
   }
 
   function elem(n){ return NUM[n]?NUM[n].elem:''; }
@@ -146,8 +148,15 @@
   }
   function yinCount(four){ var c=0; four.forEach(function(n){ if(NUM[n]&&NUM[n].yin.charAt(0)==='阴') c++; }); return c; }
 
+  var HOUR_RANGE={子:'23:00–01:00',丑:'01:00–03:00',寅:'03:00–05:00',卯:'05:00–07:00',辰:'07:00–09:00',巳:'09:00–11:00',午:'11:00–13:00',未:'13:00–15:00',申:'15:00–17:00',酉:'17:00–19:00',戌:'19:00–21:00',亥:'21:00–23:00'};
+  function numLeadHTML(c){
+    var l=c.life, hn=NUM[c.hourNum].name+'时', hr=HOUR_RANGE[NUM[c.hourNum].name]||'', he=NUM[c.hourNum].elem;
+    var sub='主性格 '+l.root+(l.firstDigits?' · 天赋 '+l.firstDigits.join('·'):'');
+    return '<section class="paper book-lead" aria-label="数字直断"><div class="book-lead-head"><span class="book-lead-tag">直断</span><span class="book-lead-view">'+sub+'</span></div><p class="book-lead-text"><span class="lead-line">'+esc(LIFE[l.root].gist)+'</span></p><p class="book-lead-hour"><span class="book-lead-hour-k">生时</span>'+hn+'（'+hr+'）· 时数 '+c.hourNum+'（'+he+'）—— 时数看子女、晚辈和晚年的落点。</p></section>';
+  }
+
   function heroHTML(c){
-    var l=c.life, f=c.four, tag=[];
+    var l=c.life, f=c.rawFour, tag=[];
     if(l.master.length) tag.push('<span class="mini-tag gold">卓越数 '+l.master.join('／')+'</span>');
     tag.push('<span class="mini-tag">四数 '+f.join('·')+'</span>');
     var h=[];
@@ -171,12 +180,13 @@
     if(l.firstDigits) cards.push(card('天赋数',l.firstDigits.join('·'),''));
     cards.push(card('内心码',l.dayRoot,''));
     cards.push(card('外心码',l.monthRoot,''));
-    cards.push(card('四数',c.four.join('·'),c.dayNum>12?('农历日 '+c.dayNum+' → 数根 '+c.dayEff):'年 · 月 · 日 · 时'));
+    cards.push(card('四数',c.rawFour.join('·'),c.dayNum>12?('农历日 '+c.dayNum+' → 取尾 '+c.dayEff):'年 · 月 · 日 · 时'));
     var checks=['西式算法 '+l.westRoot,'九宫法 '+l.top];
     if(l.master.length) checks.push('卓越数 '+l.master.join(' / '));
+    var hn=NUM[c.hourNum].name+'时', hr=HOUR_RANGE[NUM[c.hourNum].name]||'', he=NUM[c.hourNum].elem;
     var h='<div class="num-result-grid">'+cards.join('')+'</div>';
     h+='<div class="num-check-line">'+checks.join('<i>·</i>')+'</div>';
-    h+='<div class="num-judg"><span class="nj-k">占断</span><p>'+esc(LIFE[l.root].gist)+'</p></div>';
+    h+='<div class="num-time-line"><span class="nts-k">生时</span><b>'+hn+'</b><span>时数 '+c.hourNum+'（'+he+'）</span><span>'+hr+'</span><span class="nts-note">时数在四数最后一位；改时辰，四数末位、五行配比和子女章都会变。</span></div>';
     $('resultBody').innerHTML=h;
   }
 
@@ -346,8 +356,9 @@
 
   function render(){
     var c=resolveBirth();
-    if(c.error){ $('numHero').innerHTML=''; clearBodies(); $('resultBody').innerHTML='<p class="num-err">'+esc(c.error)+'</p>'; return; }
+    if(c.error){ $('numHero').innerHTML=''; $('numLead').innerHTML=''; clearBodies(); $('resultBody').innerHTML='<p class="num-err">'+esc(c.error)+'</p>'; return; }
     $('numHero').innerHTML=heroHTML(c);
+    $('numLead').innerHTML=numLeadHTML(c);
     fillResult(c); fillSelf(c); fillFamily(c); fillWork(c); fillMarriage(c); fillChildren(c); fillHealth(c); fillNeighbor(c);
   }
 
