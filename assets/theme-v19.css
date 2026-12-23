@@ -1,0 +1,347 @@
+/* ============================================================
+   v19 主题 · 玄机子平
+   墨色为骨，宣纸为底，朱砂点睛，鎏金收边。
+   所有规则只增强层次与可读性，不改动既有版式逻辑。
+   ============================================================ */
+
+:root{
+  --bg:#f2e9d8;
+  --bg-2:#e9dcc4;
+  --paper:#fffdf7;
+  --paper-2:#fbf6ea;
+  --ink:#1d1812;
+  --ink-2:#463b2c;
+  --ink-3:#7c6d58;
+  --line:#d6c19f;
+  --line-soft:#eadfc9;
+  --red:#9b2f1f;
+  --red-deep:#7c2116;
+  --gold:#a77c3f;
+  --gold-2:#d8bd8b;
+  --jade:#34635a;
+  --shadow:0 20px 48px rgba(72,48,18,.10),0 2px 6px rgba(72,48,18,.06);
+}
+
+body{
+  background-color:#f2e9d8;
+  background-image:
+    radial-gradient(1200px 520px at 82% -8%, rgba(187,147,84,.20), transparent 62%),
+    radial-gradient(820px 480px at -6% 30%, rgba(130,95,55,.10), transparent 64%),
+    linear-gradient(180deg,#f5edde 0%,#efe5d2 48%,#ebdfc9 100%);
+}
+
+/* ---------- 页头 ---------- */
+.site-header{
+  border-bottom:1px solid rgba(214,180,122,.42);
+  box-shadow:0 8px 28px rgba(20,14,8,.26);
+}
+.site-header::after{
+  content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px;
+  background:linear-gradient(90deg,transparent,rgba(214,180,122,.7) 18%,rgba(244,220,170,.95) 50%,rgba(214,180,122,.7) 82%,transparent);
+  pointer-events:none;
+}
+.site-main{max-width:1320px}
+.brand-text strong{letter-spacing:.24em}
+.step-btn.is-active{box-shadow:inset 0 0 0 1px rgba(220,190,140,.12),0 4px 14px rgba(0,0,0,.18)}
+
+/* ---------- 纸面 ---------- */
+.paper{
+  border-color:#dccbab;
+  border-radius:4px;
+  background:linear-gradient(160deg,#fffdf8 0%,#fbf6ea 100%);
+  box-shadow:var(--shadow);
+}
+.paper::after{border-color:rgba(196,164,112,.40)}
+
+.hero h1{color:#1a140d;letter-spacing:.055em}
+.hero-lead{color:#463b2c;line-height:2}
+.eyebrow{color:var(--gold);letter-spacing:.28em}
+
+/* ---------- 命书页头 ---------- */
+.reading-hero{
+  border-radius:4px;
+  border:1px solid rgba(200,165,110,.36);
+  box-shadow:0 18px 42px rgba(26,17,8,.26);
+}
+.reading-layout{grid-template-columns:212px minmax(0,1fr);gap:22px}
+.reading-nav{
+  border-radius:4px;
+  background:linear-gradient(180deg,#fffdf8 0%,#faf3e5 100%);
+  box-shadow:0 12px 30px rgba(72,48,18,.08),0 1px 0 #fff inset;
+}
+.rn-title{
+  font-size:15.5px;letter-spacing:.26em;color:#33281a;
+  border-bottom:1px solid #dcc9a8;padding-bottom:11px;
+}
+.rn-group-title{color:#9a835c;letter-spacing:.2em;margin-top:10px}
+.rn-link{
+  font-size:14px;letter-spacing:.08em;padding:7px 9px;
+  border-left:2px solid transparent;border-radius:0 2px 2px 0;
+}
+.rn-link:hover{background:#f7efdf;color:var(--red)}
+.rn-link.is-active{
+  background:linear-gradient(90deg,#f7ecdb,#fdf8ee);
+  border-left-color:var(--red);color:var(--red-deep);font-weight:600;
+}
+.rn-no{font-family:var(--font-serif);font-size:11px}
+
+/* ---------- 直断首屏 ---------- */
+.book-lead{
+  padding:22px 30px 24px;margin-bottom:14px;
+  border:1px solid #dcc9a6;border-radius:4px;
+  background:linear-gradient(180deg,#fffdf8 0%,#faf3e4 100%);
+}
+.book-lead::before{
+  content:''; position:absolute; left:0; top:0; bottom:0; width:4px;
+  background:linear-gradient(180deg,var(--red),#b8843f);
+  pointer-events:none;
+}
+.book-lead-tag{
+  background:linear-gradient(135deg,#a33322,#7f2419);
+  padding:4px 11px;letter-spacing:.24em;font-size:11px;
+  box-shadow:0 3px 8px rgba(120,40,25,.22);
+}
+.book-lead-view{font-size:10.5px;color:#8a7759;letter-spacing:.02em}
+.book-lead-text{
+  margin-top:12px;font-size:21.5px;line-height:1.86;letter-spacing:.02em;color:#1b150e;
+}
+.book-lead-hour{
+  margin-top:12px;padding-top:11px;border-top:1px dashed #d8c4a0;
+  font-size:15.5px;line-height:1.8;color:#473b2b;
+}
+.book-lead-hour-k{background:linear-gradient(135deg,#97743f,#7f5f2e);letter-spacing:.16em}
+
+/* ---------- 一页速读 ---------- */
+.book-glance{padding:24px 28px 22px;margin-bottom:16px}
+.glance-head{margin-bottom:14px}
+.glance-head h2{font-size:24px;letter-spacing:.14em;color:#221a10}
+.glance-grid{gap:10px}
+.glance-card{
+  border-color:#e1d0b2;border-radius:3px;background:#fffdf8;
+  padding:12px 15px 13px;
+}
+.glance-card:hover{border-color:var(--gold);background:#fbf3e2}
+.glance-k{letter-spacing:.16em;color:#8c3b2d}
+.glance-card b{font-size:15.8px;line-height:1.72;color:#251c12}
+.glance-card.glance-hour{border-color:#cfb07a;background:#fbf2dd}
+
+/* ---------- 命书正文 ---------- */
+.reading-book{
+  max-width:960px;padding:20px 56px 26px;
+  border:1px solid #d9c5a2;border-radius:4px;
+  background:linear-gradient(180deg,#fffdf8 0%,#fcf7ec 100%);
+  box-shadow:0 22px 54px rgba(70,45,15,.13),0 1px 0 #fff inset;
+}
+.reading-book::before{inset:8px;border-color:rgba(196,163,108,.36)}
+.reading-book .reading-sec{padding:36px 0 36px;border-bottom:1px solid #e5d8c2}
+.reading-book .sec-head{margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid #e3d4ba}
+.sec-no{
+  width:32px;height:32px;font-size:17px;border-radius:3px;
+  font-family:var(--font-serif);
+  background:linear-gradient(150deg,#a53826,#7f291b);
+  box-shadow:inset 0 0 0 1px rgba(255,225,180,.25),0 2px 6px rgba(110,35,20,.22);
+}
+.sec-head h2{font-size:27px;letter-spacing:.16em;color:#1e1710}
+.sec-head::after{color:#c0a168;font-size:13px}
+.sec-body p{font-size:16px;line-height:2.02;color:#2a2218}
+
+.sec-verdict{
+  padding:14px 20px 14px 16px;margin-bottom:18px;
+  border-left:4px solid var(--red);border-radius:0 2px 2px 0;
+  background:linear-gradient(90deg,#fbf0e2,#fdf8ef 70%,rgba(253,248,239,0));
+}
+.sec-verdict .vmark{
+  width:30px;height:30px;font-size:15px;border-radius:3px;margin-top:3px;
+  background:linear-gradient(150deg,#a53826,#7f291b);
+  box-shadow:inset 0 0 0 1px rgba(255,225,180,.22);
+}
+.sec-verdict p{font-size:20.5px;line-height:1.76;color:#221a11}
+
+.reading-book h4{
+  font-size:16.5px;letter-spacing:.1em;color:#3e2c18;
+  margin:22px 0 9px;padding-left:10px;border-left:3px solid var(--gold);
+}
+.reading-book .sec-body .detail-facts + h4{margin-top:24px}
+.reading-book .sec-body .detail-facts + h4 + .plain-list{margin-top:6px}
+
+.sec-body .detail-facts{margin:2px 0 1em;gap:.3em}
+.sec-body .detail-facts li{
+  font-size:15.5px;line-height:1.92;color:#2a2218;
+  padding:5px 0 7px 16px;border-bottom:1px dashed #e6d8c0;
+}
+.sec-body .detail-facts li b{font-size:12.5px;color:#8a3a25;letter-spacing:.03em}
+.sec-body .plain-list li{font-size:15.5px;line-height:1.92;color:#2a2218}
+.sec-body .plain-list li::before{
+  width:5px;height:5px;border-radius:1px;background:#b08a50;opacity:.95;
+}
+.sec-body .plain-list li b{
+  font-size:12.5px;color:#8a3a25;letter-spacing:.03em;
+}
+
+/* 优点 / 缺点 两栏 */
+.trait-pair{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;margin:14px 0 6px;align-items:start;
+}
+.trait-col{
+  background:#fbf6ec;border:1px solid #e9dac0;border-radius:3px;
+  padding:14px 18px 16px;
+}
+.trait-col h4{
+  margin:0 0 9px;padding:0 0 7px;border-left:0;border-bottom:1px dashed #d9c5a1;
+  font-size:15.5px;letter-spacing:.12em;color:#3b2d1c;
+}
+.trait-col .detail-ol{margin-bottom:0}
+.sec-body .detail-ol{font-size:15.4px;line-height:1.88;color:#2a2218}
+.sec-body .detail-ol li{margin-bottom:.28em}
+.sec-body .detail-good li::marker{color:#3f6b52}
+.sec-body .detail-bad li::marker{color:#9b3a2c}
+.sec-body .detail-health li,
+.detail-yearbody .detail-health li,
+.detail-runbody .detail-health li{font-size:14.8px;line-height:1.86;color:#2a2218}
+.sec-body .detail-adv li,
+.detail-yearbody .detail-adv li,
+.detail-runbody .detail-adv li{font-size:14.8px;line-height:1.82;color:#2a2218}
+
+/* ---------- v19 大运 / 流年 ---------- */
+.d19-legend{
+  font-family:var(--font-sans);font-size:13px;line-height:1.95;
+  letter-spacing:.01em;color:#5b4b35;
+  background:#f8f1e3;border:1px solid #e6d5b8;border-left:4px solid var(--gold);
+  border-radius:2px;padding:11px 16px;margin:0 0 16px;
+}
+.d19-run{
+  margin:9px 0;border:1px solid #ddc9a5;border-radius:3px;background:#fffdf8;
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset;overflow:hidden;
+}
+.d19-run > summary{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+  padding:12px 16px;cursor:pointer;list-style:none;
+  background:linear-gradient(90deg,#faf3e4,#fffdf8);
+  font-family:var(--font-sans);font-size:11px;line-height:1.55;color:#5a4630;
+}
+.d19-run > summary::-webkit-details-marker{display:none}
+.d19-run > summary::before{content:'▸';color:#a78a5c;font-size:12px;line-height:1}
+.d19-run[open] > summary::before{content:'▾'}
+.d19-run[open]{border-color:#c9a56c;box-shadow:0 5px 16px rgba(120,85,40,.09)}
+.d19-run[open] > summary{border-bottom:1px solid #e3d1b3;background:#f9f2e3}
+.d19-run .dr-age,.detail-year .dr-age{
+  font-family:var(--font-sans);font-size:11px;color:#7d6138;
+  border:1px solid #dcc49a;border-radius:10px;padding:1px 7px;
+}
+.d19-run .dr-gz{font-size:20px;letter-spacing:.1em;color:#231a10;font-weight:600}
+.d19-run .dr-god{font-size:11px;color:#7e653f}
+.d19-run .dr-lv,.detail-year .dr-lv{font-size:10.5px}
+.d19-body{padding:14px 18px 18px}
+.d19-lede{
+  font-family:var(--font-serif);font-size:14.6px;line-height:1.9;
+  color:#43372a;margin:0 0 12px;padding:10px 14px;
+  background:#faf4e7;border-left:3px solid #c9a56c;border-radius:0 2px 2px 0;
+}
+.d19-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 26px;margin-bottom:4px}
+.d19-col h5{margin-top:0}
+
+.detail-runbody h5,.detail-yearbody h5{
+  display:flex;align-items:center;gap:7px;
+  font-family:var(--font-serif);font-size:13px;font-weight:600;
+  letter-spacing:.14em;color:#8c2c1d;margin:13px 0 6px;
+}
+.detail-runbody h5::before,.detail-yearbody h5::before{
+  content:'';width:5px;height:5px;background:#a77c3f;transform:rotate(45deg);flex:none;
+}
+.detail-runbody .detail-ol,.detail-yearbody .detail-ol{margin:0 0 4px;padding-left:1.4em;line-height:1.86}
+.d19-col .detail-ol{margin-bottom:0}
+.detail-runbody .detail-ol li,.detail-yearbody .detail-ol li{text-align:justify}
+
+.detail-adv-block{
+  margin:12px 0 0;padding:10px 14px 11px;
+  background:#fbf6ec;border:1px solid #ebddc4;border-radius:2px;
+}
+.detail-adv-block h5{margin-top:0}
+.detail-adv-block h5 + .plain-list{margin-top:4px}
+.detail-adv-block .detail-adv{margin:0}
+.detail-adv-block .detail-adv li{padding-left:15px}
+.detail-adv-block .detail-adv li b{font-size:12px;letter-spacing:.06em;margin-right:2px}
+.detail-adv-block .detail-adv li:nth-child(-n+2) b{color:#3a644f}
+
+/* 流年：外层大运组，里面逐年折叠 */
+.d19-yeargroup{
+  border-color:#d6bd93;background:#f9f3e6;
+  margin-bottom:14px;
+}
+.d19-yeargroup > summary{padding:13px 16px}
+.d19-years{padding:8px 12px 14px;display:flex;flex-direction:column;gap:7px}
+.d19-year{
+  margin:0;border:1px solid #e6d7be;border-radius:3px;background:#fffdf8;
+}
+.d19-year > summary{padding:8px 12px;gap:7px 9px}
+.d19-year > summary:hover{background:#fbf5e8}
+.d19-year[open]{border-color:#cfa970;box-shadow:0 3px 10px rgba(120,85,40,.07)}
+.d19-year[open] > summary{background:#f9f2e3;border-bottom:1px solid #e8d8bd}
+.d19-year .dy-year{font-size:17px;font-family:var(--font-serif);font-weight:600;color:#231a10;min-width:44px}
+.d19-year .dy-gz{font-size:15px;font-family:var(--font-serif);color:#7a5c33;letter-spacing:.06em}
+.d19-year .dy-god{font-size:11px;color:#846a44}
+.d19-year .dy-now{
+  position:static;background:linear-gradient(135deg,#a53826,#7f291b);color:#fff2df;
+  border-radius:2px;padding:1px 6px;font-size:9.5px;letter-spacing:.1em;
+}
+.d19-yearbody{padding:6px 16px 16px}
+.d19-yeargroup .d19-yearbody h5{margin-top:11px}
+
+/* ---------- 收尾 ---------- */
+.book-end{padding:22px 0 10px;letter-spacing:.3em;color:#8a7450}
+.book-end span{width:56px}
+
+/* 本页性质说明（一句话，不干扰正文） */
+.v19-note{
+  margin:0 0 14px;padding:8px 14px;
+  font-family:var(--font-sans);font-size:11.5px;line-height:1.8;
+  color:#7d6c52;letter-spacing:.02em;text-align:center;
+  background:#fbf4e6;border:1px solid #eadcc2;border-radius:2px;
+}
+
+/* ---------- 数字页沿用同一纸色 ---------- */
+.num-reading-hero{border-radius:4px}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width:1080px){
+  .reading-layout{grid-template-columns:176px minmax(0,1fr);gap:16px}
+  .reading-book{padding:16px 36px 20px}
+}
+@media (max-width:900px){
+  .reading-layout{display:block}
+  .reading-nav{display:flex;flex-wrap:wrap;gap:4px;padding:10px;margin-bottom:12px}
+}
+@media (max-width:760px){
+  .site-main{padding:18px 14px 55px}
+  .reading-book{padding:8px 16px 16px}
+  .reading-book .reading-sec{padding:24px 0 26px}
+  .sec-head h2{font-size:23px}
+  .sec-body p{font-size:15px;line-height:1.95}
+  .sec-verdict{padding:11px 13px}
+  .sec-verdict p{font-size:17.5px;line-height:1.72}
+  .book-lead{padding:18px 18px 18px}
+  .book-lead-text{font-size:18px;line-height:1.8}
+  .book-glance{padding:18px 16px 16px}
+  .glance-card b{font-size:14px}
+  .trait-pair{grid-template-columns:1fr;gap:12px}
+  .trait-col{padding:12px 14px 14px}
+  .sec-body .detail-facts li,.sec-body .plain-list li,.sec-body .detail-ol{font-size:14.6px}
+  .d19-pair{grid-template-columns:1fr;gap:2px}
+  .d19-run > summary{padding:10px 11px;gap:6px 8px}
+  .d19-body{padding:10px 12px 14px}
+  .d19-years{padding:6px 6px 10px}
+  .d19-yearbody{padding:4px 10px 12px}
+  .d19-year > summary{padding:7px 9px}
+  .d19-lede{font-size:13.8px;padding:8px 11px}
+  .d19-run .dr-gz{font-size:18px}
+  .v19-note{font-size:10.5px;padding:7px 10px;text-align:left}
+}
+
+/* ---------- 打印 ---------- */
+@media print{
+  .v19-note{background:#fff;border-color:#999;color:#444}
+  .d19-run,.d19-year{border-color:#999;background:#fff;box-shadow:none}
+  .d19-run > summary,.d19-year > summary,.d19-yeargroup > summary{background:#fff;border-bottom:1px solid #bbb}
+  .d19-lede,.detail-adv-block{background:#fff;border-color:#bbb}
+}

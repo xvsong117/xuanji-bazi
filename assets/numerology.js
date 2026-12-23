@@ -65,7 +65,7 @@
     '生':['早年有人扶，环境顺着你；被照顾多了，容易晚熟。','中年有人帮，家和事能互相成全；别把帮助当应该。','晚景有人靠，子女、晚辈合得来；别把担子全压给孩子。'],
     '克':['早年管得紧，长辈压力大；先学会不被吓住。','中年拉扯多，钱和家容易顶在一起；先定规矩。','晚年为子女、晚辈操心；钱和住处早安排。'],
     '比和':['早年像家里人的翻版，好坏都学；先看清再照抄。','中年多靠自己扛，身边人未必顶用；靠手艺和现金流。','晚景冷暖，多半由早年的安排决定；早留退路。'],
-    '冲':['早年搬家、换环境多；亲缘聚少离多。','中年变动大：工作、住处、感情都可能换；先留后手。','晚年也闲不住；住处、身体、子女往来多变动。']
+    '冲':['早年搬家、换环境多；亲缘聚少离多。','中年变动大：工作、住处、感情都会换；先留后手。','晚年也闲不住；住处、身体、子女往来多变动。']
   };
   var STAGE_SHORT={'生':['早年有人扶','中年有人帮','晚年有人靠'],'克':['早年管得紧','中年拉扯多','晚年多操心'],'比和':['早年随家人','中年自己扛','晚年靠安排'],'冲':['早年多迁徙','中年多变动','晚年闲不住']};
   var STAGE_NAMES=['少年','中年','晚年'];
@@ -186,7 +186,7 @@
     var hn=NUM[c.hourNum].name+'时', hr=HOUR_RANGE[NUM[c.hourNum].name]||'', he=NUM[c.hourNum].elem;
     var h='<div class="num-result-grid">'+cards.join('')+'</div>';
     h+='<div class="num-check-line">'+checks.join('<i>·</i>')+'</div>';
-    h+='<div class="num-time-line"><span class="nts-k">生时</span><b>'+hn+'</b><span>时数 '+c.hourNum+'（'+he+'）</span><span>'+hr+'</span><span class="nts-note">时数在四数最后一位；改时辰，四数末位、五行配比和子女章都会变。</span></div>';
+    h+='<div class="num-time-line"><span class="nts-k">生时</span><b>'+hn+'</b><span>时数 '+c.hourNum+'（'+he+'）</span><span>'+hr+'</span><span class="nts-note">时数在四数最后一位，看子女，也看晚景。</span></div>';
     $('resultBody').innerHTML=h;
   }
 
@@ -351,7 +351,7 @@
   function topsOf(cnt){ var t=Object.keys(cnt).filter(function(e){return cnt[e]>=2;}); if(!t.length){ var s=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];}); t=[s[0]]; } return t; }
 
   function clearBodies(){
-    ['resultBody','selfBody','familyBody','workBody','marriageBody','childrenBody','healthBody','neighborBody'].forEach(function(id){ var e=$(id); if(e) e.innerHTML=''; });
+    ['resultBody','selfBody','familyBody','workBody','marriageBody','childrenBody','healthBody','neighborBody','dayunBody','annualBody','actionBody','numQuick'].forEach(function(id){ var e=$(id); if(e) e.innerHTML=''; });
   }
 
   function render(){
@@ -360,6 +360,7 @@
     $('numHero').innerHTML=heroHTML(c);
     $('numLead').innerHTML=numLeadHTML(c);
     fillResult(c); fillSelf(c); fillFamily(c); fillWork(c); fillMarriage(c); fillChildren(c); fillHealth(c); fillNeighbor(c);
+    if(window.NumerologyV20&&window.NumerologyV20.render) window.NumerologyV20.render(c);
   }
 
   function syncMode(){

@@ -753,7 +753,7 @@
     r.sections=merged.sections; r.hourGlance=merged.hourGlance||'';
     $('readingHeader').innerHTML=readingHeaderHTML(ch,r,data)+quickHTML(merged.quick);
     $('readingNav').innerHTML=readingNavHTML(r.sections);
-    var book='<article class="reading-book">';
+    var book='<article class="reading-book"><p class="v19-note">本页为传统命理推断，不是科学结论，也不能替代医疗、法律、投资等专业意见。</p>';
     r.sections.forEach(function(s){
       var v=s.verdict? '<div class="sec-verdict"><span class="vmark">断</span><p>'+esc(s.verdict)+'</p></div>' : '';
       book+='<section class="reading-sec" id="read-'+s.id+'"><div class="sec-head"><span class="sec-no">'+s.no+'</span><h2>'+esc(s.title)+'</h2></div><div class="sec-body">'+v+s.html+'</div></section>';

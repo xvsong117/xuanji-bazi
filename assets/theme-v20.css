@@ -1,0 +1,51 @@
+/* ============================================================
+   数字占断 v20 · 视觉延伸（引用 theme-v19 的命书版式）
+   ============================================================ */
+#numQuick{margin-bottom:16px}
+.num-main .book-glance{padding:24px 28px 22px}
+.num-main .book-glance .glance-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.num-main .book-glance .glance-card b{font-size:15px;line-height:1.68}
+.num-glance .eyebrow.small{margin-bottom:4px}
+.num-main #numLead{margin-bottom:16px}
+.num-main .v19-note{margin-bottom:14px}
+
+/* 性格/父母 两栏里的来源标签 */
+.n20-src{
+  display:inline-block;margin-right:6px;padding:0 5px;border:1px solid rgba(160,120,70,.35);
+  border-radius:2px;background:#f8f0de;color:#8c3b2d;font-family:var(--font-sans);
+  font-size:10.5px;line-height:1.7;letter-spacing:.02em;vertical-align:1px;white-space:nowrap;
+}
+
+/* 数字结果下面追加的“底盘” */
+#resultBody h4{margin-top:22px}
+#resultBody .detail-facts li{text-align:justify}
+
+/* 每个章节的收尾说明 */
+.n20-foot{
+  margin-top:14px;padding-top:10px;border-top:1px dashed #ddcbaa;
+  font-family:var(--font-sans);font-size:12px;line-height:1.75;color:#8a7759;letter-spacing:.01em;
+}
+
+/* 性格大运 */
+.n20-run .dr-age,
+.n20-run .dr-god{white-space:nowrap}
+.n20-run .d19-lede{font-size:14.6px}
+
+/* 未来三年 */
+.n20-next3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 16px}
+.n20-next3-card{
+  border:1px solid #e1cfb0;border-radius:2px;background:#fbf5e8;padding:12px 14px 10px;
+}
+.n20-next3-card h4{margin:0 0 6px;font-size:14.5px;letter-spacing:.03em;color:#8c3b2d}
+.n20-next3-card .n20-next3-p{margin:0 0 8px;font-size:13.4px;line-height:1.8;color:#3a2f20}
+.n20-next3-card .plain-list li{font-size:13.2px;line-height:1.8}
+.n20-next3-card .plain-list li b{font-weight:600;color:#8c3b2d;font-family:var(--font-sans);font-size:11.5px}
+#actionBody .detail-facts li{font-size:14.6px}
+
+@media(max-width:760px){
+  .num-main .book-glance{padding:18px 16px 16px}
+  .num-main .book-glance .glance-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .num-main .book-glance .glance-card b{font-size:14px}
+  .n20-next3{grid-template-columns:1fr}
+  .n20-src{margin-right:4px}
+}
