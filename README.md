@@ -69,6 +69,8 @@ bazi-site/
     theme-v27.css   — v27 观象入卷：全站墨金统一、起盘玄墨卷首、入场动画、四端版式收束
     entry-v27.js    — v27 首访「观象开卷」入场：太极八卦金轮、先天八卦列位、四字落印、可跳过、每会话一次
     cities-v27.js   — v27 真太阳时城市库：30 组 393 城（全国地级行政区 + 港澳台 + 常用县级市）
+    theme-v28.css   — v28 行云性能层：去掉整帧重绘/混合/模糊，入场与切换只走 transform/opacity，不改变视觉与断语
+    entry-v28.js    — v28 轻量入场：沿用 v27 观象开卷分镜，缩短收场等待至 700ms；其余交互不变
     app.js          — 页面状态、表单、命盘与断语渲染、交互
     core.js         — 真太阳时、四柱、神煞、五行、旺衰、格局、大运流年流月流日
     reading.js      — 六段白话直断生成器（v5，约 1600–2700 字，含 20 年流年卡）
@@ -106,3 +108,4 @@ bazi-site/
 - v25 数字页断语去数字词与河洛玄章主题（2026-12-24）：新增 numerology-v25.js + theme-v25.css；11 章断语、直断、7 句速览、大运流年不再出现主性格/天赋/时数/年数/月数/日数/四数/个人年/属金木水火土等数字命理词，只给断语结果（顶部数字结果五卡保持不变，作为排盘底盘）。check_v25_num.js PASS、num_v25_fuzz.js 12 盘 0 bad 0 hedge、hourUniq 13 项全 12；无头 Edge 1440×15220，390 宽无横向溢出，0 console error。
 - v26 数字页只留断语（2026-12-24）：新增 numerology-v26.js + theme-v26.css。删除「数字结果」章、resultBody、目录里的数字结果链接与卷首的主数/天赋/四数/数字盘徽记；11 章变 10 章（性格、家里与早年、学业·事业·财运、婚姻、子女、身体、四邻与人缘、大运、流年、未来三年与做法）重新编号；卷首改为日期 + 公历农历 + 三个按钮 + 命理直断总览。check_v26_num.js PASS（hasResult false、navCount 10、secCount 10、heroDm 0、heroBad []、bad numeric terms []、noise []、errors []）；shot_v26_num.js 1440×14974、390 宽无横向溢出、0 console error。
 - v27 观象入卷与四端统一（2026-12-24）：新增 entry-v27.js + theme-v27.css + cities-v27.js。首访（每会话第一次，sessionStorage 记 `xuanji.entry.v27`；`?entry=1` 重播、`?entry=0` 跳过、reduced-motion 不播）播放约 4 秒墨金开卷入场：太极八卦金轮、先天八卦按方位列位、四字落名与朱印「观」、左右竖文「仰以观于天文 / 俯以察于地理」、大字「易」、跳过与 Esc；开卷后整页从墨中展开。起盘卷首改玄墨金章，命盘/命书/数字共用同卷墨金卷首；全站底色、页头、页脚、宣纸卡片、标题与按钮统一（theme-v27.css 最后加载）。真太阳时城市从 52 增到 393：30 组（常用城市 52、各省地级行政区、台湾 21、县级市常选 32），分组 optgroup + data-lng/lat，选择即回填经度/纬度/UTC+8。check_v24.js PROBLEMS 0、check_v26_num.js PASS 回归通过；shot_v27.js：开卷 4s 自动收场后 gate=false/lock=false/revealed=true，回访不重播、0 console error；1440 宽无溢出，390 宽 sw=390、cityW=298。
+- v28 行云性能层（2026-12-24）：新增 entry-v28.js + theme-v28.css（index/numerology 资源统一 ?v=28，旧层全部保留）。`app.js` 用 `_chartDone/_chartSig/_readingDone/_readingSig` 缓存同一选的视图 DOM，`showView` 只渲染失效视图、切页改用立即回顶；起盘后 `requestIdleCallback` 预渲染命书，任何直接进命书的路径仍同步可读；入场动画去掉 fixed 背景、backdrop-filter、SVG 旋转、滤镜、clip-path 与混合模式，退场只做 transform/opacity。`perf_v28_probe.js`：起盘点击 127.6→20.2ms、命书切换 496.1→0.4ms，入场 rAF avg 10→6.5ms、p95 17→11ms、p99 39→17ms，longtask 135→117ms。`shot_v28.js` 0 console error、`check_v24.js` PROBLEMS 0、`check_v26_num.js` PASS；锚点跳转（婚姻）落点 95px，与粘性页头吻合；1440/390 无横向溢出。

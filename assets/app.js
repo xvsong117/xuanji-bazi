@@ -322,8 +322,8 @@
       saveRecent(chartLabel(chart), input);
     }
     renderChart();
-    renderReading();
     if(viewAfter) showView(viewAfter); else showView('chart');
+    scheduleReading();
   }
 
   function updateTodayPill(){
@@ -338,16 +338,37 @@
     for(var i=0;i<btns.length;i++) btns[i].classList.toggle('is-active', btns[i].getAttribute('data-nav')===view);
   }
 
+  // v28: 切换视图不重复生成同一份 DOM；命书先用空闲时间预算，再按需显示。
+  var _chartDone=null,_chartSig='',_readingDone=null,_readingSig='',_readingToken=0;
+  function viewSig(){
+    var s=state.sel||{};
+    return [s.dayunIndex,s.year,s.monthIndex,s.dayIndex,s.hourIndex].join('|');
+  }
+  function scheduleReading(){
+    var token=++_readingToken;
+    var run=function(){
+      if(token!==_readingToken) return;
+      if(!state.chart || state.view==='reading') return;
+      renderReading();
+    };
+    if(window.requestIdleCallback) window.requestIdleCallback(run,{timeout:1800});
+    else setTimeout(run,320);
+  }
+
   function showView(view, opts){
     if((view==='chart'||view==='reading') && !state.chart){ toast('请先起盘。'); view='input'; }
     state.view=view;
     ['input','chart','reading'].forEach(function(v){ var el=$('view-'+v); if(el) el.classList.toggle('is-active',v===view); });
     updateNavState(view);
-    if(view==='chart') renderChart();
-    if(view==='reading') renderReading();
+    var sig=viewSig();
+    if(view==='chart' && !(_chartDone===state.chart && _chartSig===sig)) renderChart();
+    if(view==='reading' && !(_readingDone===state.chart && _readingSig===sig)) renderReading();
     document.title = view==='reading' ? '命书 · 玄机子平' : view==='chart' ? '命盘 · 玄机子平' : '玄机子平 · 八字命盘';
     try{ sessionStorage.setItem('xuanji.view',view); }catch(e){}
-    if(!opts || !opts.noScroll) window.scrollTo({top:0,behavior:'smooth'});
+    if(!opts || !opts.noScroll){
+      var se=document.documentElement, sb=se.style.scrollBehavior;
+      se.style.scrollBehavior='auto'; window.scrollTo(0,0); se.style.scrollBehavior=sb;
+    }
     if(view==='reading') setTimeout(setupReadingSpy, 120);
   }
 
@@ -660,6 +681,7 @@
     var data=currentSelData(); if(!data) return;
     $('chartTop').innerHTML=chartTopHTML(ch);
     $('chartContent').innerHTML=chartQuickNavHTML()+pillarsHTML(ch)+energyHTML(ch)+relationsHTML(ch)+dayunFlowHTML(ch,data);
+    _chartDone=state.chart; _chartSig=viewSig();
   }
 
 
@@ -758,6 +780,7 @@
   function renderReading(){
     var ch=state.chart; if(!ch) return;
     var data=currentSelData();
+    _readingDone=null;
     var r;
     try{ r=R.buildReading(ch,state.sel); }
     catch(err){
@@ -779,6 +802,7 @@
     book+='<div class="book-end"><span></span><b>玄机子平 · 命书</b><span></span></div></article>';
     $('readingBody').innerHTML=book;
     setupReadingSpy();
+    _readingDone=state.chart; _readingSig=viewSig();
   }
 
   function setupReadingSpy(){
@@ -871,8 +895,9 @@
     state.chart=chart; state.sel=defaultSelection(chart); state.input=input;
     try{ localStorage.setItem(LAST_KEY,JSON.stringify(input)); }catch(e){}
     saveRecent(chartLabel(chart), input);
-    renderChart(); renderReading();
+    renderChart();
     showView('chart');
+    scheduleReading();
   }
 
   function handleSubmit(e){
@@ -915,7 +940,7 @@
     $('recentList').addEventListener('click',function(e){
       var b=e.target.closest? e.target.closest('[data-recent]'):null; if(!b) return;
       var r=recent[+b.getAttribute('data-recent')]; if(!r) return;
-      try{ applyInputToForm(r.input); state.chart=chartFromInput(r.input); state.input=r.input; state.sel=defaultSelection(state.chart); renderChart(); renderReading(); showView('chart'); }
+      try{ applyInputToForm(r.input); state.chart=chartFromInput(r.input); state.input=r.input; state.sel=defaultSelection(state.chart); renderChart(); showView('chart'); scheduleReading(); }
       catch(err){ toast('这条记录载入失败：'+(err.message||'')); }
     });
     $('view-chart').addEventListener('click',onChartClick);
@@ -929,9 +954,10 @@
       var chart=chartFromInput(input);
       applyInputToForm(input);
       state.chart=chart; state.input=input; state.sel=defaultSelection(chart);
-      renderChart(); renderReading();
+      renderChart();
       var view=''; try{ view=sessionStorage.getItem('xuanji.view')||''; }catch(e){}
       if(view==='chart'||view==='reading') showView(view,{noScroll:true});
+      if(view!=='reading') scheduleReading();
     }catch(err){ if(window.console) console.warn('restore last failed',err); }
   }
 

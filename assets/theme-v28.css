@@ -1,0 +1,65 @@
+/* theme-v28 — 玄机子平 · 行云（性能层）
+   不动版式与视觉语言，只把滚动、入场和切换从「重绘」改成「合成」：
+   1) 去掉 fixed 背景与 header 的 backdrop-filter 重绘；
+   2) 入场只保留 transform/opacity，移除 SVG 旋转、模糊、混合模式与 drop-shadow；
+   3) 视图切换改用轻淡入，不再对整页做 transform 动画。 */
+
+/* 一、滚动与绘制：把每帧重绘的大面积效果收掉 */
+body,body.num-page{background-attachment:scroll!important}
+body::before{mix-blend-mode:normal!important;opacity:.2!important}
+.site-header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
+/* 二、视图切换：只淡入，不再对整页做 transform 动画 */
+.view.is-active{animation:v28ViewIn .2s ease both!important}
+@keyframes v28ViewIn{from{opacity:.45}to{opacity:1}}
+
+/* 数字页卷首的 box-shadow 呼吸动画改为静态（原先 7s 无限重绘） */
+body.num-page .num-chart-hero.book-hero{animation:none!important}
+
+/* 三、开卷入场：同一画面，轻量动画。
+   去掉 filter blur / clip-path / SVG 旋转 / 闪烁噪点混合；
+   退场改为轻移 + 淡出，全交给 transform、opacity 合成层。 */
+.v27-gate{
+  clip-path:none!important;
+  will-change:transform,opacity;
+  transition:transform .68s cubic-bezier(.76,0,.24,1),opacity .46s ease .22s!important;
+}
+.v27-gate.is-out{
+  clip-path:none!important;
+  transform:translateY(-10vh) scale(1.02);
+  opacity:0;
+  pointer-events:none;
+}
+.v27-gate-scene{
+  will-change:transform;
+  transition:transform .68s cubic-bezier(.76,0,.24,1)!important;
+}
+.v27-gate.is-out .v27-gate-scene{transform:scale(1.04)!important;filter:none!important}
+.v27-gate-noise{
+  animation:none!important;
+  mix-blend-mode:normal!important;
+  opacity:.5!important;
+}
+.v27-gate-flare{
+  will-change:opacity;
+  animation:v28Flare 2.8s ease .12s both!important;
+}
+@keyframes v28Flare{0%{opacity:0}25%{opacity:1}72%{opacity:.45}100%{opacity:0}}
+.v27-gate-wheel{will-change:transform,opacity}
+.v27-gate-wheel-svg{filter:none!important}
+.v27-gate-wheel::before{
+  content:'';
+  position:absolute;inset:12%;border-radius:50%;
+  background:radial-gradient(circle,rgba(230,188,111,.22) 0%,rgba(190,140,70,.08) 48%,transparent 70%);
+  pointer-events:none;
+}
+.v27-w-ticks,.v27-w-spin{animation:none!important}
+.v27-gate-yi{will-change:transform,opacity}
+.v27-gate-title span{will-change:transform,opacity}
+
+/* 开卷后的页面只做短淡入，不对整张高页面做位移/缩放 */
+body.v27-revealed .site-main{animation:v27Fade .32s ease both!important}
+
+@media (prefers-reduced-motion:reduce){
+  .view.is-active{animation:none!important}
+}
