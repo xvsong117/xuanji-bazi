@@ -187,7 +187,7 @@
     var h='<div class="num-result-grid">'+cards.join('')+'</div>';
     h+='<div class="num-check-line">'+checks.join('<i>·</i>')+'</div>';
     h+='<div class="num-time-line"><span class="nts-k">生时</span><b>'+hn+'</b><span>时数 '+c.hourNum+'（'+he+'）</span><span>'+hr+'</span><span class="nts-note">时数在四数最后一位，看子女，也看晚景。</span></div>';
-    $('resultBody').innerHTML=h;
+    var rb=$('resultBody'); if(rb) rb.innerHTML=h;
   }
 
   function fillSelf(c){
@@ -356,7 +356,7 @@
 
   function render(){
     var c=resolveBirth();
-    if(c.error){ $('numHero').innerHTML=''; $('numLead').innerHTML=''; clearBodies(); $('resultBody').innerHTML='<p class="num-err">'+esc(c.error)+'</p>'; return; }
+    if(c.error){ $('numHero').innerHTML=''; $('numLead').innerHTML=''; clearBodies(); var rbe=$('resultBody'); if(rbe) rbe.innerHTML='<p class="num-err">'+esc(c.error)+'</p>'; return; }
     $('numHero').innerHTML=heroHTML(c);
     $('numLead').innerHTML=numLeadHTML(c);
     fillResult(c); fillSelf(c); fillFamily(c); fillWork(c); fillMarriage(c); fillChildren(c); fillHealth(c); fillNeighbor(c);

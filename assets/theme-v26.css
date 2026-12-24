@@ -1,0 +1,24 @@
+/* v26 数字页：卷首去数，只留断语。
+   把 v25 里放主数/天赋的右栏拿掉后的清爽版式。 */
+.num-page .num-chart-hero.v26-hero{
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:26px;
+  padding:32px 40px 34px;
+}
+.num-page .num-chart-hero.v26-hero .chart-id{min-width:0;position:relative;z-index:2}
+.num-page .num-chart-hero.v26-hero .eyebrow.small{letter-spacing:.42em}
+.num-page .num-chart-hero.v26-hero .chart-name{font-size:38px;letter-spacing:.08em}
+.num-page .num-chart-hero.v26-hero .chart-meta{font-size:14px;line-height:2;color:#cbb38c}
+.num-page .num-chart-hero.v26-hero .chart-actions{position:relative;z-index:2}
+.num-page .num-chart-hero.v26-hero::after{right:24px}
+
+@media (max-width:900px){
+  .num-page .num-chart-hero.v26-hero{grid-template-columns:1fr;gap:18px;padding:26px 26px 28px}
+  .num-page .num-chart-hero.v26-hero .chart-actions{grid-column:auto;display:flex;flex-direction:row;flex-wrap:wrap;gap:8px}
+  .num-page .num-chart-hero.v26-hero::after{display:none}
+}
+@media (max-width:600px){
+  .num-page .num-chart-hero.v26-hero{padding:22px 18px 24px}
+  .num-page .num-chart-hero.v26-hero .chart-name{font-size:28px}
+  .num-page .num-chart-hero.v26-hero .chart-meta{font-size:13px}
+}
