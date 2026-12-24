@@ -72,6 +72,7 @@ bazi-site/
     detail-v19.js   — v19 命书包装层：重写 底子/性子/家里/子女/身体/大运/流年 等章
     detail-v21.js   — v21 命书铁批层：12 处铁批（理/象/后果）+ 每运每年铁断
     detail-v22.js   — v22 命书实事精批层：直断重写 + 财运·事业 13 条细断 + 套话替换
+    detail-v23.js   — v23 命书去重层：48 组跨盘高频句按本盘改说法（不删内容）
     detail-page.js  — 旧详批页渲染器（已并入 index，旧文件保留）
     detail-compact.js — 合并后的命书生成器（底子/性子/家里/婚姻/子女/身体/大势/事业/大运/流年/三年/行动，v14 口味更白话）
     data.js         — 日主 / 十神 / 格局 / 五行 / 神煞 / 城市数据
@@ -91,4 +92,4 @@ bazi-site/
 - v20 数字页（2026-12-23）：11 章；性格优点 42 + 缺点 42（fuzz 最少 18 + 18）；父母各 5 优 5 缺；身体 14 条（fuzz 最少 11 条）；大运 12 步、流年 100 年逐条唯一（uniqAnnual 100、uniqDayun 12）；12 个时辰的 11 章 + 直断 + 速览全不同；12 个随机生日 fuzz 0 error、0 hedge、0 NaN/undefined。无头 Edge 1440×17160 渲染通过；390 宽度无横向溢出。
 - v21 命书铁批（2026-12-24）：check_v21.js PROBLEMS 0。11 章 + overall 共 12 个 `.v21-cut`（理/象/后果），大运 10 个 `.v21-stepcut`，流年 100 个 `.v21-yearcut`；annual 100 份正文互不相同、dayun 10 份互不相同；12 时辰的 11 章正文逐段不同。无头 Edge 1440×19250：13 段、12 铁批、10 运、100 年、0 console error；390 宽度无横向溢出。fuzz_v21.js 24 个随机盘 0 error 0 bad。
 - v22 命书实事精批（2026-12-24）：check_v22.js PROBLEMS 0；v21 的 12 个铁批、10 个运铁断、100 个年铁断保留；work 新增 .v22-work-extra 13 条实事细断；lead 无 60/60 整句重复（audit_repeat_v22_out.txt）；fuzz_v22.js 24 个随机盘 0 error 0 bad；无头 Edge 1440×19696 渲染 0 console error，workExtra 1 / 13 条，390 宽度无横向溢出；22-05b-work-extra.png 实拍确认。
-- v23 命书去重（2026-12-24）：新增 detail-v23.js；24 组跨盘高频句改成多说法（婚姻务实句 55/60、子女产检句 51/60、工作涨薪句 39/60、行动做法句 29/60 等均打散，只按本盘取句，不删内容）。check_v23.js PROBLEMS 0；fuzz_v23.js 24 盘 0 error 0 bad；audit_repeat_v23_out.txt；无头 Edge 1440×19880 渲染 0 console error，390 宽度无溢出。
+- v23 命书去重（2026-12-24）：新增 detail-v23.js；48 组跨盘高频句改成多说法（婚姻务实句 55/60、子女产检句 51/60、工作涨薪句 39/60、行动做法句 29/60 等均打散，只按本盘取句，不删内容）。check_v23.js PROBLEMS 0；fuzz_v23.js 24 盘 0 error 0 bad；audit_repeat_v23_out.txt；无头 Edge 1440×19880 渲染 0 console error，390 宽度无溢出。
