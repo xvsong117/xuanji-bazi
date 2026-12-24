@@ -1,0 +1,371 @@
+/* ============================================================
+   玄机子平 · v21 主题
+   金抄纸色、朱砂铁批、八卦暗纹。
+   只叠在 theme-v19.css 之上：不改旧结构，只添层次与卦象。
+   ============================================================ */
+
+:root{
+  --v21-gold:#b08a52;
+  --v21-gold-soft:#d8bf94;
+  --v21-red:#8f2c1d;
+  --v21-ink:#2a2017;
+}
+
+/* ---------- 全书：一道八卦暗纹，像线装书的书口 ---------- */
+.reading-book{
+  position:relative;
+  border-color:#cbae7e;
+  background:
+    linear-gradient(180deg,#fffdf8 0%,#fcf7ec 56%,#faf4e6 100%);
+  box-shadow:
+    0 28px 64px rgba(62,39,12,.16),
+    0 1px 0 #fff inset;
+}
+.reading-book::before{
+  inset:10px;
+  border-color:rgba(187,151,97,.40);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);
+  border-radius:2px;
+  pointer-events:none;
+}
+.reading-book::after{
+  content:"☰\A ☱\A ☲\A ☳\A ☴\A ☵\A ☶\A ☷";
+  white-space:pre;
+  position:absolute;
+  top:96px;
+  right:20px;
+  z-index:0;
+  font-family:var(--font-serif);
+  font-size:15px;
+  line-height:2.05;
+  text-align:center;
+  color:rgba(145,108,60,.33);
+  letter-spacing:0;
+  pointer-events:none;
+}
+.reading-book > *{position:relative;z-index:1}
+.reading-book .reading-sec{
+  padding-top:40px;
+  padding-bottom:40px;
+}
+
+/* ---------- 章头 ---------- */
+.reading-book .sec-head{padding-bottom:13px;margin-bottom:20px}
+.reading-book .sec-head::after{
+  content:'☯';
+  right:4px;
+  font-family:var(--font-serif);
+  color:#b7965f;
+  font-size:17px;
+  opacity:.82;
+}
+.sec-no{
+  position:relative;
+  border-radius:3px;
+  background:linear-gradient(145deg,#a13926,#7b2418 58%,#5d170f);
+  box-shadow:0 3px 8px rgba(103,30,17,.26),inset 0 0 0 1px rgba(255,226,178,.35);
+}
+.sec-no::after{
+  content:'';
+  position:absolute;
+  inset:3px;
+  border:1px solid rgba(255,223,168,.38);
+  border-radius:1px;
+  pointer-events:none;
+}
+.reading-book .sec-head h2{text-shadow:0 1px 0 rgba(255,255,255,.8)}
+
+/* ---------- 断语：像一则朱笔批条 ---------- */
+.reading-book .sec-verdict{
+  position:relative;
+  overflow:hidden;
+  border-left-color:var(--v21-red);
+  border-radius:0 7px 7px 0;
+  background:linear-gradient(90deg,#f8e8d5 0,#fbf1e2 58%,rgba(251,241,226,0) 100%);
+  box-shadow:inset 0 0 0 1px rgba(178,131,72,.14);
+  padding-top:15px;
+  padding-bottom:15px;
+}
+.reading-book .sec-verdict::after{
+  content:'断';
+  position:absolute;
+  right:20px;
+  bottom:-30px;
+  z-index:0;
+  font-family:var(--font-serif);
+  font-size:110px;
+  line-height:1;
+  color:rgba(139,43,26,.055);
+  pointer-events:none;
+}
+.reading-book .sec-verdict .vmark{
+  position:relative;
+  z-index:1;
+  border-radius:3px;
+  background:linear-gradient(150deg,#ad3b28,#7f2216);
+  box-shadow:inset 0 0 0 1px rgba(255,225,180,.28),0 2px 6px rgba(110,30,16,.2);
+}
+.reading-book .sec-verdict p{
+  position:relative;
+  z-index:1;
+  font-size:20px;
+  letter-spacing:.01em;
+  font-weight:600;
+}
+
+/* ---------- 直断首屏 ---------- */
+.book-lead{
+  box-shadow:0 12px 28px rgba(83,55,22,.07),inset 0 1px 0 #fff;
+}
+.book-lead::after{
+  content:'☰';
+  position:absolute;
+  right:26px;
+  bottom:12px;
+  font-family:var(--font-serif);
+  font-size:34px;
+  line-height:1;
+  color:rgba(167,124,63,.20);
+  pointer-events:none;
+}
+.book-lead-text{text-wrap:pretty}
+
+/* ---------- 目录里的八卦 ---------- */
+.rn-title::after{
+  content:'☰ ☱ ☲ ☳ ☴ ☵ ☶ ☷';
+  display:block;
+  margin-top:7px;
+  font-size:9px;
+  line-height:1;
+  letter-spacing:.16em;
+  color:#b49b70;
+  font-family:var(--font-serif);
+  opacity:.86;
+}
+
+/* ---------- 首页速读 ---------- */
+.glance-card{
+  position:relative;
+  background:
+    linear-gradient(180deg,#fffdf9,#fdf8ee);
+}
+.glance-card::after{
+  content:'';
+  position:absolute;
+  right:7px;bottom:7px;width:10px;height:10px;
+  border-right:1px solid rgba(171,132,74,.45);
+  border-bottom:1px solid rgba(171,132,74,.45);
+  pointer-events:none;
+}
+.glance-card:hover .glance-k{color:#7c2116}
+
+/* ============================================================
+   v21「断在理上」牌 —— 每一章开头的铁批
+   ============================================================ */
+.v21-cut{
+  position:relative;
+  margin:0 0 22px;
+  padding:15px 22px 16px 24px;
+  border:1px solid #d8c09a;
+  border-left:4px solid #8c2d1d;
+  border-radius:2px 10px 10px 2px;
+  background:
+    linear-gradient(180deg,#fffcf5 0%,#fcf5e7 100%);
+  box-shadow:
+    0 9px 22px rgba(85,58,28,.075),
+    inset 0 0 0 1px rgba(255,255,255,.62);
+}
+.v21-cut::before{
+  content:'☰';
+  position:absolute;
+  right:18px;
+  top:11px;
+  font-family:var(--font-serif);
+  font-size:23px;
+  line-height:1;
+  color:rgba(167,128,72,.24);
+  pointer-events:none;
+}
+.v21-cut::after{
+  content:'';
+  position:absolute;
+  left:6px;
+  top:6px;
+  width:13px;
+  height:13px;
+  border-left:1px solid rgba(166,124,68,.58);
+  border-top:1px solid rgba(166,124,68,.58);
+  pointer-events:none;
+}
+.v21-cut-head{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding-bottom:8px;
+  margin-bottom:10px;
+  border-bottom:1px solid #e7d6b7;
+}
+.v21-cut-seal{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:24px;
+  height:24px;
+  font-family:var(--font-serif);
+  font-size:14px;
+  font-weight:700;
+  color:#fff4df;
+  background:linear-gradient(135deg,#a93b28,#7a2216);
+  border-radius:2px;
+  box-shadow:inset 0 0 0 1px rgba(255,226,179,.35),0 2px 5px rgba(110,32,18,.22);
+}
+.v21-cut-title{
+  font-family:var(--font-serif);
+  font-size:15.5px;
+  font-weight:700;
+  letter-spacing:.2em;
+  color:#472b1a;
+}
+.v21-cut-head em{
+  margin-left:auto;
+  font-style:normal;
+  font-size:10.5px;
+  letter-spacing:.22em;
+  color:#a08660;
+}
+.v21-row{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  margin:8px 0 0;
+  font-family:var(--font-serif);
+  font-size:15.2px;
+  line-height:1.95;
+  color:#33271b;
+  text-align:justify;
+  text-justify:inter-ideograph;
+}
+.v21-tag{
+  flex:none;
+  width:2.9em;
+  margin-top:4px;
+  padding:1px 0;
+  text-align:center;
+  font-family:var(--font-sans);
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.04em;
+  line-height:1.65;
+  color:#873122;
+  background:#fbf1de;
+  border:1px solid #dfc298;
+  border-radius:2px;
+}
+.v21-row-后果 .v21-tag{
+  color:#fff2dc;
+  background:linear-gradient(135deg,#9d3322,#7a2115);
+  border-color:#7c2418;
+}
+.v21-row-后果 .v21-txt{color:#5a2114;font-weight:600}
+.v21-row-理 .v21-txt{color:#2c2217}
+.v21-row-象 .v21-txt{color:#3b2e20}
+.v21-txt{flex:1 1 auto;min-width:0}
+
+/* ---------- 大运：每步铁断 ---------- */
+.v21-stepcut{
+  margin:0 0 14px;
+  padding:10px 14px 11px;
+  border-left:3px solid #9b3323;
+  border-radius:0 4px 4px 0;
+  background:linear-gradient(90deg,#fff8ee 0,#fbf1df 72%,rgba(251,241,223,0) 100%);
+  font-family:var(--font-serif);
+  font-size:15px;
+  line-height:1.88;
+  color:#472817;
+  text-align:justify;
+}
+.v21-stepcut-k,.v21-yearcut-k{
+  display:inline-block;
+  margin-right:8px;
+  padding:0 6px 1px;
+  font-family:var(--font-sans);
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.12em;
+  vertical-align:1.5px;
+  color:#fff1d9;
+  background:linear-gradient(135deg,#a43825,#7a2216);
+  border-radius:2px;
+}
+.v21-yearcut{
+  margin:5px 0 12px;
+  padding:9px 13px 10px;
+  border-left:3px solid #b08a52;
+  border-radius:0 4px 4px 0;
+  background:#fbf5e8;
+  font-family:var(--font-serif);
+  font-size:14.7px;
+  line-height:1.88;
+  color:#3c2e20;
+  text-align:justify;
+}
+.d19-year[open] > summary{border-bottom:1px solid #e2cfae}
+.d19-year[open]{box-shadow:0 6px 16px rgba(110,78,34,.10)}
+.d19-year > summary:hover .dy-year{color:#8d2f1f}
+
+/* 流年、大运卡片的朱砂细线 */
+.d19-run[open],.d19-year[open]{border-color:#cba05e}
+.d19-run > summary::before{color:#b07f39}
+.d19-run[open] > summary{background:linear-gradient(90deg,#f9f1df,#fffdf7)}
+
+/* ---------- 章节里的小细节 ---------- */
+.reading-book h4{
+  border-left-color:#b08a52;
+  color:#3b2a18;
+}
+.sec-body .detail-facts li b{color:#8a3422}
+.sec-body .plain-list li::before{background:#ad8448}
+
+/* 纸面底部落款 */
+.book-end{padding-top:26px}
+.book-end b{
+  font-family:var(--font-serif);
+  font-size:12.5px;
+  letter-spacing:.32em;
+  color:#8b2f20;
+  padding:4px 13px;
+  border:1px solid #c7a26f;
+  border-radius:2px;
+  background:#fbf3e3;
+}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width:1100px){
+  .reading-book::after{display:none}
+}
+@media (max-width:760px){
+  .reading-book .reading-sec{padding-top:28px;padding-bottom:28px}
+  .reading-book .sec-verdict{padding:11px 12px}
+  .reading-book .sec-verdict p{font-size:16.8px;line-height:1.74}
+  .reading-book .sec-verdict::after{font-size:72px;right:8px;bottom:-16px}
+  .v21-cut{padding:12px 13px 13px 15px;margin-bottom:17px}
+  .v21-cut-head{gap:7px;padding-bottom:7px;margin-bottom:8px}
+  .v21-cut-head em{display:none}
+  .v21-cut::before{display:none}
+  .v21-cut-title{font-size:14px}
+  .v21-row{font-size:14px;line-height:1.85;gap:8px;margin-top:7px}
+  .v21-tag{font-size:9.5px;width:2.8em;margin-top:3px}
+  .v21-stepcut{font-size:13.8px;padding:8px 10px 9px;line-height:1.84}
+  .v21-yearcut{font-size:13.5px;padding:8px 10px 9px;line-height:1.84}
+  .rn-title::after{display:none}
+  .book-lead::after{display:none}
+}
+
+/* ---------- 打印：去掉暗纹，留清晰 ---------- */
+@media print{
+  .reading-book::after{display:none}
+  .v21-cut{background:#fff;border-color:#999;border-left-color:#333;box-shadow:none}
+  .v21-stepcut,.v21-yearcut{background:#fff;border-left-color:#666}
+  .reading-book .sec-verdict{background:#fff}
+  .reading-book .sec-verdict::after{display:none}
+}

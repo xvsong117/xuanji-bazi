@@ -714,7 +714,7 @@
     var qby={}; all.forEach(function(s){qby[s.id]=s;});
     var quick=[];
     var tot=(old.overall&&old.overall.verdict)||'';
-    if(by.basics&&by.basics.verdict) tot=(tot?tot+' ':'')+by.basics.verdict;
+    if(!full.v21 && by.basics&&by.basics.verdict) tot=(tot?tot+' ':'')+by.basics.verdict;
     if(tot) quick.push({label:'总断',text:tot,target:'overall'});
     [['work','事业·钱'],['marriage','婚姻'],['health','身体'],['annual','流年']].forEach(function(x){
       var q=qby[x[0]]; if(q&&q.verdict) quick.push({label:x[1],text:q.verdict,target:x[0]});
