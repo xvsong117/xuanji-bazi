@@ -66,6 +66,9 @@ bazi-site/
     theme-v24.css   — v24 墨金观象主题：玄墨金章卷首、墨底直断、太极/八卦纹样、朱印金线、移动端收束
     theme-v25.css   — v25 数字页河洛玄章主题：玄墨金卷首、主数金辉、洛书/八卦底纹、数字结果黑金五卡、三年墨金签
     theme-v26.css   — v26 数字页只留断语：卷首去掉主数与数字徽记后的清爽版式（去掉右栏，移动端单列）
+    theme-v27.css   — v27 观象入卷：全站墨金统一、起盘玄墨卷首、入场动画、四端版式收束
+    entry-v27.js    — v27 首访「观象开卷」入场：太极八卦金轮、先天八卦列位、四字落印、可跳过、每会话一次
+    cities-v27.js   — v27 真太阳时城市库：30 组 393 城（全国地级行政区 + 港澳台 + 常用县级市）
     app.js          — 页面状态、表单、命盘与断语渲染、交互
     core.js         — 真太阳时、四柱、神煞、五行、旺衰、格局、大运流年流月流日
     reading.js      — 六段白话直断生成器（v5，约 1600–2700 字，含 20 年流年卡）
@@ -102,3 +105,4 @@ bazi-site/
 - v24 理法审计与墨金观象（2026-12-24）：新增 detail-v24.js + theme-v24.css，index.html 资源统一 v24。按喜忌重写 work 细断：财忌时不再把财年当进账年，官忌时不再把官年当升职年，印忌不再说学历必通，食伤/比劫先判喜忌；中和盘（fav/unfav 皆空）不再输出「用神无/忌神无」「靠，忌」「该借的力：。该防的坑：。」「五行喜，行业往。」等残句；健康/底子删去「寿元取象」岁数；check_v24.js PROBLEMS 0、fuzz_v24.js 24 盘 0 error 0 bad、audit_repeat_v24_out.txt 重跑。无头 Edge 1440×19876 渲染 13 段/12 铁批/10 运/100 年，0 console error，390 宽度无横向溢出。\n
 - v25 数字页断语去数字词与河洛玄章主题（2026-12-24）：新增 numerology-v25.js + theme-v25.css；11 章断语、直断、7 句速览、大运流年不再出现主性格/天赋/时数/年数/月数/日数/四数/个人年/属金木水火土等数字命理词，只给断语结果（顶部数字结果五卡保持不变，作为排盘底盘）。check_v25_num.js PASS、num_v25_fuzz.js 12 盘 0 bad 0 hedge、hourUniq 13 项全 12；无头 Edge 1440×15220，390 宽无横向溢出，0 console error。
 - v26 数字页只留断语（2026-12-24）：新增 numerology-v26.js + theme-v26.css。删除「数字结果」章、resultBody、目录里的数字结果链接与卷首的主数/天赋/四数/数字盘徽记；11 章变 10 章（性格、家里与早年、学业·事业·财运、婚姻、子女、身体、四邻与人缘、大运、流年、未来三年与做法）重新编号；卷首改为日期 + 公历农历 + 三个按钮 + 命理直断总览。check_v26_num.js PASS（hasResult false、navCount 10、secCount 10、heroDm 0、heroBad []、bad numeric terms []、noise []、errors []）；shot_v26_num.js 1440×14974、390 宽无横向溢出、0 console error。
+- v27 观象入卷与四端统一（2026-12-24）：新增 entry-v27.js + theme-v27.css + cities-v27.js。首访（每会话第一次，sessionStorage 记 `xuanji.entry.v27`；`?entry=1` 重播、`?entry=0` 跳过、reduced-motion 不播）播放约 4 秒墨金开卷入场：太极八卦金轮、先天八卦按方位列位、四字落名与朱印「观」、左右竖文「仰以观于天文 / 俯以察于地理」、大字「易」、跳过与 Esc；开卷后整页从墨中展开。起盘卷首改玄墨金章，命盘/命书/数字共用同卷墨金卷首；全站底色、页头、页脚、宣纸卡片、标题与按钮统一（theme-v27.css 最后加载）。真太阳时城市从 52 增到 393：30 组（常用城市 52、各省地级行政区、台湾 21、县级市常选 32），分组 optgroup + data-lng/lat，选择即回填经度/纬度/UTC+8。check_v24.js PROBLEMS 0、check_v26_num.js PASS 回归通过；shot_v27.js：开卷 4s 自动收场后 gate=false/lock=false/revealed=true，回访不重播、0 console error；1440 宽无溢出，390 宽 sw=390、cityW=298。

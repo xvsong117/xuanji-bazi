@@ -52,8 +52,20 @@
     fillSelect($('lunarMonth'), mm);
     fillSelect($('pillarYear'), gz); fillSelect($('pillarMonth'), gz); fillSelect($('pillarDay'), gz); fillSelect($('pillarTime'), gz);
     var cityOpts='<option value="">不指定（按标准时）</option>';
-    D.cityList.forEach(function(c){ cityOpts+='<option value="'+esc(c[0])+'">'+esc(c[0])+'</option>'; });
+    var cityGroups=(window.BAZI_CITY_GROUPS&&window.BAZI_CITY_GROUPS.length)?window.BAZI_CITY_GROUPS:null;
+    if(cityGroups){
+      cityGroups.forEach(function(g){
+        cityOpts+='<optgroup label="'+esc(g.name)+'">';
+        g.items.forEach(function(c){
+          cityOpts+='<option value="'+esc(c[0])+'" data-lng="'+c[1]+'" data-lat="'+c[2]+'">'+esc(c[0])+'</option>';
+        });
+        cityOpts+='</optgroup>';
+      });
+    }else{
+      D.cityList.forEach(function(c){ cityOpts+='<option value="'+esc(c[0])+'" data-lng="'+c[1]+'" data-lat="'+c[2]+'">'+esc(c[0])+'</option>'; });
+    }
     $('citySelect').innerHTML=cityOpts;
+    if($('cityCount')) $('cityCount').textContent='共 '+D.cityList.length+' 城';
     // solar months
     var sm=[]; for(var j=1;j<=12;j++) sm.push([j,j+'月']); fillSelect($('solarMonth'), sm);
   }
@@ -122,7 +134,13 @@
   function applyCityFromSelect(){
     var name=$('citySelect').value;
     if(!name) return;
-    for(var i=0;i<D.cityList.length;i++){ if(D.cityList[i][0]===name){ $('lngInput').value=D.cityList[i][1]; $('latInput').value=D.cityList[i][2]; break; } }
+    var sel=$('citySelect');
+    var opt=sel.options[sel.selectedIndex];
+    if(opt && opt.dataset && opt.dataset.lng!==undefined && opt.dataset.lng!==''){
+      $('lngInput').value=opt.dataset.lng; $('latInput').value=opt.dataset.lat; $('tzSelect').value='8';
+      return;
+    }
+    for(var i=0;i<D.cityList.length;i++){ if(D.cityList[i][0]===name){ $('lngInput').value=D.cityList[i][1]; $('latInput').value=D.cityList[i][2]; $('tzSelect').value='8'; break; } }
   }
 
   function getSolarFieldsForPreview(){
@@ -379,7 +397,7 @@
     if(!isPillars && m.calibration && m.calibration.enabled) tags+='<span class="mini-tag gold">真太阳时已校正</span>';
     if(isPillars) tags+='<span class="mini-tag gold">四柱直排</span>';
     var h=[];
-    h.push('<section class="paper chart-hero">');
+    h.push('<section class="paper chart-hero book-hero">');
     h.push('  <div class="chart-id">');
     h.push('    <div class="eyebrow small">命盘 · 四柱总览</div>');
     h.push('    <h1 class="chart-name">'+esc(ch.name||'无名氏')+' <span class="sex-badge">'+(ch.isMale?'乾造':'坤造')+'</span></h1>');
