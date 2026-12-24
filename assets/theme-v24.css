@@ -1,0 +1,195 @@
+/* theme-v24 — 玄机子平 · 观象
+   墨金为底，朱砂为引；八卦列位，太极在后。 */
+:root{
+  --v24-ink:#17110b;
+  --v24-ink-2:#2a1e14;
+  --v24-gold:#c6a064;
+  --v24-gold-2:#f0d8a5;
+  --v24-vermilion:#a43322;
+  --v24-vermilion-deep:#71190f;
+}
+
+/* ---------- 全局底色与远观纹样 ---------- */
+body{
+  background-color:#eadcc4;
+  background-image:
+    radial-gradient(1200px 560px at 50% -10%, rgba(205,160,92,.36), transparent 62%),
+    radial-gradient(900px 620px at 102% 38%, rgba(126,42,25,.13), transparent 60%),
+    radial-gradient(760px 520px at -4% 72%, rgba(130,92,50,.12), transparent 62%),
+    linear-gradient(180deg,#f5ebd8 0%,#eee0c8 50%,#e7d5b9 100%);
+  background-attachment:fixed;
+}
+body::after{
+  content:'☯';
+  position:fixed; right:-70px; bottom:-110px;
+  font-size:460px; line-height:1; color:rgba(92,34,18,.055);
+  transform:rotate(-10deg); pointer-events:none;
+  z-index:0; text-shadow:0 0 100px rgba(210,160,90,.22);
+}
+.site-main::before{
+  content:'☰ ☱ ☲ ☳ ☴ ☵ ☶ ☷';
+  position:fixed; left:10px; top:132px;
+  writing-mode:vertical-rl; letter-spacing:.12em;
+  font-size:24px; color:rgba(103,63,27,.14);
+  pointer-events:none; z-index:0; font-family:"Segoe UI Symbol","Noto Sans Symbols",serif;
+}
+@media (max-width:1240px){ .site-main::before{display:none} }
+
+/* ---------- 页头 ---------- */
+.site-header{
+  background:linear-gradient(180deg,rgba(21,16,11,.985),rgba(32,23,15,.97));
+  border-bottom:1px solid rgba(214,176,112,.4);
+  box-shadow:0 12px 40px rgba(18,10,4,.42);
+}
+.site-header::after{
+  content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px;
+  background:linear-gradient(90deg,transparent 2%,#7e5a2d 18%,#e6c58a 50%,#7e5a2d 82%,transparent 98%);
+  pointer-events:none; opacity:.9;
+}
+.seal{
+  background:linear-gradient(150deg,#c24631,#7e1e14);
+  box-shadow:inset 0 0 0 2px rgba(255,225,180,.3), 0 0 22px rgba(190,70,46,.4);
+}
+.step-btn.is-active{
+  background:linear-gradient(180deg,rgba(183,139,77,.32),rgba(130,87,42,.25));
+  border-color:rgba(231,197,139,.55);
+  box-shadow:inset 0 0 18px rgba(231,190,120,.1), 0 4px 14px rgba(0,0,0,.25);
+}
+.step-btn.is-active .step-no{background:linear-gradient(180deg,#f0d59f,#c69b56);color:#2a1c0c;border-color:#e7c48c}
+
+/* ---------- 命书卷首：玄墨金章 ---------- */
+.book-hero{
+  background:
+    radial-gradient(circle at 86% 16%, rgba(206,164,94,.30), transparent 33%),
+    radial-gradient(circle at 8% 110%, rgba(165,52,34,.24), transparent 42%),
+    linear-gradient(120deg,#17110c 0%,#251a11 52%,#33251a 100%);
+  border:1px solid #7a5c33;
+  border-radius:3px;
+  color:#e8d5ae;
+  box-shadow:inset 0 0 0 1px rgba(230,196,132,.2), 0 22px 46px rgba(30,18,8,.36);
+  overflow:hidden;
+}
+.book-hero::before{
+  content:'☯';
+  position:absolute; right:210px; top:-84px;
+  font-size:300px; line-height:1; color:rgba(226,194,137,.07);
+  transform:rotate(-14deg); pointer-events:none;
+  font-family:"Segoe UI Symbol","Noto Sans Symbols",serif;
+}
+.book-hero .eyebrow{color:#cba463;letter-spacing:.32em}
+.book-hero .chart-name{color:#f8ebce;font-size:34px;text-shadow:0 2px 24px rgba(0,0,0,.55);letter-spacing:.07em}
+.book-hero .sex-badge{
+  background:linear-gradient(180deg,#bf4933,#7c2114);
+  color:#ffe9c8;box-shadow:0 0 0 1px rgba(230,190,125,.42),0 4px 14px rgba(0,0,0,.35);
+}
+.book-hero .chart-meta{color:#c7b28e}
+.book-hero .chart-meta .meta-strong{color:#ecdbb9}
+.book-hero .chart-meta .meta-age{color:#e4a17a}
+.book-hero .mini-tag{color:#d8c29c;border-color:rgba(205,167,105,.36);background:rgba(255,236,198,.05)}
+.book-hero .mini-tag.gold{color:#f3dba6;border-color:rgba(216,177,111,.58);background:rgba(190,145,76,.16)}
+.book-hero .chart-dm{border-left-color:rgba(205,170,110,.22);border-right-color:rgba(205,170,110,.22)}
+.book-hero .dm-label,.book-hero .dm-sub{color:#b8a17b}
+.book-hero .dm-char{color:#f2dda9;text-shadow:0 0 32px rgba(235,197,126,.4)}
+.book-hero .chart-actions .btn-primary{
+  background:linear-gradient(160deg,#c34a33,#7c2114);
+  border-color:#d9ae68;color:#ffeccd;
+  box-shadow:0 6px 18px rgba(0,0,0,.32), inset 0 0 0 1px rgba(255,220,160,.2);
+}
+.book-hero .chart-actions .btn-outline{background:rgba(255,235,200,.04);color:#dfc8a0;border-color:rgba(206,168,106,.4)}
+.book-hero .chart-actions .btn-outline:hover{background:rgba(255,235,200,.1);border-color:rgba(230,192,128,.7)}
+
+/* 直断：墨底金字，像师傅压着桌子说的那一句 */
+.book-lead{
+  background:
+    radial-gradient(circle at 92% 30%, rgba(203,156,86,.2), transparent 30%),
+    linear-gradient(135deg,#1c140d 0%,#2a1d12 58%,#312216 100%);
+  color:#f0e1c3;
+  border:1px solid #7e5f36;
+  border-left:5px solid #b23b27;
+  box-shadow:0 18px 40px rgba(38,22,8,.34), inset 0 0 0 1px rgba(228,192,128,.18);
+  padding-left:34px;
+}
+.book-lead::before{background:linear-gradient(180deg,#e6c184,#9a6d36)!important}
+.book-lead::after{display:none!important}
+.book-lead-tag{
+  background:linear-gradient(160deg,#c34832,#7b1e13);
+  color:#ffebc8;border:1px solid rgba(233,193,124,.46);
+  box-shadow:0 0 0 3px rgba(180,55,36,.18),0 0 24px rgba(200,70,46,.28);
+  letter-spacing:.2em;
+}
+.book-lead-view{color:#a39072}
+.book-lead-text{color:#f7ecd8;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.book-lead-text .lead-line{display:block}
+.book-lead-hour{color:#c8b28b;border-top-color:rgba(208,170,106,.24)}
+.book-lead-hour-k{background:linear-gradient(135deg,#d4b071,#9a7436);color:#24170b;font-weight:700}
+
+/* ---------- 一页速读：金边签卡 ---------- */
+.book-glance{
+  background:linear-gradient(160deg,#fdf8ec 0%,#f8eeda 100%);
+  border-top:2px solid #b48b50;
+}
+.glance-head h2{letter-spacing:.12em}
+.glance-card{
+  border:1px solid #d8c09a;
+  border-style:solid;
+  border-top:2px solid #b18a52;
+  background:linear-gradient(165deg,#fffdf8,#f9f0df);
+  box-shadow:0 3px 0 rgba(150,110,65,.05);
+  transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.glance-card:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(80,50,20,.14);border-color:#b38a52}
+.glance-card .glance-k{color:#8a5a27;letter-spacing:.16em}
+.glance-card b{color:#261b0d}
+.glance-card.glance-hour{border-top-color:#a73b29;background:linear-gradient(165deg,#fff6e5,#f8e7ca)}
+
+/* ---------- 目录与正文：朱印、金线 ---------- */
+.reading-nav{background:linear-gradient(180deg,#fdf8ec,#f6ecd7);border-top:3px solid #9b2f1c}
+.rn-link.is-active{background:linear-gradient(90deg,rgba(160,46,30,.14),rgba(160,46,30,.03));color:#7c2116;border-left:3px solid #9b2f1c}
+.reading-book{background:linear-gradient(180deg,#fffdf7 0%,#fcf7ec 100%)}
+.reading-book .sec-head{padding-bottom:14px;margin-bottom:20px}
+.reading-book .sec-head h2{font-size:29px;letter-spacing:.17em;color:#1a130c}
+.reading-book .sec-no{
+  width:46px;height:46px;font-size:22px;border-radius:4px;
+  background:linear-gradient(150deg,#b13a27,#781b10);
+  box-shadow:0 6px 16px rgba(120,30,15,.26), inset 0 0 0 2px rgba(255,215,160,.22);
+}
+.reading-book .sec-verdict{
+  background:linear-gradient(90deg,rgba(158,45,29,.10),rgba(158,45,29,.02) 72%,transparent);
+  border-left:4px solid #a1301e;
+}
+.reading-book .sec-verdict p{color:#3a1b10;font-weight:600}
+.reading-book .sec-verdict .vmark{box-shadow:0 4px 14px rgba(130,30,15,.3)}
+
+/* ---------- 铁断卡与断语层 ---------- */
+.v21-cut{
+  background:linear-gradient(180deg,#fcf4e1,#f7ecd4);
+  border:1px solid #d6ba86;
+  border-left:4px solid #a53220;
+  box-shadow:0 8px 20px rgba(90,50,10,.1), inset 0 0 0 1px rgba(255,250,236,.8);
+}
+.v21-cut-head{border-bottom-color:rgba(150,110,60,.24)}
+.v21-cut-seal{background:linear-gradient(155deg,#ad3320,#6e150c)!important;box-shadow:0 0 0 2px rgba(160,45,29,.15),0 0 18px rgba(160,45,29,.22)}
+.v21-cut-title{letter-spacing:.13em}
+.v21-row-后果 .v21-txt{color:#53170c}
+.v21-cut + .v22-work-extra, .v22-work-extra{border-top:2px solid #b28a4e}
+.v22-subhead{letter-spacing:.12em}
+.v22-work-extra .v22-subhead{border-bottom-color:#dcc398}
+
+/* 大运/流年开合：金线拉通 */
+.d19-run, .d19-year{border-color:#d8c29d}
+.d19-run[open], .d19-year[open]{box-shadow:0 8px 22px rgba(95,62,22,.1)}
+.v21-stepcut,.v21-yearcut{border-left-color:#a53320}
+
+/* ---------- 小屏收束纹样 ---------- */
+@media (max-width:900px){
+  body::after{display:none}
+  .book-hero::before{right:-60px;top:-40px;font-size:230px}
+  .book-hero .chart-name{font-size:28px}
+  .book-lead{padding-left:20px}
+  .reading-book .sec-head h2{font-size:24px}
+  .reading-book .sec-no{width:38px;height:38px;font-size:18px}
+}
+@media print{
+  body::after,.site-main::before,.book-hero::before{display:none!important}
+  body{background:#fff!important}
+}
