@@ -54,7 +54,7 @@
 ```
 bazi-site/
   index.html
-  numerology.html  — 数字占断（v20 · 11章）
+  numerology.html  — 数字占断（v25 · 11章）
   detail.html      — 旧详细命书链接兼容：跳回 index.html 的命书视图
   README.md
   assets/
@@ -64,11 +64,13 @@ bazi-site/
     theme-v21.css   — v21 命书铁批主题：八卦暗纹、朱砂印、铁批卡、运势铁断
     theme-v22.css   — v22 财运·事业实事细断卡：宣纸朱砂框、实字小印
     theme-v24.css   — v24 墨金观象主题：玄墨金章卷首、墨底直断、太极/八卦纹样、朱印金线、移动端收束
+    theme-v25.css   — v25 数字页河洛玄章主题：玄墨金卷首、主数金辉、洛书/八卦底纹、数字结果黑金五卡、三年墨金签
     app.js          — 页面状态、表单、命盘与断语渲染、交互
     core.js         — 真太阳时、四柱、神煞、五行、旺衰、格局、大运流年流月流日
     reading.js      — 六段白话直断生成器（v5，约 1600–2700 字，含 20 年流年卡）
     numerology.js   — 数字占断：5 张结果卡 + 校验行、8 章短句、四数、农历换算
     numerology-v20.js — v20 数字占断包装层：重写 11 章 + 直断/速览/生时段
+    numerology-v25.js — v25 数字断语层：断语去掉主性格/天赋/时数等数字词，只给断语结果，保留去重与生时差异
     detail.js       — 详批生成器（原局/性情/六亲/大势/事业/婚姻/大运/流年/趋吉避凶）
     detail-v19.js   — v19 命书包装层：重写 底子/性子/家里/子女/身体/大运/流年 等章
     detail-v21.js   — v21 命书铁批层：12 处铁批（理/象/后果）+ 每运每年铁断
@@ -96,3 +98,4 @@ bazi-site/
 - v22 命书实事精批（2026-12-24）：check_v22.js PROBLEMS 0；v21 的 12 个铁批、10 个运铁断、100 个年铁断保留；work 新增 .v22-work-extra 13 条实事细断；lead 无 60/60 整句重复（audit_repeat_v22_out.txt）；fuzz_v22.js 24 个随机盘 0 error 0 bad；无头 Edge 1440×19696 渲染 0 console error，workExtra 1 / 13 条，390 宽度无横向溢出；22-05b-work-extra.png 实拍确认。
 - v23 命书去重（2026-12-24）：新增 detail-v23.js；48 组跨盘高频句改成多说法（婚姻务实句 55/60、子女产检句 51/60、工作涨薪句 39/60、行动做法句 29/60 等均打散，只按本盘取句，不删内容）。check_v23.js PROBLEMS 0；fuzz_v23.js 24 盘 0 error 0 bad；audit_repeat_v23_out.txt；无头 Edge 1440×19880 渲染 0 console error，390 宽度无溢出。
 - v24 理法审计与墨金观象（2026-12-24）：新增 detail-v24.js + theme-v24.css，index.html 资源统一 v24。按喜忌重写 work 细断：财忌时不再把财年当进账年，官忌时不再把官年当升职年，印忌不再说学历必通，食伤/比劫先判喜忌；中和盘（fav/unfav 皆空）不再输出「用神无/忌神无」「靠，忌」「该借的力：。该防的坑：。」「五行喜，行业往。」等残句；健康/底子删去「寿元取象」岁数；check_v24.js PROBLEMS 0、fuzz_v24.js 24 盘 0 error 0 bad、audit_repeat_v24_out.txt 重跑。无头 Edge 1440×19876 渲染 13 段/12 铁批/10 运/100 年，0 console error，390 宽度无横向溢出。\n
+- v25 数字页断语去数字词与河洛玄章主题（2026-12-24）：新增 numerology-v25.js + theme-v25.css；11 章断语、直断、7 句速览、大运流年不再出现主性格/天赋/时数/年数/月数/日数/四数/个人年/属金木水火土等数字命理词，只给断语结果（顶部数字结果五卡保持不变，作为排盘底盘）。check_v25_num.js PASS、num_v25_fuzz.js 12 盘 0 bad 0 hedge、hourUniq 13 项全 12；无头 Edge 1440×15220，390 宽无横向溢出，0 console error。

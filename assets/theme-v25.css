@@ -1,0 +1,279 @@
+/* theme-v25 — 玄机子平 · 河洛玄章（数字占断）
+   玄墨为天，赤金为文；洛书在背，五行在骨。 */
+:root{
+  --v25-ink:#140f09;
+  --v25-ink-2:#28190e;
+  --v25-gold:#cda560;
+  --v25-gold-2:#f4dfa6;
+  --v25-red:#a5321f;
+  --v25-red-2:#7b1c10;
+  --v25-paper:#fff9ea;
+}
+
+/* ---------- 河洛底色 ---------- */
+body.num-page{
+  background-color:#e9d9bd;
+  background-image:
+    radial-gradient(1100px 520px at 50% -12%, rgba(202,156,86,.42), transparent 62%),
+    radial-gradient(880px 620px at 104% 36%, rgba(132,35,20,.16), transparent 58%),
+    radial-gradient(760px 540px at -8% 72%, rgba(96,60,28,.15), transparent 60%),
+    linear-gradient(180deg,#f7eedb 0%,#efdfc4 46%,#e3cfae 100%);
+  background-attachment:fixed;
+  color:#1c150c;
+}
+body.num-page::after{
+  content:'洛';
+  right:-46px; bottom:-130px;
+  font-size:540px; font-family:"Noto Serif SC","Songti SC","SimSun",serif;
+  color:rgba(92,30,14,.05); transform:rotate(-8deg);
+}
+body.num-page .site-main::before{
+  content:'河图 · 洛书 · 阴阳 · 五行';
+  writing-mode:vertical-rl;
+  left:12px; top:150px; letter-spacing:.32em; font-size:17px;
+  color:rgba(93,55,25,.22);
+}
+body.num-page .site-main::after{
+  content:'☰ ☱ ☲ ☳ ☴ ☵ ☶ ☷';
+  writing-mode:vertical-rl; position:fixed; right:10px; top:180px;
+  letter-spacing:.28em; font-size:21px; color:rgba(93,55,25,.18);
+  pointer-events:none; z-index:0;
+  font-family:"Segoe UI Symbol","Noto Sans Symbols",serif;
+}
+@media (max-width:1240px){
+  body.num-page .site-main::before,
+  body.num-page .site-main::after{display:none}
+}
+
+/* ---------- 卷首：玄墨金章，主数悬星 ---------- */
+.num-page .num-chart-hero.book-hero{
+  position:relative;
+  padding:30px 36px 31px;
+  border-radius:2px;
+  background:
+    radial-gradient(circle at 78% 22%, rgba(220,174,104,.38), transparent 28%),
+    radial-gradient(circle at 10% 120%, rgba(170,55,36,.34), transparent 42%),
+    radial-gradient(circle at 99% 108%, rgba(180,125,60,.20), transparent 40%),
+    linear-gradient(122deg,#100c08 0%,#1e140d 46%,#342314 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(238,207,150,.24),
+    inset 0 0 80px rgba(0,0,0,.45),
+    0 26px 54px rgba(20,12,5,.46);
+  animation:v25-breath 7s ease-in-out infinite;
+}
+@keyframes v25-breath{
+  0%,100%{box-shadow:inset 0 0 0 1px rgba(238,207,150,.24),inset 0 0 80px rgba(0,0,0,.45),0 26px 54px rgba(20,12,5,.46)}
+  50%{box-shadow:inset 0 0 0 1px rgba(238,207,150,.4),inset 0 0 86px rgba(0,0,0,.5),0 26px 64px rgba(20,12,5,.5)}
+}
+.num-page .num-chart-hero.book-hero::before{
+  content:'洛';
+  right:160px; top:-96px;
+  font-size:390px; line-height:1;
+  color:rgba(229,193,128,.075);
+  font-family:"Noto Serif SC","Songti SC","SimSun",serif;
+  transform:rotate(-10deg);
+}
+.num-page .num-chart-hero.book-hero::after{
+  content:'河图洛书';
+  position:absolute; right:20px; top:50%; transform:translateY(-50%);
+  writing-mode:vertical-rl; letter-spacing:.3em;
+  font-family:"Noto Serif SC","Songti SC",serif; font-size:15px;
+  color:rgba(233,200,140,.33);
+}
+.num-page .num-chart-hero .eyebrow.small{color:#d5ae6d;letter-spacing:.36em}
+.num-page .num-chart-hero .chart-name{font-size:32px;letter-spacing:.06em}
+.num-page .num-chart-hero .chart-meta{color:#cbb38c}
+.num-page .num-chart-hero .chart-meta .meta-strong{color:#f0d9aa;font-weight:600}
+.num-page .num-chart-hero .chart-meta .meta-age{color:#eda581}
+.num-page .num-chart-hero .mini-tag{color:#dcc49b}
+.num-page .num-chart-hero .chart-dm{padding-right:24px}
+.num-page .num-chart-hero .chart-dm .dm-label{color:#c2a46f;letter-spacing:.26em}
+.num-page .num-chart-hero .chart-dm .dm-sub{color:#bc9f71;letter-spacing:.08em}
+.num-page .num-chart-hero .dm-char.dm-num{
+  color:#f5d992!important;
+  font-size:88px!important;
+  line-height:.95!important;
+  text-shadow:0 0 26px rgba(240,196,112,.55),0 0 90px rgba(240,196,112,.28),0 4px 0 rgba(0,0,0,.5);
+}
+.num-page .num-chart-hero .chart-actions .btn-primary{
+  background:linear-gradient(160deg,#c64a31,#7e1d10);
+  border-color:#e2ba76;color:#fff0d1;
+  box-shadow:0 8px 20px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,226,170,.3);
+}
+.num-page .num-chart-hero .chart-actions .btn-outline{
+  background:rgba(255,236,198,.045);color:#e0c79d;border-color:rgba(208,170,108,.42);
+}
+.num-page .num-chart-hero .chart-actions .btn-outline:hover{background:rgba(255,236,198,.12);border-color:#e6c17d}
+
+/* 直断更沉、更亮 */
+.num-page .book-lead{padding-left:36px;border-left-width:6px}
+.num-page .book-lead-text{font-size:20px;line-height:1.95;letter-spacing:.015em}
+.num-page .book-lead-text .lead-line{font-size:24px;color:#fff3d8;letter-spacing:.03em}
+.num-page .book-lead-hour{color:#d0b88e}
+.num-page .book-lead-view{color:#b59d79}
+.num-page .book-lead-tag{letter-spacing:.28em}
+
+/* 一页速读：签条带金线，悬停抬升 */
+.num-page .book-glance{
+  position:relative;
+  background:
+    linear-gradient(90deg,rgba(170,58,34,.07),transparent 18%,transparent 82%,rgba(170,58,34,.07)),
+    linear-gradient(160deg,#fff8e8,#f8edd7);
+  border:1px solid #c9ab79;
+  border-top:3px solid #b18346;
+  box-shadow:0 12px 30px rgba(90,56,18,.12);
+}
+.num-page .glance-card{
+  border:1px solid #d7bd92;
+  border-top:2px solid #a87a42;
+  background:linear-gradient(165deg,#fffdf6,#f8efd9);
+  box-shadow:inset 0 0 0 1px rgba(255,251,237,.8),0 3px 0 rgba(140,96,42,.06);
+}
+.num-page .glance-card:hover{border-color:#9d6e39;box-shadow:0 10px 22px rgba(80,50,20,.18)}
+.num-page .glance-card .glance-k{color:#955f2a}
+.num-page .glance-card b{color:#22170b}
+.num-page .glance-card.glance-hour{border-top-color:#a3301e;background:linear-gradient(165deg,#fff4de,#f8e4c2)}
+
+/* 输入面板：命牌造型 */
+.num-page .num-input-panel{
+  position:relative;
+  padding:22px 28px 20px;
+  border:1px solid #c7a674;
+  border-top:3px solid #9e2f1b;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(197,150,84,.18), transparent 40%),
+    linear-gradient(160deg,#fff9ec,#f5ead4);
+  box-shadow:0 12px 30px rgba(92,60,22,.12),inset 0 0 0 1px rgba(255,251,238,.75);
+  overflow:hidden;
+}
+.num-page .num-input-panel::after{
+  content:'☰ ☱ ☲ ☳';
+  position:absolute; right:20px; bottom:10px;
+  font-family:"Segoe UI Symbol","Noto Sans Symbols",serif;
+  font-size:21px; letter-spacing:.18em; color:rgba(120,74,34,.16);
+  pointer-events:none;
+}
+.num-page .num-input-panel .block-head h2{color:#1d140a;letter-spacing:.14em}
+.num-page .num-btn{
+  background:linear-gradient(160deg,#c4462e,#7b1d11);
+  border-color:#dcb36f;color:#fff0d2;font-weight:600;
+  box-shadow:0 6px 16px rgba(92,25,12,.26),inset 0 0 0 1px rgba(255,224,166,.28);
+}
+.num-page .num-btn:hover{filter:brightness(1.08)}
+.num-page .num-hint,.num-page .num-auto{color:#7d6849}
+
+/* ---------- 正文书页：赤印、金线、沉纸 ---------- */
+.num-page .reading-book{
+  background:linear-gradient(180deg,#fffdf6 0%,#fdf8ec 46%,#fbf3e1 100%);
+  border:1px solid #d3b78a;
+  border-top:4px solid #9e2f1b;
+  box-shadow:0 18px 44px rgba(80,48,14,.16),inset 0 0 0 1px rgba(255,252,240,.8);
+}
+.num-page .reading-book .reading-sec{padding-top:28px;padding-bottom:28px}
+.num-page .reading-book .sec-head h2{letter-spacing:.2em}
+.num-page .reading-book .sec-no{
+  background:linear-gradient(145deg,#b73722,#76160c);
+  box-shadow:0 6px 16px rgba(118,30,15,.3),inset 0 0 0 2px rgba(255,214,155,.25);
+}
+.num-page .reading-book .sec-verdict{
+  background:linear-gradient(90deg,rgba(154,43,26,.11),rgba(154,43,26,.02) 76%,transparent);
+  border-left:4px solid #a02e1b;border-radius:0 2px 2px 0;
+}
+.num-page .reading-book .sec-verdict p{color:#47190c;font-weight:600;font-size:17px}
+.num-page .reading-nav{background:linear-gradient(180deg,#fdf8ec,#f4e8d2);border-top:3px solid #9b2f1c}
+.num-page .rn-link.is-active{
+  background:linear-gradient(90deg,rgba(157,43,26,.16),rgba(157,43,26,.02));color:#761b11;
+  border-left:3px solid #9b2f1c;
+}
+
+/* ---------- 命盘数卡：墨底金星 ---------- */
+.num-page .num-result-grid{gap:10px;margin:12px 0 12px}
+.num-page .num-result-card{
+  position:relative;
+  background:
+    radial-gradient(circle at 86% 14%, rgba(225,179,104,.2), transparent 38%),
+    linear-gradient(155deg,#17100a 0%,#26190f 55%,#332214 100%);
+  border:1px solid #8f6c3b;
+  color:#e6d0a6;
+  box-shadow:inset 0 0 0 1px rgba(238,205,144,.12),0 8px 18px rgba(30,18,6,.24);
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+.num-page .num-result-card:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(30,18,6,.32)}
+.num-page .num-result-card>span{color:#b99c68;letter-spacing:.18em}
+.num-page .num-result-card>b{color:#f5dca4;text-shadow:0 0 20px rgba(229,179,94,.34)}
+.num-page .num-result-card>em{color:#a68f6e}
+.num-page .num-result-card.primary{
+  border-color:#d0a45e;
+  background:
+    radial-gradient(circle at 80% 15%, rgba(239,197,118,.34), transparent 42%),
+    linear-gradient(150deg,#24170d 0%,#3a2816 60%,#21150c 100%);
+  box-shadow:inset 0 0 0 1px rgba(250,220,158,.24),0 10px 24px rgba(28,17,6,.3),0 0 28px rgba(185,133,65,.14);
+}
+.num-page .num-result-card.primary>b{font-size:38px;color:#ffe4a8;text-shadow:0 0 26px rgba(240,194,107,.55)}
+.num-page .num-check-line{display:none}
+.num-page .num-time-line{display:none}
+.num-page #resultBody{padding-bottom:4px}
+.num-page #resultBody .sec-verdict{display:none}
+
+/* 大运 / 流年 折叠卡：金边沉纸 */
+.num-page .detail-run,.num-page .detail-year{
+  border-color:#d5bb91;
+  background:linear-gradient(180deg,#fffdf5,#fbf4e4);
+}
+.num-page .detail-run[open],.num-page .detail-year[open]{
+  border-color:#b18a52;
+  box-shadow:0 10px 26px rgba(93,56,18,.14);
+}
+.num-page .d19-run>summary,.num-page .detail-year>summary{color:#3d2410}
+.num-page .dr-age{color:#7a2c18;font-weight:600}
+.num-page .dr-god{color:#8a5d25}
+.num-page .d19-lede{color:#4a3218;border-left-color:#b08343}
+.num-page .d19-legend{color:#7c6646;border-color:#d6be95}
+
+/* 未来三年：三张墨金签 */
+.num-page .n20-next3-card{
+  background:
+    radial-gradient(circle at 88% 6%, rgba(220,170,96,.2), transparent 36%),
+    linear-gradient(160deg,#1c130b,#2c1c10 60%,#3a2715);
+  border:1px solid #8c693b;border-radius:2px;
+  box-shadow:0 10px 22px rgba(30,18,6,.25),inset 0 0 0 1px rgba(235,200,135,.13);
+}
+.num-page .n20-next3-card h4{color:#efcf93;letter-spacing:.08em}
+.num-page .n20-next3-card .n20-next3-p{color:#e3cfa8}
+.num-page .n20-next3-card .plain-list li{color:#e7d3ac}
+.num-page .n20-next3-card .plain-list li b{color:#f0b78c}
+
+/* 章节收尾小字：淡金棕，别抢断语 */
+.num-page .v19-note{
+  color:#7d6748;background:linear-gradient(90deg,rgba(158,47,27,.06),rgba(255,255,255,0));
+  border:1px solid #e5d3b2;
+}
+.num-page .n20-foot{color:#867254;border-top-color:#ddcbaa}
+.num-page .book-end{color:#8c6a3a}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:900px){
+  .num-page .num-chart-hero.book-hero{padding:22px 20px 24px}
+  .num-page .num-chart-hero.book-hero::before{right:-40px;top:-40px;font-size:250px}
+  .num-page .num-chart-hero.book-hero::after{display:none}
+  .num-page .num-chart-hero .chart-name{font-size:26px}
+  .num-page .num-chart-hero .dm-char.dm-num{font-size:66px!important}
+  .num-page .num-chart-hero .chart-dm{padding-right:0}
+  .num-page .book-lead{padding-left:22px;border-left-width:5px}
+  .num-page .book-lead-text{font-size:18px;line-height:1.85}
+  .num-page .book-lead-text .lead-line{font-size:21px}
+  .num-page .num-input-panel{padding:18px 16px 16px}
+  .num-page .num-input-panel::after{display:none}
+  .num-page .num-result-card.primary>b{font-size:32px}
+  .num-page .num-result-grid{gap:8px}
+  .num-page .reading-book .sec-verdict p{font-size:15.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .num-page .num-chart-hero.book-hero{animation:none}
+  .num-page *{transition-duration:.01ms!important}
+}
+@media print{
+  body.num-page::after,body.num-page .site-main::before,body.num-page .site-main::after{display:none!important}
+  body.num-page{background:#fff!important}
+  .num-page .num-chart-hero.book-hero,.num-page .book-lead{box-shadow:none!important;animation:none!important}
+}
